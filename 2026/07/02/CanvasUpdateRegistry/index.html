@@ -1,0 +1,340 @@
+<!DOCTYPE html><html lang="zh" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>UGUI 源码剖析 —— CanvasUpdateRegistry 调度中心 | Welcome</title><meta name="author" content="Avywenna"><meta name="copyright" content="Avywenna"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="referrer" content="no-referrer"><meta name="description" content="深入理解 UGUI 中 CanvasUpdateRegistry 的调度机制与源码细节">
+<meta property="og:type" content="article">
+<meta property="og:title" content="UGUI 源码剖析 —— CanvasUpdateRegistry 调度中心">
+<meta property="og:url" content="https://avvywenna.github.io/2026/07/02/CanvasUpdateRegistry/index.html">
+<meta property="og:site_name" content="Welcome">
+<meta property="og:description" content="深入理解 UGUI 中 CanvasUpdateRegistry 的调度机制与源码细节">
+<meta property="og:locale">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg">
+<meta property="article:published_time" content="2026-07-02T00:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-27T09:45:19.000Z">
+<meta property="article:author" content="Avywenna">
+<meta property="article:tag" content="CanvasUpdateRegistry">
+<meta property="article:tag" content="UGUI">
+<meta property="article:tag" content="Unity">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "UGUI 源码剖析 —— CanvasUpdateRegistry 调度中心",
+  "url": "https://avvywenna.github.io/2026/07/02/CanvasUpdateRegistry/",
+  "image": "https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg",
+  "datePublished": "2026-07-02T00:00:00.000Z",
+  "dateModified": "2026-12-27T09:45:19.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Avywenna",
+      "url": "https://avvywenna.github.io"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/"><link rel="canonical" href="https://avvywenna.github.io/2026/07/02/CanvasUpdateRegistry/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.5.4"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', 'ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Failed',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: 'Load More'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'UGUI 源码剖析 —— CanvasUpdateRegistry 调度中心',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><meta name="generator" content="Hexo 8.1.2"></head><body><div id="loading-box"><div class="loading-left-bg"></div><div class="loading-right-bg"></div><div class="spinner-box"><div class="configure-border-1"><div class="configure-core"></div></div><div class="configure-border-2"><div class="configure-core"></div></div><div class="loading-word">Loading...</div></div></div><script>(()=>{
+  const $loadingBox = document.getElementById('loading-box')
+  const $body = document.body
+  const preloader = {
+    endLoading: () => {
+      if ($loadingBox.classList.contains('loaded')) return
+      $body.style.overflow = ''
+      $loadingBox.classList.add('loaded')
+    },
+    initLoading: () => {
+      $body.style.overflow = 'hidden'
+      $loadingBox.classList.remove('loaded')
+    }
+  }
+
+  preloader.initLoading()
+
+  if (document.readyState === 'complete') {
+    preloader.endLoading()
+  } else {
+    window.addEventListener('load', preloader.endLoading)
+    document.addEventListener('DOMContentLoaded', preloader.endLoading)
+    // Add timeout protection: force end after 7 seconds
+    setTimeout(preloader.endLoading, 7000)
+  }
+
+  if (true) {
+    btf.addGlobalFn('pjaxSend', preloader.initLoading, 'preloader_init')
+    btf.addGlobalFn('pjaxComplete', preloader.endLoading, 'preloader_end')
+  }
+})()</script><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/icon.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">24</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">17</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">4</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Welcome</span></a><a class="nav-page-title" href="/"><span class="site-name">UGUI 源码剖析 —— CanvasUpdateRegistry 调度中心</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  Back to Home</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">UGUI 源码剖析 —— CanvasUpdateRegistry 调度中心</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-07-02T00:00:00.000Z" title="Created 2026-07-02 00:00:00">2026-07-02</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-12-27T09:45:19.000Z" title="Updated 2026-12-27 09:45:19">2026-12-27</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Unity/">Unity</a><i class="fas fa-angle-right post-meta-separator"></i><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Unity/UGUI/">UGUI</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h1 id="一、CanvasUpdateRegistry-是什么"><a href="#一、CanvasUpdateRegistry-是什么" class="headerlink" title="一、CanvasUpdateRegistry 是什么"></a>一、CanvasUpdateRegistry 是什么</h1><p><code>CanvasUpdateRegistry</code> 是 UGUI 内部的中央调度室，核心职责：收集（每帧接收 Graphic 和 Layout 组件的脏标记注册请求）、调度（收到 <code>Canvas.willRenderCanvases</code> 事件后统一执行 <code>PerformUpdate</code>，按固定顺序调所有待更新元素的 <code>Rebuild</code>）。</p>
+<p>它本身是单例（静态实例 <code>s_Instance</code> 访问），但不是 MonoBehaviour，不挂任何 GameObject，纯逻辑管理类。</p>
+<h1 id="二、核心数据结构-IndexedSet"><a href="#二、核心数据结构-IndexedSet" class="headerlink" title="二、核心数据结构 IndexedSet"></a>二、核心数据结构 IndexedSet</h1><p>CanvasUpdateRegistry 内部维护两个集合，存待布局重建和待图形重建的元素：<code>m_LayoutRebuildQueue</code>（存需要布局重建的 ICanvasElement）、<code>m_GraphicRebuildQueue</code>（存需要图形重建的 ICanvasElement）。</p>
+<p>两个集合类型都是 <code>IndexedSet&lt;T&gt;</code>，UGUI 自定义集合，特点是：内部同时维护 <code>List&lt;T&gt;</code> 和 <code>Dictionary&lt;T, int&gt;</code>，保证元素唯一（同一元素不重复加入），靠 Dictionary 记录每个元素在 List 的索引实现 O(1) 随机访问和移除。缺点是相比 List 或 HashSet 额外耗内存维护字典。</p>
+<p>为什么不用 List 或 HashSet：</p>
+<table>
+<thead>
+<tr>
+<th>集合类型</th>
+<th>唯一性保证</th>
+<th>随机移除效率</th>
+<th>遍历顺序确定性</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>List&lt;T&gt;</code></td>
+<td>需外部保证</td>
+<td>O(n)</td>
+<td>有顺序</td>
+</tr>
+<tr>
+<td><code>HashSet&lt;T&gt;</code></td>
+<td>有</td>
+<td>O(1)</td>
+<td>无顺序</td>
+</tr>
+<tr>
+<td><code>IndexedSet&lt;T&gt;</code></td>
+<td>有</td>
+<td>O(1)</td>
+<td>有顺序（按添加顺序）</td>
+</tr>
+</tbody></table>
+<p>CanvasUpdateRegistry 需要同时满足元素唯一、移除高效、遍历顺序稳定，所以选 IndexedSet。</p>
+<h1 id="三、生命周期与触发时机"><a href="#三、生命周期与触发时机" class="headerlink" title="三、生命周期与触发时机"></a>三、生命周期与触发时机</h1><p>CanvasUpdateRegistry 在 Canvas 组件首次启用时，通过静态构造函数注册到 <code>Canvas.willRenderCanvases</code> 事件：<code>Canvas.willRenderCanvases += PerformUpdate</code>。</p>
+<p>常规路径：每帧 LateUpdate 后，Unity 调 <code>SendWillRenderCanvases</code> → 触发 willRenderCanvases 事件 → PerformUpdate 执行。强制刷新路径：用户调 <code>Canvas.ForceUpdateCanvases()</code> 同步触发 PerformUpdate，不依赖 LateUpdate 时序。</p>
+<p>关键理解：PerformUpdate 是同步执行的，会在当前帧的 willRenderCanvases 事件里完整执行完，不跨帧。所以 PerformUpdate 执行过程中对 UI 的修改不会立即触发新一轮重建，而是标记脏、推迟到下一帧的 willRenderCanvases 处理。</p>
+<h1 id="四、PerformUpdate-执行流程"><a href="#四、PerformUpdate-执行流程" class="headerlink" title="四、PerformUpdate 执行流程"></a>四、PerformUpdate 执行流程</h1><p>执行顺序固定，是理解 UGUI 性能优化的关键。</p>
+<p>第一步清理无效元素：遍历两个队列，检查每个元素是否仍有效（GameObject 是否被销毁），无效则移除。这是 IndexedSet 的优势——每个元素有唯一索引，移除 O(1)，避免遍历全集的 O(n²)。</p>
+<p>第二步布局重建（Layout Rebuild）：标记 <code>m_PerformingLayoutUpdate = true</code>（防止重建中被修改）；对 m_LayoutRebuildQueue 排序，按节点在 Hierarchy 的深度从深到浅；遍历排序后列表，对每个元素依次调 <code>Rebuild(CanvasUpdate.Prelayout)</code>、<code>Rebuild(CanvasUpdate.Layout)</code>、<code>Rebuild(CanvasUpdate.PostLayout)</code>；标记 false；调每个元素的 <code>LayoutComplete</code>；清空队列。</p>
+<p>为什么要排序：官方说法是，一些布局脚本重建时可能改子布局大小，父布局先算不会因为子布局没重建而得到错误结果（递归顺序仍能得到正确结果），但问题是后面子布局才执行重建，会导致子布局尺寸自己又重新算一遍，把之前算的覆盖了。</p>
+<p>第三步裁剪更新（Clipping Update）：调 <code>ClipperRegistry.Cull()</code>，处理所有 RectMask2D 的裁剪区域计算。这一步在布局确定后、图形重建前，因为裁剪区域依赖布局后的最终尺寸。</p>
+<p>第四步图形重建（Graphic Rebuild）：标记 <code>m_PerformingGraphicUpdate = true</code>；遍历 m_GraphicRebuildQueue（无需排序，图形重建不依赖父子层级）；对每个元素调 <code>Rebuild(CanvasUpdate.PreRender)</code> 和 <code>Rebuild(CanvasUpdate.LatePreRender)</code> 生成网格；标记 false；调 <code>GraphicUpdateComplete</code>；清空队列。</p>
+<p>为什么裁剪在布局和图形之间：布局确定 UI 最终尺寸位置，裁剪基于这些尺寸算区域，图形生成网格时应用裁剪结果决定哪些顶点保留或裁掉。</p>
+<h1 id="五、锁定标志的作用"><a href="#五、锁定标志的作用" class="headerlink" title="五、锁定标志的作用"></a>五、锁定标志的作用</h1><p>两个锁定标志：<code>m_PerformingLayoutUpdate</code> 和 <code>m_PerformingGraphicUpdate</code>。</p>
+<p>Graphic 或 Layout 在 Rebuild 过程中被修改（如触发新的 SetLayoutDirty），注册方法会检查标志：正在执行布局重建时，新的布局脏标记不会立即加入当前队列，也不会推迟到下一帧，而是直接忽略；图形同理。</p>
+<p>意义：防止 PerformUpdate 执行中队列被不断插新元素导致死循环或同帧无限膨胀，保证每帧 UI 重建数量确定可控。核心是避免在重建阶段对 UI 修改（或自己强制重建）。</p>
+<h1 id="六、优化启示"><a href="#六、优化启示" class="headerlink" title="六、优化启示"></a>六、优化启示</h1><p>减少一次性触发大量 Dirty：PerformUpdate 同步执行，同帧触发大量 SetLayoutDirty&#x2F;SetVerticesDirty 会在本帧 willRenderCanvases 集中处理，造成 CPU 峰值。大量元素列表更新别同帧一次性激活或改所有子元素，建议分帧更新，每帧处理 10~20 个元素，把重建开销分摊多帧。SetActive(false) 能在批量修改（增删子节点）时临时关父节点，防布局抖动。避免 Update 里频繁改 UI 属性。</p>
+<p>理解布局排序代价：布局重建要对 m_LayoutRebuildQueue 排序（按深度），涉及比较和交换，复杂 UI 有不可忽略开销。尽量减 LayoutGroup 嵌套层数；静态 UI 考虑禁 ContentSizeFitter 等自动布局组件、手动设尺寸，自动布局组件容易导致频繁 LayoutRebuild。</p>
+<p>图形队列无需排序：图形重建不排序（Graphic 网格生成不依赖父子层级），所以同 Canvas 下大量 Graphic 的重建开销主要来自网格生成（OnPopulateMesh），不是排序。优化方向是减网格复杂度（降顶点数）。</p>
+<h1 id="七、与-Graphic、Batcher-的关系"><a href="#七、与-Graphic、Batcher-的关系" class="headerlink" title="七、与 Graphic、Batcher 的关系"></a>七、与 Graphic、Batcher 的关系</h1><table>
+<thead>
+<tr>
+<th>组件</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Graphic</code></td>
+<td>生成网格数据，标记脏状态</td>
+</tr>
+<tr>
+<td><code>CanvasUpdateRegistry</code></td>
+<td>收集脏元素，调度 Rebuild 顺序</td>
+</tr>
+<tr>
+<td><code>ICanvasElement</code></td>
+<td>统一的 Rebuild 接口，Graphic 和 LayoutGroup 实现</td>
+</tr>
+<tr>
+<td><code>Canvas</code></td>
+<td>每帧末尾触发 willRenderCanvases，最终发起 DrawCall</td>
+</tr>
+</tbody></table>
+<p>CanvasUpdateRegistry 连接「脏标记产生」和「网格数据生成」。没有它，Graphic 的修改不会自动触发重建；没有 Canvas 的 willRenderCanvases，PerformUpdate 也不会被调。它们共同构成 UGUI 渲染管线的调度层。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="https://avvywenna.github.io">Avywenna</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="https://avvywenna.github.io/2026/07/02/CanvasUpdateRegistry/">https://avvywenna.github.io/2026/07/02/CanvasUpdateRegistry/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles on this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless otherwise stated.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Unity/">Unity</a><a class="post-meta__tags" href="/tags/UGUI/">UGUI</a><a class="post-meta__tags" href="/tags/CanvasUpdateRegistry/">CanvasUpdateRegistry</a></div><div class="post-share"><div class="social-share" data-image="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/07/02/UGUI%20Batches/" title="Unity UGUI 合批机制深度解析"><img class="cover" src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">Previous</div><div class="info-item-2">Unity UGUI 合批机制深度解析</div></div><div class="info-2"><div class="info-item-1">深入理解 UGUI 的合批原理、深度计算机制与实用优化策略</div></div></div></a><a class="pagination-related" href="/2026/07/01/Graphic/" title="UGUI 源码剖析 —— Graphic 核心机制"><img class="cover" src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">Next</div><div class="info-item-2">UGUI 源码剖析 —— Graphic 核心机制</div></div><div class="info-2"><div class="info-item-1">深入理解 UGUI 中 Graphic 类的底层原理与性能优化要点</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>Related Articles</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/07/13/Image/" title="UGUI 源码剖析 —— Image 组件"><img class="cover" src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-13</div><div class="info-item-2">UGUI 源码剖析 —— Image 组件</div></div><div class="info-2"><div class="info-item-1">深入理解 UGUI 中 Image 组件的渲染机制与网格生成逻辑</div></div></div></a><a class="pagination-related" href="/2026/07/17/ScrollRect/" title="UGUI 源码剖析 —— ScrollRect 组件"><img class="cover" src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-17</div><div class="info-item-2">UGUI 源码剖析 —— ScrollRect 组件</div></div><div class="info-2"><div class="info-item-1">深入理解 UGUI 中 ScrollRect 的布局、交互与物理模拟机制</div></div></div></a><a class="pagination-related" href="/2026/07/08/UGUI%20Event%20System/" title="UGUI 源码剖析 —— EventSystem 事件系统"><img class="cover" src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-08</div><div class="info-item-2">UGUI 源码剖析 —— EventSystem 事件系统</div></div><div class="info-2"><div class="info-item-1">深入理解 UGUI 事件系统的调度机制与源码实现</div></div></div></a><a class="pagination-related" href="/2026/07/01/Graphic/" title="UGUI 源码剖析 —— Graphic 核心机制"><img class="cover" src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-01</div><div class="info-item-2">UGUI 源码剖析 —— Graphic 核心机制</div></div><div class="info-2"><div class="info-item-1">深入理解 UGUI 中 Graphic 类的底层原理与性能优化要点</div></div></div></a><a class="pagination-related" href="/2026/07/10/StandaloneInputModule/" title="UGUI 源码剖析 —— StandaloneInputModule"><img class="cover" src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-10</div><div class="info-item-2">UGUI 源码剖析 —— StandaloneInputModule</div></div><div class="info-2"><div class="info-item-1">StandaloneInputModule</div></div></div></a><a class="pagination-related" href="/2026/07/04/ClipperRegistry/" title="UGUI 源码剖析 —— ClipperRegistry 与 RectMask2D"><img class="cover" src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-04</div><div class="info-item-2">UGUI 源码剖析 —— ClipperRegistry 与 RectMask2D</div></div><div class="info-2"><div class="info-item-1">深入理解 UGUI 中 ClipperRegistry 的裁剪调度机制与 RectMask2D 实现原理</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/icon.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Avywenna</div><div class="author-info-description">転がる岩、君に朝が降る</div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">24</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">17</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">4</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/Avvywenna"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/Avvywenna" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="https://space.bilibili.com/237232911" target="_blank" title="BiliBili"><i class="fab fa-bilibili" style="color: #fb7299;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">hi~ 是迷路的小猫咪吗</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%80%E3%80%81CanvasUpdateRegistry-%E6%98%AF%E4%BB%80%E4%B9%88"><span class="toc-number">1.</span> <span class="toc-text">一、CanvasUpdateRegistry 是什么</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E6%A0%B8%E5%BF%83%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84-IndexedSet"><span class="toc-number">2.</span> <span class="toc-text">二、核心数据结构 IndexedSet</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E4%B8%8E%E8%A7%A6%E5%8F%91%E6%97%B6%E6%9C%BA"><span class="toc-number">3.</span> <span class="toc-text">三、生命周期与触发时机</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%9B%9B%E3%80%81PerformUpdate-%E6%89%A7%E8%A1%8C%E6%B5%81%E7%A8%8B"><span class="toc-number">4.</span> <span class="toc-text">四、PerformUpdate 执行流程</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E9%94%81%E5%AE%9A%E6%A0%87%E5%BF%97%E7%9A%84%E4%BD%9C%E7%94%A8"><span class="toc-number">5.</span> <span class="toc-text">五、锁定标志的作用</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E4%BC%98%E5%8C%96%E5%90%AF%E7%A4%BA"><span class="toc-number">6.</span> <span class="toc-text">六、优化启示</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%83%E3%80%81%E4%B8%8E-Graphic%E3%80%81Batcher-%E7%9A%84%E5%85%B3%E7%B3%BB"><span class="toc-number">7.</span> <span class="toc-text">七、与 Graphic、Batcher 的关系</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/CPP%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="C++ 知识手账"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="C++ 知识手账"/></a><div class="content"><a class="title" href="/2026/12/31/CPP%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="C++ 知识手账">C++ 知识手账</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/XLua%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="XLua 知识手账"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="XLua 知识手账"/></a><div class="content"><a class="title" href="/2026/12/31/XLua%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="XLua 知识手账">XLua 知识手账</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/%E5%9B%BE%E5%BA%8A%E6%90%AD%E5%BB%BA/" title="GitHub图床搭建"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="GitHub图床搭建"/></a><div class="content"><a class="title" href="/2026/12/31/%E5%9B%BE%E5%BA%8A%E6%90%AD%E5%BB%BA/" title="GitHub图床搭建">GitHub图床搭建</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/%E7%AE%80%E5%8D%95%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/" title="基于Hexo + GitHub Page的博客搭建碎碎念"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo@main/btr2.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="基于Hexo + GitHub Page的博客搭建碎碎念"/></a><div class="content"><a class="title" href="/2026/12/31/%E7%AE%80%E5%8D%95%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/" title="基于Hexo + GitHub Page的博客搭建碎碎念">基于Hexo + GitHub Page的博客搭建碎碎念</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/31/C#%20%E5%BC%82%E6%AD%A5%E6%9C%BA%E5%88%B6/" title="Untitled">Untitled</a><time datetime="2026-12-31T18:17:41.545Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By Avywenna</span><span class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.4</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Reading Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table of Contents"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.4"></script><script src="/js/main.js?v=5.5.4"></script><div class="js-pjax"></div><div class="aplayer no-destroy" data-id="17791700195" data-server="netease" data-type="playlist" data-fixed="true" data-autoplay="true"> </div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/metingjs/dist/Meting.min.js"></script><script>(() => {
+  const destroyAplayer = () => {
+    if (window.aplayers) {
+      for (let i = 0; i < window.aplayers.length; i++) {
+        if (!window.aplayers[i].options.fixed) {
+          window.aplayers[i].destroy()
+        }
+      }
+    }
+  }
+
+  const runMetingJS = () => {
+    typeof loadMeting === 'function' && document.getElementsByClassName('aplayer').length && loadMeting()
+  }
+
+  btf.addGlobalFn('pjaxSend', destroyAplayer, 'destroyAplayer')
+  btf.addGlobalFn('pjaxComplete', loadMeting, 'runMetingJS')
+})()</script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || item.innerHTML || ""
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    if (e.request.status === 404) {
+      false
+        ? pjax.loadUrl('/404.html')
+        : window.location.href = e.request.responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>

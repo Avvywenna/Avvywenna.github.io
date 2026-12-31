@@ -1,0 +1,683 @@
+<!DOCTYPE html><html lang="zh" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Welcome | Welcome</title><meta name="author" content="Avywenna"><meta name="copyright" content="Avywenna"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="referrer" content="no-referrer"><meta name="description" content="基础数据类型     值类型有哪些？     - 基本类型（int、long、float、double、char、bool）     - 结构体 struct     - 枚举 enum      引用类型有哪些？     - 所有类实例     - 数组     - string      值类型和引用类型的区别&#x2F;特点？     - 值类型变量持有值对象本身，当进行赋值、参数传递、闭包逃逸时，是">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Welcome">
+<meta property="og:url" content="https://avvywenna.github.io/private/%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%E5%85%AB%E8%82%A1%E4%BD%93%E7%B3%BB/C#%20%E7%9F%A5%E8%AF%86%E6%A1%86%E6%9E%B6.html">
+<meta property="og:site_name" content="Welcome">
+<meta property="og:description" content="基础数据类型     值类型有哪些？     - 基本类型（int、long、float、double、char、bool）     - 结构体 struct     - 枚举 enum      引用类型有哪些？     - 所有类实例     - 数组     - string      值类型和引用类型的区别&#x2F;特点？     - 值类型变量持有值对象本身，当进行赋值、参数传递、闭包逃逸时，是">
+<meta property="og:locale">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/icon.jpg">
+<meta property="article:published_time" content="2026-12-31T18:17:41.547Z">
+<meta property="article:modified_time" content="2026-12-31T18:17:41.547Z">
+<meta property="article:author" content="Avywenna">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/icon.jpg"><script type="application/ld+json"></script><link rel="shortcut icon" href="/"><link rel="canonical" href="https://avvywenna.github.io/private/%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%E5%85%AB%E8%82%A1%E4%BD%93%E7%B3%BB/C#%20%E7%9F%A5%E8%AF%86%E6%A1%86%E6%9E%B6.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.5.4"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', 'ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Failed',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: 'Load More'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Welcome',
+  isHighlightShrink: false,
+  isToc: false,
+  pageType: 'page'
+}</script><meta name="generator" content="Hexo 8.1.2"></head><body><div id="loading-box"><div class="loading-left-bg"></div><div class="loading-right-bg"></div><div class="spinner-box"><div class="configure-border-1"><div class="configure-core"></div></div><div class="configure-border-2"><div class="configure-core"></div></div><div class="loading-word">Loading...</div></div></div><script>(()=>{
+  const $loadingBox = document.getElementById('loading-box')
+  const $body = document.body
+  const preloader = {
+    endLoading: () => {
+      if ($loadingBox.classList.contains('loaded')) return
+      $body.style.overflow = ''
+      $loadingBox.classList.add('loaded')
+    },
+    initLoading: () => {
+      $body.style.overflow = 'hidden'
+      $loadingBox.classList.remove('loaded')
+    }
+  }
+
+  preloader.initLoading()
+
+  if (document.readyState === 'complete') {
+    preloader.endLoading()
+  } else {
+    window.addEventListener('load', preloader.endLoading)
+    document.addEventListener('DOMContentLoaded', preloader.endLoading)
+    // Add timeout protection: force end after 7 seconds
+    setTimeout(preloader.endLoading, 7000)
+  }
+
+  if (true) {
+    btf.addGlobalFn('pjaxSend', preloader.initLoading, 'preloader_init')
+    btf.addGlobalFn('pjaxComplete', preloader.endLoading, 'preloader_end')
+  }
+})()</script><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/icon.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">24</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">17</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">4</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div></div></div></div><div class="page" id="body-wrap"><header class="not-home-page" id="page-header" style="background: transparent;"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Welcome</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="page-site-info"><h1 id="site-title"></h1></div></header><main class="layout" id="content-inner"><div id="page"><div class="container" id="article-container"><h1 id="基础"><a href="#基础" class="headerlink" title="基础"></a>基础</h1><pre><code>数据类型
+    值类型有哪些？
+    - 基本类型（int、long、float、double、char、bool）
+    - 结构体 struct
+    - 枚举 enum
+
+    引用类型有哪些？
+    - 所有类实例
+    - 数组
+    - string
+
+    值类型和引用类型的区别/特点？
+    - 值类型变量持有值对象本身，当进行赋值、参数传递、闭包逃逸时，是通过拷贝实现的，作为方法内部变量时，跟随方法调用在调用栈上分配，不受GC管理，在离开作用域时自动释放。
+    - 引用类型变量持有的是指向堆上的指针，当进行赋值、参数传递和闭包逃逸时，拷贝的是引用，也就是会指向同一个对象，引用类型对象的分配由GC管理，当对象没有被引用时，会在GC的时候进行回收。
+
+    数据转换的方式？
+    - 显示转换
+    - 隐式转换
+
+装箱和拆箱
+    装箱和拆箱是？
+    - 装箱是指值类型对象通过引用类型变量接收时，会从gc堆中分配一个区域用于存放值类型对象，将值类型对象封装为引用类型。
+    - 拆箱是指将之前装箱的对象，通过显示类型转换赋值给值类型变量。
+    - 频繁的装箱拆箱会容易导致性能下降，装箱会导致gc压力增加，拆箱则需要进行类型检查，是我们应该避免的行为
+
+    如何避免装箱？
+        1. 协程 不要写 yield return 0 而是 yield return null （编译器会将yield return xxx 编译为给Current 赋值，而Current 是object类型的）
+        2. 使用泛型和泛型集合来保证类型安全
+        3. 值类型避免调用引用类型基类的虚方法（如Object.ToString()）
+        4. struct 可以对 Object 上的方法进行按需重写避免装箱
+
+泛型
+    泛型如何确定实际类型？
+    - C#是强类型语言，在编译时确定实际的类型，即根据实际类型生成确定的机器码。对于值类型和引用类型，编译器会采取不同的生成策略：
+        对于引用类型，编译器会采取泛型共享策略，所有引用类型都共用一份泛型机器码。原因是所有引用类型在底层都只是一个指针（固定的长度），大小一致，操作方式也一致，因此引用类型的泛型代码共享同一份机器码
+        对于值类型，则需要各自生成专属的、特化过的机器码。原因是不同的值类型，其大小和内存布局千差万别。
+
+        大量的值类型泛型调用，会导致内存上涨
+
+    泛型在编译时确定，但是编译时机分为运行时编译（JIT），和提前编译(AOT)。
+    运行时编译：
+        Unity的脚本后端Mono使用的就是JIT代码编译，其流程是：将C#编译为IL -&gt; IL和Mono运行时打包 -&gt; JIT编译器在首次执行代码时进行编译
+        优点是JIT编译器可以根据具体的硬件、环境进行代码优化；支持动态代码生成；支持动态代码加载等
+        缺点是启动性能稍慢，代码不可预测，且更容易被反编译
+    
+    提前编译：
+        Unity的脚本后端IL2CPP使用的是AOT代码编译，其流程是：将C#编译为IL -&gt; IL转换为C++ -&gt; 将C++编译为指定平台的机器码 -&gt; 机器码跟随IL2CPP运行时打包
+        优点是AOT会对代码进行裁剪，没有使用过的代码不会被编译，由于进行提前编译，所以启动性能得到提升，由于直接运行机器码，因此提高了被反编译的难度
+        缺点是相对的，如无法根据实际硬件进行代码优化，不支持动态代码生成等。在泛型编译时，无法检测一些通过反射调用的代码，导致相关泛型没有生成特化的机器码，但是可以通过显示调用、创建这些对象来让编译器对这些泛型生成特化的机器码。
+
+字符串 string
+    string 的特性？
+        引用类型，不可变性、线程安全
+        为什么不可变：
+            string的不可变性可以让他被多个地方复用，即同一个字符串在内存中只存在一份，节省空间，并且保证线程安全
+    string 的API？
+        具有可以查找、定位、拼接、切片等API，但是都会新增实例
+    string 和 StringBuilder的区别
+        StringBuilder 申请一块动态区域用于实现对字符数组的频繁修改，通过ToString得到string对象，性能良好
+        string由于其不可变性，每次对string的修改都会产生新的副本，
+
+深拷贝和浅拷贝
+    区别？
+        浅拷贝只拷贝对象直接持有的字段、引用，会产生一个地址不同但是内容完全一样的对象，对其中一个对象的引用类型字段修改会影响另一个对象。
+        深拷贝是不仅拷贝直接引用的字段，也会递归靠字段本身，最终得到的是在内存上完全不一样的两个对象，他们的修改不会相互影响。
+    实现方式？
+        浅拷贝通过新建对象，用目标对象的字段进行赋值即可
+        深拷贝则需要通过递归实现，并且需要通过缓存处理循环引用的情况
+
+for 和 foreach
+    区别？
+        for循环可以控制遍历的步长，可以在遍历过程中修改数组，并且for循环不会产生GC，但是只能遍历数组/线性表
+        foreach循环本质是利用IEnumerator迭代器，无法控制步长，也不能在遍历的时候修改列表，因为迭代器内部会对版本号检验，修改会导致异常，好处是使用方便，遍历对象不一定需要是线性表，可以自定义遍历顺序
+        有一些集合在GetEnumerator的时候会创建新对象，且该对象是临时的。
+
+    关于GC
+        对于数组的foreach，由于数组是定长的，编译器会优化成for循环 不会导致GC
+        对于List，内部定义了一个struct类型的迭代器，因此也不会产生GC
+        但是有一些容器是会产生的，因此需要看情况
+
+static
+    静态字段存放在？
+        静态字段存放在静态存储区
+    静态构造器？
+        静态构造器是类被加载时调用的构造器，跟任何实例无关，静态构造器无修饰符，无参数，会被系统自动调用，并且在任何静态变量访问之前调用，如果没有实现静态构造器，编译器会自动生成默认的静态构造器，
+    线程安全？
+        静态字段是线程不安全的，多线程环境下需要通过lock访问
+
+lock
+    lock 作用于一个object。
+    object在内存中实例化时，由三个部分组成，从低地址到高地址分别是：对象头、方法表指针、实例字段数据。
+        对象头（8字节）：
+            1.同步块索引，用于线程同步。同步块是指 SyncBlock由CLR管理，该索引指向就是这个表内。
+            2. GC标记位，用于标记GC时是否存活，以及年代。
+
+        方法表指针（8字节）：
+            指向方法表，方法表存储这个对象的所有 “类型元数据”。CLR通过这个指针知道这个对象的类型、父类是谁、有哪些方法、有哪些实例字段等，方法表是同类型实例共享的，由C++动态创建，存储在加载器堆(Loader heap，非托管内存，由C++管理)。
+                **静态字段就存储在方法表中，不属于任何实例**
+                方法表来源：C#源码 -&gt; IL 和 元数据 -&gt; 类加载时根据元数据创建 -&gt; 方法表
+
+            如果是泛型对象，它的方法表指针会指向特化之后的方法表。
+
+        实例字段数据：
+            存放对象的成员变量。如果是值类型，存储的是真实数据。如果是引用类型，存储的是指向堆内存的指针。
+            内存对齐：为了保证CPU读取效率，CLR会对齐内存，例如在64位系统下，字段所占用的大小按8字节对齐，如果字段不需要8字节，那么CLR会留下空白字节用于填补（至少8字节）。
+
+        因此在C#中new object()时，由于object没有任何实例字段，因此至少是8 + 8 + 0 = 16字节（在64位系统），由于内存对齐的机制，字段数据至少为8字节，因此object至少会分配24字节。
+
+    在进行lock的时候，会修改object的同步块索引，当其他线程继续访问时，检测到同步块索引不为零，就会被阻塞等待。
+
+    lock 语句块底层通过try .. finally 语句块将内部代码包裹，确保在任何情况下lock 的对象都可以被释放，防止永久阻塞线程。
+
+ref 和 out、in 的区别
+    本质都是传递变量（不管是值类型还是引用类型）在栈上的指针，传递过去之后，读取和修改都是原来栈上的值。
+    
+    ref 需要变量提前初始化，方法内的修改会直接修改实参，常用于避免struct传递时发生大体积的拷贝，支持参数读写
+    out 则用于接收返回值，传递之前需要先声明变量，可以不赋值，但是要求在方法体内对该参数进行赋值
+    in 同样会传递变量在栈上的指针，跟ref的区别是方法内部只能读取不能修改，对于复杂结构体变量，使用in或者ref还可以节省拷贝的开销。
+
+重载和重写
+    重载是同一个类中，对同一个方法名，通过声明不同的参数类型和个数来进行多逻辑实现
+    重写是指在继承基类中子类覆盖基类virtual方法
+
+    跟重写相似的是隐藏，隐藏方法使用关键字new，即子类声明了一个跟基类重名的方法。
+    当使用基类引用指向子类实例时，调用重名方法会调用基类的实现，使用子类引用指向子类实例时，调用的则是子类的实现。
+
+    override 和 new 的本质区别在于 方法槽的处理以及调用指令的区别
+        在声明变量并且实例化时，例如：
+            Animal a = new Dog();
+            a.MakeSound();
+        Animal是编译时类型，a是栈上的一个变量，存储的是 Dog 实例在堆上的指针。
+        new Dog()会在堆上分配空间，其中方法表指针指向的是实例类型的方法表即Dog的方法表。
+
+        对于Dog类，它的override方法会直接替换父类同名的方法在方法槽上的值，例如Animal有一个MakeSound方法，在方法槽第三个位置，那么override之后的方法会覆盖掉这个位置的指针，指向子类自己的实现。
+        它的new方法，则不会覆盖而是另外在新的位置记录自己的方法指针。
+
+        因此在上面的例子中，a的编译时类型是Animal，接着尝试调用a的MakeSound，这时编译器会去Animal的方法表中查找MakeSound在方法槽的位置，假设在Slot #3，那么编译器会生成callvirt的指令调用这个位置的方法。如果MakeSound被Dog重写，那么该位置的方法已经被替换为Dog的实现；如果MakeSound被Dog new，那么该位置还是原来基类的方法，此时a执行的是基类的实现。
+
+        如果例子改为 Dog d = new Dog();
+                    d.MakeSound();
+        此时编译时类型变为Dog，同样需要查找MakeSound在哪个方法槽。如果MakeSound是重写的，那么这个方法是跟基类同名方法是在同一个位置，也就是Slot #3，如果MakeSound是new的，那么这个方法可能就是在Slot #4了，此时d执行的就是子类的实现。
+
+        编译时类型的作用
+            一、在编译时检查方法调用是否合法
+            二、做方法的寻址坐标
+            三、分配内存大小和转换的依据，虽然引用类型在栈上都是占用一个字节，但是对于值类型，会根据编译时类型会分配不同的大小。
+
+委托、event、Action、Func
+    委托关键字 delegate 用于声明一个方法签名（方法的类型），如 delegate Work(int time)，这里的Work是一个委托类型，它对应的是具有同样参数列表的具体方法（这里是一个int）。
+
+    Action、Func都是Unity声明的委托，并且都有多个重载。
+    通过Action&lt;int&gt; aa = (x) =&gt; x = x + 1（lamda匿名函数） 或者 Action&lt;int&gt; aa = SomeInstance.Dosomething（闭包） 来实例化委托
+
+    委托实例本质都是多播委托，即本质是一个委托列表，通过+=、-=来添加或者移除委托实例
+
+    event（关键字） 是对委托实例的修饰。它在底层会对委托实例进行封装，生成了 add 和 remove 两个访问器。
+    它把委托实例变成了私有字段，外部只能通过 += 和 -= 来操作，不能直接直接修改，也不能在外部直接调用 Invoke()。这就防止了外部恶意清空别人的订阅，或者随意触发事件。
+
+    使用场景？
+    用作回调
+    用于事件系统
+
+    添加/移除委托的时候实际发生了什么？会产生GC吗？
+    添加委托+=本质是语法糖，实际上通过Delegate.Combine(oldDelegate, new Delegate(匿名方法 or 方法引用))来绑定委托，会实例化一个新的委托实例
+
+    移除委托-=本质是通过Delegate.Remove(oldDelegate, new Delegate(匿名方法 or 方法引用)) 来移除委托，同样会实例化一个委托实例
+
+    在移除的时候，内部会遍历委托实例对比它们指向同一个类的同一个方法（Method 相等），并且目标对象（Target）也是同一个。因此+=匿名方法会导致无法-=因为每个匿名方法都不一样
+
+    lambda和匿名方法是？
+    匿名方法：Action&lt;int&gt; action = delegate(int x) { Console.WriteLine(x); };
+    lambda：Action&lt;int&gt; action = x =&gt; Console.WriteLine(x);
+
+    lambda跟匿名方法两种写法本质上没有区别，匿名方法是C# 2.0引入的语法，而 lambda 是C# 3.0引入的语法糖。
+    本质上都会在运行时新建委托实例，如果引用了外部变量，那么会升级为闭包实例。
+    区别：lambda 表达式不只是可以用于生成委托，还可以用于生成表达式树（？）
+
+    lambda和匿名方法是否会导致gc？
+    如果没有捕获外部变量，那么对于现代编译器，会将匿名委托生成一个静态单例，重复的执行不会重复生成实例
+    如果捕获了外部变量，那么这里会形成闭包，每次执行都会生成新的闭包实例，频繁的调用会引起gc压力
+
+async/await
+    本质是什么？
+    本质是状态机，编译器首先会将async方法封装为状态机（struct 继承 IAsyncStateMachine），每一个await对应一个state，在await处通过给Task的awaiter绑定的回调的方式实现在任务完成时自动执行下一步，通过 MoveNext 状态机进入到下一个状态，直到所有 await 语句处理完成。
+
+    async 关键字作用就是告诉编译器这个方法需要由一个状态机实现。
+
+    什么情况会产生GC？
+    当await的任务需要挂起的时候，状态机会被装箱到堆上，从而产生GC，否则状态机会在栈上同步完成，不会gc
+
+    状态机装箱后谁持有？
+    状态机装箱后，被对应的async方法的Task持有
+    我们在写async方法时，不会主动创建Task，这个Task 由 AsyncTaskMethodBuilder 创建，用于返回给调用者，具体是这样的：
+    Task -&gt; （间接通过awaiter） -&gt; 回调委托 -&gt; 状态机实例 -&gt; 调用状态机MoveNext()
+
+    每当完成一个回调，到达下一个状态时，会清空上一次绑定的回调，并且重新获取awaiter、再次绑定
+</code></pre>
+<h1 id="集合"><a href="#集合" class="headerlink" title="集合"></a>集合</h1><pre><code>ArrayList
+    是什么？优势？缺陷？
+    ArrayList 是动态数组，元素类型是object，可以同时插入不同类型的对象
+    相对于静态数组优势是动态扩容
+    缺陷是存储值类型会导致装箱，且读取的时候需要拆箱显示类型转换，如果是存储了不同类型的对象则容易发生类型安全问题
+
+    跟数组的区别？
+    ArrayList 自动扩容，并且支持多类型对象存储
+
+    跟泛型List的区别？
+    泛型List通过泛型来约束数组的类型，不支持多类型对象
+    由于通过泛型类型约束，因此避免产生装箱拆箱，是一个类型安全的动态数组
+
+泛型List
+    原理？
+    跟ArrayList一样是动态数组（线性表），通过泛型约束保证类型安全以及避免装箱拆箱
+    优势？缺陷？
+    优势是类型安全、可以通过下标索引，插入删除效率低
+
+    扩容的时候会产生GC，因为会创建新的数组，将旧数组拷贝到新数组中，旧数组由GC收集回收
+
+    插入\移除元素则需要进行线性复杂度的拷贝操作
+
+    线程不安全，多线程环境读写需要手动加锁
+
+    List的使用通常需要提前预留合适的空间，例如预留1000个元素，避免频繁的扩容
+
+泛型Dictionary
+    优势？
+    跟HashTable的区别依旧在于类型安全和装箱拆箱上，跟线性表的区别则在于移除、插入快（节省了挪动数组的过程），查找不一定快，因为涉及到哈希冲突寻址，同样支持动态扩容，扩容过程同样耗时，因为涉及重新哈希以及数组重新申请
+
+    底层原理？buckets 和 entries 的作用是？
+    底层基于哈希表实现，通过计算key的哈希值散列找到数组下标，冲突通过拉链法解决，但是扩容代价高，日常使用推荐在初始化的时候就预留足够的空间。
+
+    **实现细节**
+    buckets叫做桶，而 entries是线性表，两个都是数组并且大小一致，key通过哈希值散列得到一个下标，这个下标会用于索引buckets，buckets存储的是指向entries的下标。
+
+    ** 关键理解 ** ：buckets 是随机访问，entries 是顺序访问
+
+    即哈希值的映射跟实际存储顺序是分离的，如果索引到buckets的结果是null的话，说明这是一个新的key，字典会将新元素(键值对)顺序插入到entries中（或者从freelist中取出一个空闲位置插入），然后将此时在entries插入的下标存在buckets中，同时维护当前entries被使用过的最后的下标。
+
+    当entries没有空闲位置插入时（下标已经到头了，并且freeList是空的），会创建容量更大的数组（容量使用一个素数数组预制了很多容量参考，使用素数是为了让哈希值取模（hash % length）后的分布更加均匀，极大地减少哈希冲突），然后重新对旧数据计算哈希和插入，旧数组留在堆里等GC。
+
+    当移除元素时，若导致entries上空出来的一个位置，那么会使用freeList将这些空闲位置链接起来，后面插入新元素会优先填上这些空位。
+
+    跟HashTable的区别？
+    类型安全的不同是一个， HashTable底层实现跟字典不太一样，hashtable只有一个buckets，元素是直接存储在buckets上，当哈希冲突时，会通过另外的散列函数计算一个寻址步长来查找空位，这个实现相比字典要低效，不管是寻址效率还是空间利用率
+
+    Hashtable 的扩容是 2 的幂（因为它是按位与操作来取模，必须要求容量是 2 的幂）
+</code></pre>
+<h1 id="进阶"><a href="#进阶" class="headerlink" title="进阶"></a>进阶</h1><pre><code>面向对象
+    面向对象的三大特点？
+    封装 继承 多态
+
+面向接口
+    跟抽象类的区别？
+        抽象类表达的是 是不是 的关系
+        接口表达的是 能不能 的关系
+
+C# new 关键字
+    new关键字的作用？
+    用作实例类时：为对象分配空间，初始化字段，调用构造器，返回堆上引用
+    用作实例结构体时：会为结构体调用构造器以及初始化字段为默认值
+    用作方法时，表示子类自己声明一个跟基类重命方法，但是不会覆盖基类方法
+
+
+    创建对象时CLR做了什么？
+    计算内存：CLR 计算对象所需的内存大小（对象头(8字节 syncblockindex、gc mark) + 方法表指针(8字节) + 实例字段数据/内存对齐）。
+    分配内存：在托管堆上分配内存，并将内存空间清空（保证字段有默认值）。
+    初始化对象头：将对象的同步块索引（SyncBlock）和类型指针（MethodTable）填入对象头。
+    调用构造器：执行实例构造器（调用 newobj 指令），初始化字段。
+    返回引用：将指向该内存地址的引用压入栈中。
+
+结构体
+    有什么需要注意的？
+        结构体不能继承类，但是可以实现接口，可以有构造方法、字段、属性、成员方法
+        结构体是值类型，但是是隐式继承Object，如果调用Object的方法会导致装箱，可以通过override避免
+        结构体的赋值是通过拷贝实现的，在对所有字段完成初始化之前，访问结构体会有异常，最好就是通过new关键字进行初始化（new关键字会自动将字段初始化为默认值，或者调用构造器）
+        也可以自己一个一个字段手动初始化
+
+        当结构体规模大时，拷贝会产生较大开销，在参数传递中考虑使用ref 、in等关键字
+        
+    在方法调用时中的生命周期？
+        通常跟随方法调用栈自动分配空间自动释放，如果被闭包捕获则会被拷贝到堆上，虽然本质不是同一个结构体了
+        如果是以类实例变量存在，则跟随类实例生命周期
+
+    用new和不用new的区别？
+        用new的话会调用构造器对字段初始化（强制对所有字段初始化）
+        不用new，则需要手动初始化
+
+类
+    析构函数是？
+    析构函数本质会被编译为对Finalize方法的重写，会在类对象被GC的时候调用（从堆上释放的时候），用于释放非托管的网络链接、文件读取的原生资源
+    通常虽然代码上已经不再引用，但是释放的实际会被延迟到GC（简单来说就是调用时机不确定）
+
+    跟IDepose接口的区别是IDepose接口会在需要的时候调用，时机由开发者完全控制，缺点是容易遗漏，C#提供了一些语法糖来确保IDipose的调用如using()语句块
+
+    using语句块本质是try..catch..finally语句，只有实现了IDipose接口的对象才可使用using
+
+泛型
+    泛型的好处？
+        泛型的好处是在编译的时候就确保类型安全，第二个是对于不同类型的数据源，只需要编写一份代码即可
+
+    引用类型跟值类型作为泛型的具体类型时的区别
+        对于一个泛型脚本，在编译确定其实际类型时会将占位符替换为实际类型，然后生成对应类型的字节码，若占位符是引用类型，那么只需要生成一遍字节码，那么所有引用类型都可以使用，原因是所有的引用类型本质都是八个字节的指针，在脚本中访问的变量也都是访问指针，其真实对象存储在堆上，而对于占位符是值类型，需要不同的值类型各自生成一份字节码，因为值类型各自的大小不一样，需要不同的字节码分别运行，因此在大量使用值类型的泛型应用中，运行时内存一般会更大
+
+        本质区别体现在生成的操作指令对不同类型的数据会因为内存结构的区别而不同
+
+    泛型的高级用法？
+        泛型单例、泛型对象池、泛型事件系统等
+
+    协变与逆变？（out in）
+        class Animal { public string Name { get; set; } }
+        class Dog : Animal { public void Bark() { } }
+        class Cat : Animal { public void Meow() { } }
+
+        协变 —— out 关键字：
+        子类变父类，只能用于返回值
+        <figure class="highlight cs"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 注意这里的 out 关键字</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">interface</span> <span class="title">IProducer</span>&lt;<span class="keyword">out</span> <span class="title">T</span>&gt; </span><br><span class="line">&#123;</span><br><span class="line">    <span class="function">T <span class="title">Produce</span>()</span>; <span class="comment">// 只能作为返回值输出，不能作为参数输入</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 或者用系统自带的 Func：</span></span><br><span class="line"><span class="comment">// public delegate TResult Func&lt;out TResult&gt;();</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title">TestCovariance</span></span><br><span class="line">&#123;</span><br><span class="line">    <span class="function"><span class="keyword">public</span> <span class="keyword">void</span> <span class="title">Run</span>()</span></span><br><span class="line">    &#123;</span><br><span class="line">        <span class="comment">// 1. 创建一个生产狗的工厂</span></span><br><span class="line">        IProducer&lt;Dog&gt; dogProducer = <span class="keyword">new</span> DogProducer();</span><br><span class="line">        </span><br><span class="line">        <span class="comment">// 2. 协变发生！子类(Dog) 隐式转换为 父类(Animal)</span></span><br><span class="line">        IProducer&lt;Animal&gt; animalProducer = dogProducer; </span><br><span class="line">        </span><br><span class="line">        <span class="comment">// 3. 调用时，表面上是要求生产动物，实际上生产出来的是一只狗，这是安全的</span></span><br><span class="line">        Animal animal = animalProducer.Produce(); </span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title">DogProducer</span> : <span class="title">IProducer</span>&lt;<span class="title">Dog</span>&gt;</span><br><span class="line">&#123;</span><br><span class="line">    <span class="function"><span class="keyword">public</span> Dog <span class="title">Produce</span>()</span> &#123; <span class="keyword">return</span> <span class="keyword">new</span> Dog(); &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+        逆变 ———— in 关键字：
+        父类变子类，只能用于参数。
+        <figure class="highlight cs"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 注意这里的 in 关键字</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">interface</span> <span class="title">IConsumer</span>&lt;<span class="keyword">in</span> <span class="title">T</span>&gt; </span><br><span class="line">&#123;</span><br><span class="line">    <span class="function"><span class="keyword">void</span> <span class="title">Consume</span>(<span class="params">T item</span>)</span>; <span class="comment">// 只能作为参数输入，不能作为返回值</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 或者用系统自带的 Action：</span></span><br><span class="line"><span class="comment">// public delegate void Action&lt;in T&gt;(T obj);</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title">TestContravariance</span></span><br><span class="line">&#123;</span><br><span class="line">    <span class="function"><span class="keyword">public</span> <span class="keyword">void</span> <span class="title">Run</span>()</span></span><br><span class="line">    &#123;</span><br><span class="line">        <span class="comment">// 1. 创建一个能喂食“动物”的机器</span></span><br><span class="line">        IConsumer&lt;Animal&gt; animalConsumer = <span class="keyword">new</span> AnimalFeeder();</span><br><span class="line">        </span><br><span class="line">        <span class="comment">// 2. 逆变发生！父类(Animal) 隐式转换为 子类(Dog)</span></span><br><span class="line">        IConsumer&lt;Dog&gt; dogConsumer = animalConsumer; </span><br><span class="line">        </span><br><span class="line">        <span class="comment">// 3. 调用时，表面上是要求给狗喂食，实际上这机器能喂所有动物，所以完全安全</span></span><br><span class="line">        dogConsumer.Consume(<span class="keyword">new</span> Dog()); </span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title">AnimalFeeder</span> : <span class="title">IConsumer</span>&lt;<span class="title">Animal</span>&gt;</span><br><span class="line">&#123;</span><br><span class="line">    <span class="function"><span class="keyword">public</span> <span class="keyword">void</span> <span class="title">Consume</span>(<span class="params">Animal animal</span>)</span> &#123; <span class="comment">/* 喂食动物 */</span> &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+        也就是说，逆变的使用场景是，我有一个接口接收一个泛型，并且这个泛型可以接收所有的子类类型时，对这个泛型使用in修饰。而协变的使用场景是，我有一个接口，会返回一个泛型对象，并且支持将所有的子类类型都作为基类类型返回时，需要对这个泛型使用out修饰
+
+        一开始觉得绕的原因是我将animal a = new Dog(); 跟上面的例子弄混了，前者可以运行是因为dog继承自animal，而Product&lt;Animal&gt; 跟 Product&lt;Dog&gt; 没有继承关系，它们本质是不同的类型，无法隐式转换，而in out的泛型约束，是方便我们安全地进行这种转换
+
+
+反射
+    原理是？
+        反射的原理是利用类在编译时产生的元数据，来生成实例以及调用方法
+        C#源码的生命周期：
+            源码 -&gt; 由IL编译器编译为IL 和 元数据
+                 -&gt; JIT运行时编译为机器码 | 元数据在运行时被加载到加载器堆，生成方法表（反射时使用的Type对象就是方法表的封装）等
+    场景？
+        例如依赖注入框架、XLua的类型查询和生成，插件实时加载等
+        Unity 的 Inspector 面板扩展
+        JSON对象的序列化和反序列化
+        特性扫描
+
+    性能如何？
+        由于涉及元数据查询，通常开销非常大
+        装箱与拆箱：反射调用的方法参数通常被包装为 object[]。如果你传的是值类型（如 int），必定发生装箱
+        参数数组分配：每次调用 MethodInfo.Invoke()，都要在堆上分配一个新的 object[] 数组来装参数，产生 GC
+        安全性检查：运行时 CLR 会进行极其严格的类型安全检查、权限检查等
+
+    反射的坑：
+        AOT泛型限制：
+            如果通过反射生成某个值类型的泛型，如果没有显式调用的话，那么AOT很可能会没有生成对应的字节码，运行时会导致闪退
+            代码裁剪：AOT打包的时候会移除没有使用的代码
+
+
+异常
+    try-catch-finally
+    自定义异常
+    全局异常处理
+
+异步编程
+    有哪些异步任务方式？
+        async/await 通常跑在主线程
+        协程 跑在主线程
+        Task.Run 跑在线程池
+        UniTask 跑在主线程
+</code></pre>
+<h1 id="内存管理"><a href="#内存管理" class="headerlink" title="内存管理"></a>内存管理</h1><pre><code>堆内存和栈内存的工作模式？
+    主要体现在是否gc上
+
+托管和非托管资源？
+    主要体现在是否涉及托管堆内存的分配
+
+垃圾回收算法有哪些？
+    标记-清除（boehm gc）
+    标记-压缩（C# gc，支持分代）
+    三色标记-清除法（Lua，支持分代）
+    
+</code></pre>
+</div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/icon.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Avywenna</div><div class="author-info-description">転がる岩、君に朝が降る</div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">24</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">17</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">4</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/Avvywenna"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/Avvywenna" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="https://space.bilibili.com/237232911" target="_blank" title="BiliBili"><i class="fab fa-bilibili" style="color: #fb7299;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">hi~ 是迷路的小猫咪吗</div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/CPP%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="C++ 知识手账"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="C++ 知识手账"/></a><div class="content"><a class="title" href="/2026/12/31/CPP%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="C++ 知识手账">C++ 知识手账</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/XLua%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="XLua 知识手账"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="XLua 知识手账"/></a><div class="content"><a class="title" href="/2026/12/31/XLua%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="XLua 知识手账">XLua 知识手账</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/%E5%9B%BE%E5%BA%8A%E6%90%AD%E5%BB%BA/" title="GitHub图床搭建"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="GitHub图床搭建"/></a><div class="content"><a class="title" href="/2026/12/31/%E5%9B%BE%E5%BA%8A%E6%90%AD%E5%BB%BA/" title="GitHub图床搭建">GitHub图床搭建</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/%E7%AE%80%E5%8D%95%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/" title="基于Hexo + GitHub Page的博客搭建碎碎念"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo@main/btr2.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="基于Hexo + GitHub Page的博客搭建碎碎念"/></a><div class="content"><a class="title" href="/2026/12/31/%E7%AE%80%E5%8D%95%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/" title="基于Hexo + GitHub Page的博客搭建碎碎念">基于Hexo + GitHub Page的博客搭建碎碎念</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/31/C#%20%E5%BC%82%E6%AD%A5%E6%9C%BA%E5%88%B6/" title="Untitled">Untitled</a><time datetime="2026-12-31T18:17:41.545Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div></div></div><div class="card-widget card-categories"><div class="item-headline">
+            <i class="fas fa-folder-open"></i>
+            <span>Categories</span>
+            
+          </div>
+          <ul class="card-category-list" id="aside-cat-list">
+            <li class="card-category-list-item "><a class="card-category-list-link" href="/categories/Unity/"><span class="card-category-list-name">Unity</span><span class="card-category-list-count">13</span></a><ul class="card-category-list child"><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/Unity/UGUI/"><span class="card-category-list-name">UGUI</span><span class="card-category-list-count">13</span></a><ul class="card-category-list child"><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/Unity/UGUI/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/"><span class="card-category-list-name">性能优化</span><span class="card-category-list-count">1</span></a></li></ul></li></ul></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E4%BC%8A%E5%9C%B0%E7%9F%A5%E8%99%B9%E5%A4%8F%E7%9A%84%E5%A4%87%E5%BF%98%E5%BD%95/"><span class="card-category-list-name">伊地知虹夏的备忘录</span><span class="card-category-list-count">10</span></a></li>
+          </ul></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>Tags</span></div><div class="card-tag-cloud"><a href="/tags/%E5%90%88%E6%89%B9/" style="font-size: 1.1em; color: #999">合批</a> <a href="/tags/EventSystem/" style="font-size: 1.3em; color: #99a1ac">EventSystem</a> <a href="/tags/RawImage/" style="font-size: 1.1em; color: #999">RawImage</a> <a href="/tags/RectMask2D/" style="font-size: 1.1em; color: #999">RectMask2D</a> <a href="/tags/Selectable/" style="font-size: 1.1em; color: #999">Selectable</a> <a href="/tags/Mask/" style="font-size: 1.1em; color: #999">Mask</a> <a href="/tags/CanvasUpdateRegistry/" style="font-size: 1.1em; color: #999">CanvasUpdateRegistry</a> <a href="/tags/SoftMask/" style="font-size: 1.1em; color: #999">SoftMask</a> <a href="/tags/DrawCall/" style="font-size: 1.1em; color: #999">DrawCall</a> <a href="/tags/UGUI/" style="font-size: 1.5em; color: #99a9bf">UGUI</a> <a href="/tags/Unity/" style="font-size: 1.5em; color: #99a9bf">Unity</a> <a href="/tags/Graphic/" style="font-size: 1.1em; color: #999">Graphic</a> <a href="/tags/ScrollRect/" style="font-size: 1.1em; color: #999">ScrollRect</a> <a href="/tags/ClipperRegistry/" style="font-size: 1.1em; color: #999">ClipperRegistry</a> <a href="/tags/Batch/" style="font-size: 1.1em; color: #999">Batch</a> <a href="/tags/LayoutRebuilder/" style="font-size: 1.1em; color: #999">LayoutRebuilder</a> <a href="/tags/Image/" style="font-size: 1.1em; color: #999">Image</a></div></div><div class="card-widget card-archives">
+    <div class="item-headline">
+      <i class="fas fa-archive"></i>
+      <span>Archives</span>
+      
+    </div>
+  
+    <ul class="card-archive-list">
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/12/">
+            <span class="card-archive-list-date">
+              December 2026
+            </span>
+            <span class="card-archive-list-count">6</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/09/">
+            <span class="card-archive-list-date">
+              September 2026
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/07/">
+            <span class="card-archive-list-date">
+              July 2026
+            </span>
+            <span class="card-archive-list-count">13</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/05/">
+            <span class="card-archive-list-date">
+              May 2026
+            </span>
+            <span class="card-archive-list-count">3</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/02/">
+            <span class="card-archive-list-date">
+              February 2026
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+    </ul>
+  </div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>Website Info</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">Article Count :</div><div class="item-count">24</div></div><div class="webinfo-item"><div class="item-name">Unique Visitors :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">Page Views :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">Last Update :</div><div class="item-count" id="last-push-date" data-lastPushDate="2026-12-31T18:17:49.881Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By Avywenna</span><span class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.4</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.4"></script><script src="/js/main.js?v=5.5.4"></script><div class="js-pjax"></div><div class="aplayer no-destroy" data-id="17791700195" data-server="netease" data-type="playlist" data-fixed="true" data-autoplay="true"> </div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/metingjs/dist/Meting.min.js"></script><script>(() => {
+  const destroyAplayer = () => {
+    if (window.aplayers) {
+      for (let i = 0; i < window.aplayers.length; i++) {
+        if (!window.aplayers[i].options.fixed) {
+          window.aplayers[i].destroy()
+        }
+      }
+    }
+  }
+
+  const runMetingJS = () => {
+    typeof loadMeting === 'function' && document.getElementsByClassName('aplayer').length && loadMeting()
+  }
+
+  btf.addGlobalFn('pjaxSend', destroyAplayer, 'destroyAplayer')
+  btf.addGlobalFn('pjaxComplete', loadMeting, 'runMetingJS')
+})()</script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || item.innerHTML || ""
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    if (e.request.status === 404) {
+      false
+        ? pjax.loadUrl('/404.html')
+        : window.location.href = e.request.responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>

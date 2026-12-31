@@ -1,0 +1,61 @@
+单例模式 —— 全局管理器
+实现思路：
+· 纯逻辑单例：私有构造器；静态只读属性提供单例访问；
+· MonoBehaviour 单例：泛型基类MonoSingleton<T>，在 Awake 中判断是否已存在，存在则 Destroy(this) 并调用 DontDestroyOnLoad 来创建单例（创建gameobject、addcomponent）
+
+MonoSingleton：跟monobehaivor声明周期绑定的单例，常用于场景中唯一的全局管理器，且需要在各个管理器之间调用
+
+该单例模式需要支持两个部分：
+1- 通过Instance 属性实现懒加载
+代码：
+public static T Instance // 懒加载
+{
+    get 
+    {
+        if (_instance == null)
+        {
+            var go = new GameObject(typeof(T).Name);
+            _instance = go.AddComponent<T>();
+            DontDestroyOnLoad(go);
+        }
+
+        return _instance;
+    }
+    //private set { }  注意屏蔽setter
+}
+
+2- 在Awake中做去重
+代码：
+protected virtual void Awake() // 场景加载去重
+{
+    if (_instance == null)
+    {
+        _instance = this as T;
+        DontDestroyOnLoad(gameObject);
+    }
+    else if (_instance != this)
+    {
+        Destroy(gameObject);
+    }
+}
+
+前者用于在其他模块中首次调用时，进行实时加载，此方式会在场景中创建一个空物体，然后挂上组件
+后者用于在场景中手动挂组件，在方法的时候可以直接拿到实例，且防止重复实例化场景导致脚本重复实例化
+
+观察者模式（事件系统） —— 前后端解耦
+业务场景：UI界面的红点刷新、血量变化、成就系统解锁
+实现思路：
+· C#：用 event 或者 Action 委托。通过+=、-=交互
+· 全局事件中心：用一个 Dicctionary<int, Action> 存事件ID和回调，底层用 Delegate.Combine 维护，提供AddListener、RemoveListener、Broadast接口
+
+
+状态模式 —— 游戏逻辑的灵魂
+业务场景：玩家角色状态机；游戏流程
+实现思路：
+· 简单版：enum PlayerState{Idle, Run, Jump}，用if-else或者switch控制
+· 高级版：定义一个 IState 接口，包含 OnEnter、OnUpdate、OnExist 。用状态机（FSM）类管理状态切换。
+
+对象池模式 —— 性能优化的基石
+业务场景：常见于UI物品列表、场景的复用要素等
+实现思路：
+对象池通过维护一个队列或堆栈，来维护一个复用池，对使用完的对象放进池里缓存。需要注意对象回收时的状态重置（包括可能对外部数据的引用）

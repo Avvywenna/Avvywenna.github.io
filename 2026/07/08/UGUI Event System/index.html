@@ -1,0 +1,350 @@
+<!DOCTYPE html><html lang="zh" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>UGUI 源码剖析 —— EventSystem 事件系统 | Welcome</title><meta name="author" content="Avywenna"><meta name="copyright" content="Avywenna"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="referrer" content="no-referrer"><meta name="description" content="深入理解 UGUI 事件系统的调度机制与源码实现">
+<meta property="og:type" content="article">
+<meta property="og:title" content="UGUI 源码剖析 —— EventSystem 事件系统">
+<meta property="og:url" content="https://avvywenna.github.io/2026/07/08/UGUI%20Event%20System/index.html">
+<meta property="og:site_name" content="Welcome">
+<meta property="og:description" content="深入理解 UGUI 事件系统的调度机制与源码实现">
+<meta property="og:locale">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg">
+<meta property="article:published_time" content="2026-07-08T00:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-27T09:40:34.000Z">
+<meta property="article:author" content="Avywenna">
+<meta property="article:tag" content="EventSystem">
+<meta property="article:tag" content="UGUI">
+<meta property="article:tag" content="Unity">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "UGUI 源码剖析 —— EventSystem 事件系统",
+  "url": "https://avvywenna.github.io/2026/07/08/UGUI%20Event%20System/",
+  "image": "https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg",
+  "datePublished": "2026-07-08T00:00:00.000Z",
+  "dateModified": "2026-12-27T09:40:34.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Avywenna",
+      "url": "https://avvywenna.github.io"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/"><link rel="canonical" href="https://avvywenna.github.io/2026/07/08/UGUI%20Event%20System/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.5.4"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', 'ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Failed',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: 'Load More'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'UGUI 源码剖析 —— EventSystem 事件系统',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><meta name="generator" content="Hexo 8.1.2"></head><body><div id="loading-box"><div class="loading-left-bg"></div><div class="loading-right-bg"></div><div class="spinner-box"><div class="configure-border-1"><div class="configure-core"></div></div><div class="configure-border-2"><div class="configure-core"></div></div><div class="loading-word">Loading...</div></div></div><script>(()=>{
+  const $loadingBox = document.getElementById('loading-box')
+  const $body = document.body
+  const preloader = {
+    endLoading: () => {
+      if ($loadingBox.classList.contains('loaded')) return
+      $body.style.overflow = ''
+      $loadingBox.classList.add('loaded')
+    },
+    initLoading: () => {
+      $body.style.overflow = 'hidden'
+      $loadingBox.classList.remove('loaded')
+    }
+  }
+
+  preloader.initLoading()
+
+  if (document.readyState === 'complete') {
+    preloader.endLoading()
+  } else {
+    window.addEventListener('load', preloader.endLoading)
+    document.addEventListener('DOMContentLoaded', preloader.endLoading)
+    // Add timeout protection: force end after 7 seconds
+    setTimeout(preloader.endLoading, 7000)
+  }
+
+  if (true) {
+    btf.addGlobalFn('pjaxSend', preloader.initLoading, 'preloader_init')
+    btf.addGlobalFn('pjaxComplete', preloader.endLoading, 'preloader_end')
+  }
+})()</script><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/icon.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">24</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">17</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">4</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Welcome</span></a><a class="nav-page-title" href="/"><span class="site-name">UGUI 源码剖析 —— EventSystem 事件系统</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  Back to Home</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">UGUI 源码剖析 —— EventSystem 事件系统</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-07-08T00:00:00.000Z" title="Created 2026-07-08 00:00:00">2026-07-08</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-12-27T09:40:34.000Z" title="Updated 2026-12-27 09:40:34">2026-12-27</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Unity/">Unity</a><i class="fas fa-angle-right post-meta-separator"></i><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Unity/UGUI/">UGUI</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><p><code>EventSystem</code> 是 UGUI 事件系统的总调度中心，负责协调输入模块、射线检测器和事件分发，是整个交互模块的发动机。</p>
+<h2 id="一、整体架构"><a href="#一、整体架构" class="headerlink" title="一、整体架构"></a>一、整体架构</h2><p>事件系统由三部分组成：</p>
+<ol>
+<li>EventSystem + InputModule：调度层，驱动事件循环，管理输入处理策略</li>
+<li>Raycaster：检测层，执行射线检测，找出命中的 GameObject</li>
+<li>ExecuteEvents：分发层，把事件数据发给目标对象上实现了对应接口的组件</li>
+</ol>
+<p>EventSystem 本身不实现射线检测算法，也不实现具体分发逻辑，核心职责是：持有并调度当前激活的 <code>BaseInputModule</code>；作为 <code>RaycastAll</code> 的入口，遍历所有已注册的 <code>BaseRaycaster</code>。</p>
+<h2 id="二、EventSystem-与-InputModule"><a href="#二、EventSystem-与-InputModule" class="headerlink" title="二、EventSystem 与 InputModule"></a>二、EventSystem 与 InputModule</h2><p>一个场景通常只有一个 EventSystem，靠挂载 <code>BaseInputModule</code> 的派生类支持特定平台的输入处理。</p>
+<p>InputModule 的两个核心方法：</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>UpdateModule()</code></td>
+<td>更新输入模块状态，处理启用&#x2F;禁用切换</td>
+</tr>
+<tr>
+<td><code>Process()</code></td>
+<td>当前帧输入事件的主入口，由 <code>EventSystem.Update()</code> 每帧调用</td>
+</tr>
+</tbody></table>
+<p><code>EventSystem.Update()</code> 只驱动当前激活的 <code>currentInputModule</code>，也就是调 <code>currentInputModule.Process()</code>。多个 InputModule 并存的意义是按需切换（如编辑器下手动切 Standalone&#x2F;Touch）。实际项目通常只用 <code>StandaloneInputModule</code>，它内部通过 <code>ShouldActivateModule()</code> 自动适配鼠标或触摸，能同时覆盖 PC 和移动端。</p>
+<h2 id="三、完整事件流程"><a href="#三、完整事件流程" class="headerlink" title="三、完整事件流程"></a>三、完整事件流程</h2><p>从鼠标点击到 UI 响应的完整链路：</p>
+<ol>
+<li><code>EventSystem.Update()</code> 每帧调用当前 <code>StandaloneInputModule</code> 的 <code>Process()</code></li>
+<li><code>StandaloneInputModule.Process()</code> 处理当前帧输入（按下、抬起、移动、滚轮），调用 <code>EventSystem.RaycastAll(...)</code> 获取命中目标</li>
+<li><code>EventSystem.RaycastAll(...)</code> 遍历场景中所有注册的 <code>BaseRaycaster</code>，调用 <code>Raycast()</code> 收集命中结果</li>
+<li><code>GraphicRaycaster.Raycast()</code> 执行实际射线检测，遍历 GraphicRegistry 里注册的 Graphic，做矩形碰撞检测和 <code>ICanvasRaycastFilter</code> 过滤</li>
+<li>排序筛选：返回的 <code>RaycastResult</code> 列表按深度、sortingOrder、renderOrder 等优先级排序，取最高的作为命中目标</li>
+<li><code>ExecuteEvents.Execute</code> 把事件分发给目标 GameObject 上的 Handler 组件（如 <code>IPointerClickHandler</code>）</li>
+</ol>
+<p>关系链：EventSystem.Update() -&gt; XXXInputModule.Process() -&gt; EventSystem.RaycastAll() -&gt; ExecuteEvents.Execute() -&gt; OnXXXHandler</p>
+<h2 id="四、GraphicRaycaster-与-GraphicRegistry"><a href="#四、GraphicRaycaster-与-GraphicRegistry" class="headerlink" title="四、GraphicRaycaster 与 GraphicRegistry"></a>四、GraphicRaycaster 与 GraphicRegistry</h2><p><code>GraphicRaycaster</code> 不能脱离 <code>Canvas</code> 独立存在，它依赖 <code>Canvas</code> 组件获取该 Canvas 下所有可交互 Graphic。</p>
+<p>GraphicRegistry 内部维护一个字典快速查找：</p>
+<blockquote>
+<p><code>Dictionary&lt;Canvas, IndexedSet&lt;Graphic&gt;&gt;</code></p>
+</blockquote>
+<p><code>IndexedSet</code> 保证元素唯一性和稳定遍历顺序。每个 Graphic 在 <code>OnEnable</code> 时把自己注册到所属 Canvas 的集合，<code>GraphicRaycaster.Raycast()</code> 直接从集合里取目标列表。</p>
+<p>关系链：Graphic -&gt; Canvas -&gt; GraphicRegistry -&gt; GraphicRaycaster</p>
+<p>Raycast 命中判定的关键步骤：</p>
+<ol>
+<li>检查点击位置是否在 Graphic 矩形范围内</li>
+<li>检查 Graphic 世界坐标是否在事件相机视口平面内</li>
+<li>检查 <code>Graphic.raycastTarget</code> 是否为 true</li>
+<li>调 <code>ICanvasRaycastFilter.IsRaycastLocationValid()</code> 精细过滤（如 <code>Image</code> 的透明像素检测），一般比较少用</li>
+</ol>
+<h2 id="五、排序规则"><a href="#五、排序规则" class="headerlink" title="五、排序规则"></a>五、排序规则</h2><p><code>GraphicRaycaster.Raycast()</code> 返回的列表按以下优先级排序：</p>
+<ol>
+<li><code>Camera.depth</code>：不同事件相机，按渲染顺序降序（depth 大的在前）</li>
+<li><code>Raycaster.sortOrderPriority</code>：不同 Raycaster，按 sortOrder 降序</li>
+<li><code>Raycaster.renderOrderPriority</code>：不同 Raycaster，按 renderOrder 降序</li>
+<li><code>sortingLayer</code>：降序（值大的在前）</li>
+<li><code>sortingOrder</code>：Canvas 启用 <code>overrideSorting</code> 时按此降序</li>
+<li><code>Graphic.depth</code>：同一 Canvas 内相对深度降序</li>
+<li><code>distance</code>：目标距射线起点相对距离升序（近的在前）</li>
+<li><code>index</code>：射线结果本身的 index 升序</li>
+</ol>
+<p>GraphicRaycaster.Raycast() 返回多个命中目标，InputModule 取列表第一个作为命中 GameObject。默认优先级最高的对象直接处理掉事件，相当于挡住射线；需要射线穿透的场景，可以自己调 Raycast 拿目标列表做穿透业务。</p>
+<h2 id="六、事件分发机制（ExecuteEvents）"><a href="#六、事件分发机制（ExecuteEvents）" class="headerlink" title="六、事件分发机制（ExecuteEvents）"></a>六、事件分发机制（ExecuteEvents）</h2><p><code>ExecuteEvents</code> 先声明委托类型：</p>
+<figure class="highlight csharp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">public</span> <span class="built_in">delegate</span> <span class="keyword">void</span> <span class="title">EventFunction</span>&lt;<span class="title">T1</span>&gt;(<span class="params">T1 handler, BaseEventData eventData</span>)</span>;</span><br></pre></td></tr></table></figure>
+
+<p>两个参数，第一个是泛型（<code>:IEventSystemHandler</code>），第二个是 <code>BaseEventData</code>。</p>
+<p>比如拖拽事件，这样创建调用 <code>OnDrag</code> 接口的委托实例：</p>
+<figure class="highlight csharp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">private</span> <span class="keyword">static</span> <span class="keyword">readonly</span> EventFunction&lt;IDragHandler&gt; s_DragHandler = Execute;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">private</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title">Execute</span>(<span class="params">IDragHandler handler, BaseEventData eventData</span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    handler.OnDrag(ValidateEventData&lt;PointerEventData&gt;(eventData));</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><code>ExecuteEvents</code> 的两个核心方法：</p>
+<ul>
+<li><code>ExecuteHierarchy&lt;T&gt;(GameObject root, BaseEventData eventData, EventFunction&lt;T&gt; callbackFunction)</code></li>
+<li><code>Execute&lt;T&gt;(GameObject target, BaseEventData eventData, EventFunction&lt;T&gt; functor)</code></li>
+</ul>
+<p><code>ExecuteHierarchy</code> 从 root 开始自下而上遍历层级链，逐一调 <code>Execute</code>，直到 <code>Execute</code> 返回 true（事件被处理）就退出。</p>
+<p><code>Execute</code> 先通过 <code>GetEventList</code> 获取 target 上跟泛型匹配的 <code>IEventSystemHandler</code>，对每个 handler 转成 <code>EventFunction&lt;T&gt;</code> 对应类型 T（如 <code>IDragHandler</code>），再调 functor 完成派发。这里的 functor 就是上面一系列委托回调 <code>Execute</code> 重载之一。</p>
+<p>拖拽事件的派发链：ExecuteHierarchy(root, eventData, EventExecutes.s_DragHandler) -&gt; Execute(target, eventData, functor) -&gt; functor(handler, eventData) -&gt; handler.OnDrag(eventData)</p>
+<h3 id="冒泡机制"><a href="#冒泡机制" class="headerlink" title="冒泡机制"></a>冒泡机制</h3><p><code>ExecuteHierarchy</code> 分发事件时，从目标 GameObject 开始沿父节点链向上遍历（bubble-up），找挂载了对应 Handler 接口的组件调用。这让父节点能统一处理子节点没实现的事件（如 ScrollRect 的拖拽）。</p>
+<h2 id="七、ICanvasRaycastFilter"><a href="#七、ICanvasRaycastFilter" class="headerlink" title="七、ICanvasRaycastFilter"></a>七、ICanvasRaycastFilter</h2><p>这是射线检测最后阶段做精细控制的接口：</p>
+<blockquote>
+<p><code>bool IsRaycastLocationValid(Vector2 screenPoint, Camera eventCamera)</code></p>
+</blockquote>
+<p>源码里对它的处理有个值得注意的地方：对一个 graphic，代码会一直向上查它的 parent，如果 parent 身上有 <code>ICanvasRaycastFilter</code> 且判定为无法处理事件，那这个 graphic 也会被判定为无法处理，即使它自己的 ICanvasRaycastFilter 是通过的。</p>
+<p>比如 Image A 里有 Image B，A 启用了透明度过滤、Sprite 透明区域收不到事件，那即使点中 B，B 也收不到事件。这效果类似 A 是个事件遮罩，屏蔽不在 A 遮罩范围内的事件，比如 <code>CanvasGroup</code>。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="https://avvywenna.github.io">Avywenna</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="https://avvywenna.github.io/2026/07/08/UGUI%20Event%20System/">https://avvywenna.github.io/2026/07/08/UGUI%20Event%20System/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles on this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless otherwise stated.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Unity/">Unity</a><a class="post-meta__tags" href="/tags/UGUI/">UGUI</a><a class="post-meta__tags" href="/tags/EventSystem/">EventSystem</a></div><div class="post-share"><div class="social-share" data-image="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/07/10/StandaloneInputModule/" title="UGUI 源码剖析 —— StandaloneInputModule"><img class="cover" src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">Previous</div><div class="info-item-2">UGUI 源码剖析 —— StandaloneInputModule</div></div><div class="info-2"><div class="info-item-1">StandaloneInputModule</div></div></div></a><a class="pagination-related" href="/2026/07/06/SoftMaskForUGUI/" title="SoftMaskForUGUI 源码分析与实现原理"><img class="cover" src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">Next</div><div class="info-item-2">SoftMaskForUGUI 源码分析与实现原理</div></div><div class="info-2"><div class="info-item-1">深入分析 SoftMaskForUGUI 插件的离屏渲染与软遮罩实现原理</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>Related Articles</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/07/10/StandaloneInputModule/" title="UGUI 源码剖析 —— StandaloneInputModule"><img class="cover" src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-10</div><div class="info-item-2">UGUI 源码剖析 —— StandaloneInputModule</div></div><div class="info-2"><div class="info-item-1">StandaloneInputModule</div></div></div></a><a class="pagination-related" href="/2026/07/06/SoftMaskForUGUI/" title="SoftMaskForUGUI 源码分析与实现原理"><img class="cover" src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-06</div><div class="info-item-2">SoftMaskForUGUI 源码分析与实现原理</div></div><div class="info-2"><div class="info-item-1">深入分析 SoftMaskForUGUI 插件的离屏渲染与软遮罩实现原理</div></div></div></a><a class="pagination-related" href="/2026/07/17/ScrollRect/" title="UGUI 源码剖析 —— ScrollRect 组件"><img class="cover" src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-17</div><div class="info-item-2">UGUI 源码剖析 —— ScrollRect 组件</div></div><div class="info-2"><div class="info-item-1">深入理解 UGUI 中 ScrollRect 的布局、交互与物理模拟机制</div></div></div></a><a class="pagination-related" href="/2026/07/03/LayoutRebuilders/" title="UGUI 源码剖析 —— LayoutRebuilder"><img class="cover" src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-03</div><div class="info-item-2">UGUI 源码剖析 —— LayoutRebuilder</div></div><div class="info-2"><div class="info-item-1">深入理解 UGUI 中 LayoutRebuilder 的布局重建机制</div></div></div></a><a class="pagination-related" href="/2026/07/04/ClipperRegistry/" title="UGUI 源码剖析 —— ClipperRegistry 与 RectMask2D"><img class="cover" src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-04</div><div class="info-item-2">UGUI 源码剖析 —— ClipperRegistry 与 RectMask2D</div></div><div class="info-2"><div class="info-item-1">深入理解 UGUI 中 ClipperRegistry 的裁剪调度机制与 RectMask2D 实现原理</div></div></div></a><a class="pagination-related" href="/2026/07/04/Mask/" title="UGUI 源码剖析 —— Mask 组件"><img class="cover" src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-04</div><div class="info-item-2">UGUI 源码剖析 —— Mask 组件</div></div><div class="info-2"><div class="info-item-1">深入理解 UGUI 中 Mask 组件的模板缓冲实现原理与性能特征</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/icon.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Avywenna</div><div class="author-info-description">転がる岩、君に朝が降る</div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">24</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">17</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">4</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/Avvywenna"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/Avvywenna" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="https://space.bilibili.com/237232911" target="_blank" title="BiliBili"><i class="fab fa-bilibili" style="color: #fb7299;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">hi~ 是迷路的小猫咪吗</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E6%95%B4%E4%BD%93%E6%9E%B6%E6%9E%84"><span class="toc-number">1.</span> <span class="toc-text">一、整体架构</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81EventSystem-%E4%B8%8E-InputModule"><span class="toc-number">2.</span> <span class="toc-text">二、EventSystem 与 InputModule</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E5%AE%8C%E6%95%B4%E4%BA%8B%E4%BB%B6%E6%B5%81%E7%A8%8B"><span class="toc-number">3.</span> <span class="toc-text">三、完整事件流程</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81GraphicRaycaster-%E4%B8%8E-GraphicRegistry"><span class="toc-number">4.</span> <span class="toc-text">四、GraphicRaycaster 与 GraphicRegistry</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E6%8E%92%E5%BA%8F%E8%A7%84%E5%88%99"><span class="toc-number">5.</span> <span class="toc-text">五、排序规则</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E4%BA%8B%E4%BB%B6%E5%88%86%E5%8F%91%E6%9C%BA%E5%88%B6%EF%BC%88ExecuteEvents%EF%BC%89"><span class="toc-number">6.</span> <span class="toc-text">六、事件分发机制（ExecuteEvents）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%86%92%E6%B3%A1%E6%9C%BA%E5%88%B6"><span class="toc-number">6.1.</span> <span class="toc-text">冒泡机制</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83%E3%80%81ICanvasRaycastFilter"><span class="toc-number">7.</span> <span class="toc-text">七、ICanvasRaycastFilter</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/CPP%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="C++ 知识手账"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="C++ 知识手账"/></a><div class="content"><a class="title" href="/2026/12/31/CPP%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="C++ 知识手账">C++ 知识手账</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/XLua%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="XLua 知识手账"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="XLua 知识手账"/></a><div class="content"><a class="title" href="/2026/12/31/XLua%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="XLua 知识手账">XLua 知识手账</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/%E5%9B%BE%E5%BA%8A%E6%90%AD%E5%BB%BA/" title="GitHub图床搭建"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="GitHub图床搭建"/></a><div class="content"><a class="title" href="/2026/12/31/%E5%9B%BE%E5%BA%8A%E6%90%AD%E5%BB%BA/" title="GitHub图床搭建">GitHub图床搭建</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/%E7%AE%80%E5%8D%95%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/" title="基于Hexo + GitHub Page的博客搭建碎碎念"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo@main/btr2.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="基于Hexo + GitHub Page的博客搭建碎碎念"/></a><div class="content"><a class="title" href="/2026/12/31/%E7%AE%80%E5%8D%95%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/" title="基于Hexo + GitHub Page的博客搭建碎碎念">基于Hexo + GitHub Page的博客搭建碎碎念</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/31/C#%20%E5%BC%82%E6%AD%A5%E6%9C%BA%E5%88%B6/" title="Untitled">Untitled</a><time datetime="2026-12-31T18:17:41.545Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By Avywenna</span><span class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.4</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Reading Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table of Contents"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.4"></script><script src="/js/main.js?v=5.5.4"></script><div class="js-pjax"></div><div class="aplayer no-destroy" data-id="17791700195" data-server="netease" data-type="playlist" data-fixed="true" data-autoplay="true"> </div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/metingjs/dist/Meting.min.js"></script><script>(() => {
+  const destroyAplayer = () => {
+    if (window.aplayers) {
+      for (let i = 0; i < window.aplayers.length; i++) {
+        if (!window.aplayers[i].options.fixed) {
+          window.aplayers[i].destroy()
+        }
+      }
+    }
+  }
+
+  const runMetingJS = () => {
+    typeof loadMeting === 'function' && document.getElementsByClassName('aplayer').length && loadMeting()
+  }
+
+  btf.addGlobalFn('pjaxSend', destroyAplayer, 'destroyAplayer')
+  btf.addGlobalFn('pjaxComplete', loadMeting, 'runMetingJS')
+})()</script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || item.innerHTML || ""
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    if (e.request.status === 404) {
+      false
+        ? pjax.loadUrl('/404.html')
+        : window.location.href = e.request.responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>

@@ -1,0 +1,544 @@
+<!DOCTYPE html><html lang="zh" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Welcome | Welcome</title><meta name="author" content="Avywenna"><meta name="copyright" content="Avywenna"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="referrer" content="no-referrer"><meta name="description" content="针对中级 Unity 开发工程师的面试，复习重点不在于“什么都会”，而在于 “你做过的东西能讲深，常见的基础能答准” 。下面按优先级把复习方向列出来，你可以对照自己的项目经验，看看哪些能直接挂钩、哪些需要补。  一、C# 语言基础（面试必问，权重高）这是所有技术面的“开场题”，答得含糊会直接影响后续节奏。    方向 具体内容    值类型与引用类型 区别、各自在内存中的位置、装箱拆箱及其开销">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Welcome">
+<meta property="og:url" content="https://avvywenna.github.io/private/%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%E5%85%AB%E8%82%A1%E4%BD%93%E7%B3%BB/Unity%E9%9D%A2%E8%AF%95%E5%A4%8D%E4%B9%A0%E5%A4%A7%E7%BA%B2.html">
+<meta property="og:site_name" content="Welcome">
+<meta property="og:description" content="针对中级 Unity 开发工程师的面试，复习重点不在于“什么都会”，而在于 “你做过的东西能讲深，常见的基础能答准” 。下面按优先级把复习方向列出来，你可以对照自己的项目经验，看看哪些能直接挂钩、哪些需要补。  一、C# 语言基础（面试必问，权重高）这是所有技术面的“开场题”，答得含糊会直接影响后续节奏。    方向 具体内容    值类型与引用类型 区别、各自在内存中的位置、装箱拆箱及其开销">
+<meta property="og:locale">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/icon.jpg">
+<meta property="article:published_time" content="2026-12-31T18:17:41.547Z">
+<meta property="article:modified_time" content="2026-12-31T18:17:41.547Z">
+<meta property="article:author" content="Avywenna">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/icon.jpg"><script type="application/ld+json"></script><link rel="shortcut icon" href="/"><link rel="canonical" href="https://avvywenna.github.io/private/%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%E5%85%AB%E8%82%A1%E4%BD%93%E7%B3%BB/Unity%E9%9D%A2%E8%AF%95%E5%A4%8D%E4%B9%A0%E5%A4%A7%E7%BA%B2.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.5.4"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', 'ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Failed',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: 'Load More'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Welcome',
+  isHighlightShrink: false,
+  isToc: false,
+  pageType: 'page'
+}</script><meta name="generator" content="Hexo 8.1.2"></head><body><div id="loading-box"><div class="loading-left-bg"></div><div class="loading-right-bg"></div><div class="spinner-box"><div class="configure-border-1"><div class="configure-core"></div></div><div class="configure-border-2"><div class="configure-core"></div></div><div class="loading-word">Loading...</div></div></div><script>(()=>{
+  const $loadingBox = document.getElementById('loading-box')
+  const $body = document.body
+  const preloader = {
+    endLoading: () => {
+      if ($loadingBox.classList.contains('loaded')) return
+      $body.style.overflow = ''
+      $loadingBox.classList.add('loaded')
+    },
+    initLoading: () => {
+      $body.style.overflow = 'hidden'
+      $loadingBox.classList.remove('loaded')
+    }
+  }
+
+  preloader.initLoading()
+
+  if (document.readyState === 'complete') {
+    preloader.endLoading()
+  } else {
+    window.addEventListener('load', preloader.endLoading)
+    document.addEventListener('DOMContentLoaded', preloader.endLoading)
+    // Add timeout protection: force end after 7 seconds
+    setTimeout(preloader.endLoading, 7000)
+  }
+
+  if (true) {
+    btf.addGlobalFn('pjaxSend', preloader.initLoading, 'preloader_init')
+    btf.addGlobalFn('pjaxComplete', preloader.endLoading, 'preloader_end')
+  }
+})()</script><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/icon.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">24</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">17</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">4</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div></div></div></div><div class="page" id="body-wrap"><header class="not-home-page" id="page-header" style="background: transparent;"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Welcome</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="page-site-info"><h1 id="site-title"></h1></div></header><main class="layout" id="content-inner"><div id="page"><div class="container" id="article-container"><p>针对中级 Unity 开发工程师的面试，复习重点不在于“什么都会”，而在于 <strong>“你做过的东西能讲深，常见的基础能答准”</strong> 。下面按优先级把复习方向列出来，你可以对照自己的项目经验，看看哪些能直接挂钩、哪些需要补。</p>
+<hr>
+<h2 id="一、C-语言基础（面试必问，权重高）"><a href="#一、C-语言基础（面试必问，权重高）" class="headerlink" title="一、C# 语言基础（面试必问，权重高）"></a>一、C# 语言基础（面试必问，权重高）</h2><p>这是所有技术面的“开场题”，答得含糊会直接影响后续节奏。</p>
+<table>
+<thead>
+<tr>
+<th>方向</th>
+<th>具体内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>值类型与引用类型</td>
+<td>区别、各自在内存中的位置、装箱拆箱及其开销</td>
+</tr>
+<tr>
+<td>字符串</td>
+<td><code>string</code> 的不可变性、<code>StringBuilder</code> 的使用场景</td>
+</tr>
+<tr>
+<td>集合</td>
+<td><code>List&lt;T&gt;</code> 与 <code>Dictionary&lt;K,V&gt;</code> 的底层实现、扩容机制、遍历与修改的注意事项</td>
+</tr>
+<tr>
+<td>委托与事件</td>
+<td>委托的本质、事件与委托的关系、观察者模式在 C# 中的实现</td>
+</tr>
+<tr>
+<td>垃圾回收</td>
+<td><strong>重点</strong>：GC 触发条件、代的概念、<code>Dispose</code> 与终结器的区别、<code>using</code> 语句</td>
+</tr>
+<tr>
+<td>异步编程</td>
+<td><code>async/await</code> 的状态机机制、与协程的区别</td>
+</tr>
+<tr>
+<td>设计模式</td>
+<td>单例、观察者、状态机、对象池、工厂——<strong>要求能结合你的项目讲出实际应用</strong></td>
+</tr>
+</tbody></table>
+<p><strong>复习建议</strong>：C# 的 GC 机制你已经整理过 Boehm GC 的笔记，这块可以复用。但要注意区分 <strong>C# 标准 GC</strong> 和 <strong>Unity 的 Boehm GC</strong>，面试时如果被问到，能说清两者的区别是加分项。</p>
+<hr>
+<h2 id="二、Unity-引擎核心机制（权重最高）"><a href="#二、Unity-引擎核心机制（权重最高）" class="headerlink" title="二、Unity 引擎核心机制（权重最高）"></a>二、Unity 引擎核心机制（权重最高）</h2><p>这是中级岗位区分度的核心，面试官会通过这部分判断你是不是“只会拖组件”。</p>
+<table>
+<thead>
+<tr>
+<th>方向</th>
+<th>具体内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>生命周期</td>
+<td><code>Awake</code> → <code>OnEnable</code> → <code>Start</code> → <code>Update</code> → <code>LateUpdate</code> → <code>OnDisable</code> → <code>OnDestroy</code> 的完整顺序，以及各阶段的用途</td>
+</tr>
+<tr>
+<td>协程</td>
+<td>协程的底层实现（<code>IEnumerator</code> + <code>yield</code>）、与 C# <code>async/await</code> 的区别、<code>yield return null</code> 与 <code>WaitForEndOfFrame</code> 的时序</td>
+</tr>
+<tr>
+<td>坐标系与变换</td>
+<td>世界坐标、本地坐标、屏幕坐标的转换，<code>Transform</code> 的 <code>localPosition</code> 与 <code>position</code></td>
+</tr>
+<tr>
+<td>物理系统</td>
+<td>碰撞检测与触发检测的区别、<code>Rigidbody</code> 的插值模式、<code>FixedUpdate</code> 与 <code>Update</code> 的关系</td>
+</tr>
+<tr>
+<td>渲染基础</td>
+<td>DrawCall、Batching、材质与共享材质、<code>LOD</code> 与 <code>Mipmap</code> 的概念</td>
+</tr>
+</tbody></table>
+<p><strong>复习建议</strong>：生命周期和协程是最常被问的，要能<strong>画出时序图</strong>，而不是死背函数名。</p>
+<hr>
+<h2 id="三、UGUI（你的强项，必须讲透）"><a href="#三、UGUI（你的强项，必须讲透）" class="headerlink" title="三、UGUI（你的强项，必须讲透）"></a>三、UGUI（你的强项，必须讲透）</h2><p>你花了一周啃 UGUI 源码，这部分应该是你面试中的“主场”。但要注意：<strong>面试官不会因为你“看过源码”就放过你，他们会追问细节。</strong></p>
+<table>
+<thead>
+<tr>
+<th>方向</th>
+<th>具体内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>基础组件</td>
+<td><code>Image</code> 与 <code>RawImage</code> 的区别、<code>Text</code> 与 <code>TextMeshPro</code> 的区别、<code>Mask</code> 与 <code>RectMask2D</code> 的区别</td>
+</tr>
+<tr>
+<td>合批机制</td>
+<td><strong>重点</strong>：Depth 计算规则、打断合批的原因、如何通过 Hierarchy 调整优化合批</td>
+</tr>
+<tr>
+<td>重建机制</td>
+<td><code>CanvasUpdateRegistry</code> 的调度流程、<code>Graphic</code> 的 <code>SetVerticesDirty</code>、动静分离的原理与适用场景</td>
+</tr>
+<tr>
+<td>事件系统</td>
+<td><code>EventSystem</code> 的调度流程、<code>GraphicRaycaster</code> 的检测逻辑、事件冒泡机制</td>
+</tr>
+<tr>
+<td>布局系统</td>
+<td><code>LayoutRebuilder</code> 的计算与控制分离、<code>ContentSizeFitter</code> 的性能陷阱</td>
+</tr>
+<tr>
+<td>优化手段</td>
+<td>图集合并、循环列表、减少 Overdraw、关闭不必要的 <code>raycastTarget</code></td>
+</tr>
+</tbody></table>
+<p><strong>复习建议</strong>：你之前的 UGUI 笔记整理得很完整，但**“看过”和“讲过”是两回事**。挑 2-3 个你最熟的模块（比如合批、重建、事件系统），练到能在 3-5 分钟内讲清楚“是什么 → 为什么 → 怎么优化”。</p>
+<hr>
+<h2 id="四、资源管理与热更新（你的项目亮点）"><a href="#四、资源管理与热更新（你的项目亮点）" class="headerlink" title="四、资源管理与热更新（你的项目亮点）"></a>四、资源管理与热更新（你的项目亮点）</h2><p>这是你项目中实际做过的部分，也是中级岗位高频考察的方向。</p>
+<table>
+<thead>
+<tr>
+<th>方向</th>
+<th>具体内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AssetBundle</td>
+<td>打包策略、依赖管理、加载与卸载、与 <code>Resources</code> 的区别</td>
+</tr>
+<tr>
+<td>Addressables</td>
+<td>基本用法、引用计数、<code>LoadResourceLocationsAsync</code>、初始化时机</td>
+</tr>
+<tr>
+<td>热更新</td>
+<td><strong>重点</strong>：XLua 的基本原理、Lua 与 C# 的交互机制、资源热更的流程</td>
+</tr>
+<tr>
+<td>版本管理</td>
+<td>应用版本与资源版本的区别、全量更新与增量更新</td>
+</tr>
+</tbody></table>
+<p><strong>复习建议</strong>：你在项目经验文档里已经整理了剧情资源分组下载和热更流程，<strong>面试时直接用你项目中的实际案例来讲</strong>，比背概念有力得多。如果面试官追问“你具体是怎么做的”，你能说出“按共享章节打标签”“处理 Addressable Catalog 未初始化的坑”，这就是真实项目经验的证明。</p>
+<hr>
+<h2 id="五、性能优化（面试必问）"><a href="#五、性能优化（面试必问）" class="headerlink" title="五、性能优化（面试必问）"></a>五、性能优化（面试必问）</h2><p>中级岗位不会要求你精通底层优化，但<strong>必须能说出常见的优化手段和排查思路</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>方向</th>
+<th>具体内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Profiler</td>
+<td>如何用 Profiler 定位 CPU 瓶颈、内存瓶颈、GC 峰值</td>
+</tr>
+<tr>
+<td>CPU 优化</td>
+<td>减少 GC Alloc、对象池、避免频繁 <code>GetComponent</code>、缓存引用</td>
+</tr>
+<tr>
+<td>GPU 优化</td>
+<td>减少 DrawCall、Overdraw、纹理压缩格式、Shader 复杂度</td>
+</tr>
+<tr>
+<td>内存优化</td>
+<td>资源卸载、引用计数、内存泄漏的常见原因</td>
+</tr>
+<tr>
+<td>启动优化</td>
+<td>减少首包体积、异步加载、分帧初始化</td>
+</tr>
+</tbody></table>
+<p><strong>复习建议</strong>：准备 <strong>1-2 个你实际遇到过的性能问题</strong>（比如 UI 卡顿、内存增长），按“现象 → 排查 → 原因 → 解决”的框架讲出来。你项目经验里的异步任务 Bug 和 Addressable 初始化问题，都可以作为“排查类”案例。</p>
+<hr>
+<h2 id="六、Lua-与热更新框架（如果你面的是-Lual-项目）"><a href="#六、Lua-与热更新框架（如果你面的是-Lual-项目）" class="headerlink" title="六、Lua 与热更新框架（如果你面的是 Lual 项目）"></a>六、Lua 与热更新框架（如果你面的是 Lual 项目）</h2><p>国内很多 Unity 项目使用 Lua 做业务层，这部分如果被问到，要能接住。</p>
+<table>
+<thead>
+<tr>
+<th>方向</th>
+<th>具体内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Lua 基础</td>
+<td><code>table</code>、<code>metatable</code>、<code>__index</code>、闭包</td>
+</tr>
+<tr>
+<td>Lua GC</td>
+<td>三色标记增量清除、与 C# GC 的区别</td>
+</tr>
+<tr>
+<td>XLua 交互</td>
+<td><code>LuaEnv</code> 的初始化、C# 侧暴露接口的方式、<code>DelegateBridge</code> 的作用</td>
+</tr>
+<tr>
+<td>异步框架</td>
+<td>Lua 协程与 C# 异步的桥接、<code>async/await</code> 在 Lua 中的实现</td>
+</tr>
+</tbody></table>
+<p><strong>复习建议</strong>：你整理过 XLua 手账本和 Lua 异步框架的伪代码，这些内容在面试中如果被问到，能讲出来就是明显的加分项。</p>
+<hr>
+<h2 id="七、复习优先级总结"><a href="#七、复习优先级总结" class="headerlink" title="七、复习优先级总结"></a>七、复习优先级总结</h2><table>
+<thead>
+<tr>
+<th>优先级</th>
+<th>模块</th>
+<th>预计投入</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>第一优先级</strong></td>
+<td>C# 基础 + Unity 生命周期&#x2F;协程</td>
+<td>2-3 天</td>
+</tr>
+<tr>
+<td><strong>第一优先级</strong></td>
+<td>UGUI 核心机制（合批、重建、事件）</td>
+<td>3-4 天</td>
+</tr>
+<tr>
+<td><strong>第一优先级</strong></td>
+<td>项目经验口述练习</td>
+<td>持续</td>
+</tr>
+<tr>
+<td><strong>第二优先级</strong></td>
+<td>资源管理与热更新</td>
+<td>2-3 天</td>
+</tr>
+<tr>
+<td><strong>第二优先级</strong></td>
+<td>性能优化常见手段</td>
+<td>1-2 天</td>
+</tr>
+<tr>
+<td><strong>第三优先级</strong></td>
+<td>Lua 与 XLua</td>
+<td>1-2 天（如果目标岗位要求）</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="八、一句话"><a href="#八、一句话" class="headerlink" title="八、一句话"></a>八、一句话</h2><blockquote>
+<p>中级岗位面试的复习，不是把八股文背一遍，而是<strong>把你会的东西练到能讲清楚，把不会但常见的东西补到能接住话题</strong>。你的 UGUI 笔记和项目经验是最有力的武器，优先把它们练熟，其他模块按上面的优先级查漏补缺即可。</p>
+</blockquote>
+</div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/icon.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Avywenna</div><div class="author-info-description">転がる岩、君に朝が降る</div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">24</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">17</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">4</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/Avvywenna"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/Avvywenna" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="https://space.bilibili.com/237232911" target="_blank" title="BiliBili"><i class="fab fa-bilibili" style="color: #fb7299;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">hi~ 是迷路的小猫咪吗</div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/CPP%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="C++ 知识手账"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="C++ 知识手账"/></a><div class="content"><a class="title" href="/2026/12/31/CPP%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="C++ 知识手账">C++ 知识手账</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/XLua%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="XLua 知识手账"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="XLua 知识手账"/></a><div class="content"><a class="title" href="/2026/12/31/XLua%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="XLua 知识手账">XLua 知识手账</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/%E5%9B%BE%E5%BA%8A%E6%90%AD%E5%BB%BA/" title="GitHub图床搭建"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="GitHub图床搭建"/></a><div class="content"><a class="title" href="/2026/12/31/%E5%9B%BE%E5%BA%8A%E6%90%AD%E5%BB%BA/" title="GitHub图床搭建">GitHub图床搭建</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/%E7%AE%80%E5%8D%95%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/" title="基于Hexo + GitHub Page的博客搭建碎碎念"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo@main/btr2.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="基于Hexo + GitHub Page的博客搭建碎碎念"/></a><div class="content"><a class="title" href="/2026/12/31/%E7%AE%80%E5%8D%95%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/" title="基于Hexo + GitHub Page的博客搭建碎碎念">基于Hexo + GitHub Page的博客搭建碎碎念</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/31/C#%20%E5%BC%82%E6%AD%A5%E6%9C%BA%E5%88%B6/" title="Untitled">Untitled</a><time datetime="2026-12-31T18:17:41.545Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div></div></div><div class="card-widget card-categories"><div class="item-headline">
+            <i class="fas fa-folder-open"></i>
+            <span>Categories</span>
+            
+          </div>
+          <ul class="card-category-list" id="aside-cat-list">
+            <li class="card-category-list-item "><a class="card-category-list-link" href="/categories/Unity/"><span class="card-category-list-name">Unity</span><span class="card-category-list-count">13</span></a><ul class="card-category-list child"><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/Unity/UGUI/"><span class="card-category-list-name">UGUI</span><span class="card-category-list-count">13</span></a><ul class="card-category-list child"><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/Unity/UGUI/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/"><span class="card-category-list-name">性能优化</span><span class="card-category-list-count">1</span></a></li></ul></li></ul></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E4%BC%8A%E5%9C%B0%E7%9F%A5%E8%99%B9%E5%A4%8F%E7%9A%84%E5%A4%87%E5%BF%98%E5%BD%95/"><span class="card-category-list-name">伊地知虹夏的备忘录</span><span class="card-category-list-count">10</span></a></li>
+          </ul></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>Tags</span></div><div class="card-tag-cloud"><a href="/tags/%E5%90%88%E6%89%B9/" style="font-size: 1.1em; color: #999">合批</a> <a href="/tags/EventSystem/" style="font-size: 1.3em; color: #99a1ac">EventSystem</a> <a href="/tags/RawImage/" style="font-size: 1.1em; color: #999">RawImage</a> <a href="/tags/RectMask2D/" style="font-size: 1.1em; color: #999">RectMask2D</a> <a href="/tags/Selectable/" style="font-size: 1.1em; color: #999">Selectable</a> <a href="/tags/Mask/" style="font-size: 1.1em; color: #999">Mask</a> <a href="/tags/CanvasUpdateRegistry/" style="font-size: 1.1em; color: #999">CanvasUpdateRegistry</a> <a href="/tags/SoftMask/" style="font-size: 1.1em; color: #999">SoftMask</a> <a href="/tags/DrawCall/" style="font-size: 1.1em; color: #999">DrawCall</a> <a href="/tags/UGUI/" style="font-size: 1.5em; color: #99a9bf">UGUI</a> <a href="/tags/Unity/" style="font-size: 1.5em; color: #99a9bf">Unity</a> <a href="/tags/Graphic/" style="font-size: 1.1em; color: #999">Graphic</a> <a href="/tags/ScrollRect/" style="font-size: 1.1em; color: #999">ScrollRect</a> <a href="/tags/ClipperRegistry/" style="font-size: 1.1em; color: #999">ClipperRegistry</a> <a href="/tags/Batch/" style="font-size: 1.1em; color: #999">Batch</a> <a href="/tags/LayoutRebuilder/" style="font-size: 1.1em; color: #999">LayoutRebuilder</a> <a href="/tags/Image/" style="font-size: 1.1em; color: #999">Image</a></div></div><div class="card-widget card-archives">
+    <div class="item-headline">
+      <i class="fas fa-archive"></i>
+      <span>Archives</span>
+      
+    </div>
+  
+    <ul class="card-archive-list">
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/12/">
+            <span class="card-archive-list-date">
+              December 2026
+            </span>
+            <span class="card-archive-list-count">6</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/09/">
+            <span class="card-archive-list-date">
+              September 2026
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/07/">
+            <span class="card-archive-list-date">
+              July 2026
+            </span>
+            <span class="card-archive-list-count">13</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/05/">
+            <span class="card-archive-list-date">
+              May 2026
+            </span>
+            <span class="card-archive-list-count">3</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/02/">
+            <span class="card-archive-list-date">
+              February 2026
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+    </ul>
+  </div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>Website Info</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">Article Count :</div><div class="item-count">24</div></div><div class="webinfo-item"><div class="item-name">Unique Visitors :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">Page Views :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">Last Update :</div><div class="item-count" id="last-push-date" data-lastPushDate="2026-12-31T18:17:49.881Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By Avywenna</span><span class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.4</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.4"></script><script src="/js/main.js?v=5.5.4"></script><div class="js-pjax"></div><div class="aplayer no-destroy" data-id="17791700195" data-server="netease" data-type="playlist" data-fixed="true" data-autoplay="true"> </div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/metingjs/dist/Meting.min.js"></script><script>(() => {
+  const destroyAplayer = () => {
+    if (window.aplayers) {
+      for (let i = 0; i < window.aplayers.length; i++) {
+        if (!window.aplayers[i].options.fixed) {
+          window.aplayers[i].destroy()
+        }
+      }
+    }
+  }
+
+  const runMetingJS = () => {
+    typeof loadMeting === 'function' && document.getElementsByClassName('aplayer').length && loadMeting()
+  }
+
+  btf.addGlobalFn('pjaxSend', destroyAplayer, 'destroyAplayer')
+  btf.addGlobalFn('pjaxComplete', loadMeting, 'runMetingJS')
+})()</script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || item.innerHTML || ""
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    if (e.request.status === 404) {
+      false
+        ? pjax.loadUrl('/404.html')
+        : window.location.href = e.request.responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>

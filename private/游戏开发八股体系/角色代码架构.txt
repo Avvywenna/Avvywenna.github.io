@@ -1,0 +1,5 @@
+Entity + Components
+
+Entity 是对象实体 通过实现接口向外提供访问入口，内部实际功能由具体Component实现，Entity需要调度多个Component完成功能
+
+外部只能直接访问Entity ，通常是通过GetComponent<IXX>的方式访问，组件之间不进行横向通信，也无法感知

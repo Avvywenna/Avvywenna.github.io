@@ -1,0 +1,373 @@
+<!DOCTYPE html><html lang="zh" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Welcome | Welcome</title><meta name="author" content="Avywenna"><meta name="copyright" content="Avywenna"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="referrer" content="no-referrer"><meta name="description" content="剧情资源包外下载背景项目组重做主线流程，原版主线是剧情战斗前后衔接，改版为剧情与战斗双线，剧情独立于战斗关卡，玩家可以自己选择是否观看剧情，这样设计的另一个好处是剧情的资源可以以包外资源的形式管理，玩家可以在需要的时候自己下载剧情章节进行观看，在内存紧张或者任意情况下选择将剧情删掉。我在这里负责主线流程相关UI、代码的重构以及包外剧情资源相关的开发。 核心内容剧情资源分组脚本调整技术思路实际上并不">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Welcome">
+<meta property="og:url" content="https://avvywenna.github.io/private/%E9%A1%B9%E7%9B%AE%E7%BB%8F%E5%8E%86/%E9%A1%B9%E7%9B%AE%E7%BB%8F%E5%8E%86-%E5%89%A7%E6%83%85%E8%B5%84%E6%BA%90%E5%88%86%E5%8C%85%E4%B8%8B%E8%BD%BD.html">
+<meta property="og:site_name" content="Welcome">
+<meta property="og:description" content="剧情资源包外下载背景项目组重做主线流程，原版主线是剧情战斗前后衔接，改版为剧情与战斗双线，剧情独立于战斗关卡，玩家可以自己选择是否观看剧情，这样设计的另一个好处是剧情的资源可以以包外资源的形式管理，玩家可以在需要的时候自己下载剧情章节进行观看，在内存紧张或者任意情况下选择将剧情删掉。我在这里负责主线流程相关UI、代码的重构以及包外剧情资源相关的开发。 核心内容剧情资源分组脚本调整技术思路实际上并不">
+<meta property="og:locale">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/icon.jpg">
+<meta property="article:published_time" content="2026-12-31T18:17:41.548Z">
+<meta property="article:modified_time" content="2026-12-31T18:17:41.548Z">
+<meta property="article:author" content="Avywenna">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/icon.jpg"><script type="application/ld+json"></script><link rel="shortcut icon" href="/"><link rel="canonical" href="https://avvywenna.github.io/private/%E9%A1%B9%E7%9B%AE%E7%BB%8F%E5%8E%86/%E9%A1%B9%E7%9B%AE%E7%BB%8F%E5%8E%86-%E5%89%A7%E6%83%85%E8%B5%84%E6%BA%90%E5%88%86%E5%8C%85%E4%B8%8B%E8%BD%BD.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.5.4"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', 'ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Failed',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: 'Load More'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Welcome',
+  isHighlightShrink: false,
+  isToc: false,
+  pageType: 'page'
+}</script><meta name="generator" content="Hexo 8.1.2"></head><body><div id="loading-box"><div class="loading-left-bg"></div><div class="loading-right-bg"></div><div class="spinner-box"><div class="configure-border-1"><div class="configure-core"></div></div><div class="configure-border-2"><div class="configure-core"></div></div><div class="loading-word">Loading...</div></div></div><script>(()=>{
+  const $loadingBox = document.getElementById('loading-box')
+  const $body = document.body
+  const preloader = {
+    endLoading: () => {
+      if ($loadingBox.classList.contains('loaded')) return
+      $body.style.overflow = ''
+      $loadingBox.classList.add('loaded')
+    },
+    initLoading: () => {
+      $body.style.overflow = 'hidden'
+      $loadingBox.classList.remove('loaded')
+    }
+  }
+
+  preloader.initLoading()
+
+  if (document.readyState === 'complete') {
+    preloader.endLoading()
+  } else {
+    window.addEventListener('load', preloader.endLoading)
+    document.addEventListener('DOMContentLoaded', preloader.endLoading)
+    // Add timeout protection: force end after 7 seconds
+    setTimeout(preloader.endLoading, 7000)
+  }
+
+  if (true) {
+    btf.addGlobalFn('pjaxSend', preloader.initLoading, 'preloader_init')
+    btf.addGlobalFn('pjaxComplete', preloader.endLoading, 'preloader_end')
+  }
+})()</script><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/icon.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">24</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">17</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">4</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div></div></div></div><div class="page" id="body-wrap"><header class="not-home-page" id="page-header" style="background: transparent;"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Welcome</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="page-site-info"><h1 id="site-title"></h1></div></header><main class="layout" id="content-inner"><div id="page"><div class="container" id="article-container"><h1 id="剧情资源包外下载"><a href="#剧情资源包外下载" class="headerlink" title="剧情资源包外下载"></a>剧情资源包外下载</h1><h2 id="背景"><a href="#背景" class="headerlink" title="背景"></a>背景</h2><p>项目组重做主线流程，原版主线是剧情战斗前后衔接，改版为剧情与战斗双线，剧情独立于战斗关卡，玩家可以自己选择是否观看剧情，这样设计的另一个好处是剧情的资源可以以包外资源的形式管理，玩家可以在需要的时候自己下载剧情章节进行观看，在内存紧张或者任意情况下选择将剧情删掉。我在这里负责主线流程相关UI、代码的重构以及包外剧情资源相关的开发。</p>
+<h2 id="核心内容"><a href="#核心内容" class="headerlink" title="核心内容"></a>核心内容</h2><h3 id="剧情资源分组脚本调整"><a href="#剧情资源分组脚本调整" class="headerlink" title="剧情资源分组脚本调整"></a>剧情资源分组脚本调整</h3><p><strong>技术思路</strong><br>实际上并不是所有剧情资源都要放在包外，在新手流程的部分剧情需要跟随安装包安装，其后的资源则在从包外下载，包内包外的边界取决于配置表，可以由策划灵活把控，我们通过两个Group脚本分别处理包内包外的分组逻辑。</p>
+<p>在具体实现中，我们依赖addressables，资源被设置为按标签分包，同一章节的资源使用相同标签，对于共享资源，则使用共享标签。在此基础上，不同章节的共享资源还会进行更精细的划分，即会存在多个由不同章节共享的资源，目的是降低玩家下载时的流量消耗以及存储占用。</p>
+<p><strong>代码细节</strong><br><em>剧情配置解析</em><br>首先需要解析资源目录得到每一章节所依赖的资源，这通过读取解析剧情配置文件实现。<br>剧情配置文件通过json格式组织，里面记录了剧情的步骤以及依赖的资源，一个文件表示一段剧情，以剧情id命名。通过文件遍历将这些文件反序列化为Json对象，从而得到这些文件引用的资源，同时通过 <code>AssetDatabase.GetDependencies</code> 找到依赖资源。通过配置表匹配找到这些资源所在章节，完成资源与章节的映射关系即每一个资源被哪些章节引用，这个映射通过 <code>Dictionary</code> 存储。</p>
+<p><em>章节匹配</em><br>由于历史原因，剧情配置文件中并没有存储关于剧情属于哪个章节的信息，因为剧情是独立于章节的，剧情属于哪个章节完全基于策划规划。因此这里需要在C#中加载剧情配置表，进行剧情id对比进行匹配。</p>
+<p>在C#中加载剧情配置表我们选择了通过XLua实例化Lua虚拟机 luaEnv，通过XLua将已经导出为.lua的文件通过DoString接口实例化为LuaTable，遍历LuaTable即可完成匹配工作。</p>
+<p>除了XLua，还可以选择直接解析xml格式的配置表，不过考虑到需要跨文件夹读取以及可能需要额外插件支持，效率比较低下因此没有采用。</p>
+<p><em>标签设置</em><br>包内外的分组脚本共享剧情资源的解析结果，因此解析脚本是一个单例对象，在首次访问时进行读取（通过属性封装实现懒加载）。</p>
+<p>遍历资源并且设置label，如果它被多个章节引用，则设置多个标签，并且以“common”作为前缀表示为共享资源；否则是单章节独占资源。Addressables支持单个资源多标签设置，在打包时，会按顺序拼接标签命作为bundle名称，使用了相同的标签组的资源属于同一个bundle。</p>
+<p>包内包外脚本的区别在于它们会根据策划配置以及资源被引用的章节决定label格式和资源分发方式 <code>AssetBundleProvider</code>、压缩方式等。</p>
+<p>对于包内资源，分发类型是 <code>Install-Time</code>，对于包外资源，分发类型是 <code>Optional</code>。由于我们项目是通过自建CDN进行包体资源管理，因此实际上这个分发模式用处不大，只不过要确保包内资源的分发模式是 <code>install-time</code>，因为这部分会跟随安装包提交到谷歌商店审核。另外打包脚本会根据分发类型给资源划分路径方便管理。</p>
+<p><em>结果验证</em><br>在调整完分组策略后，需要通过打包脚本进行验证。一个是看资源的标签是否完整，一个是检查bundle之间的依赖是否正确。正常情况下，只会出现独立章节资源依赖共享资源，并且这个依赖只会在剧情模块内部发生，任何出现反向依赖、跨模块依赖的情况都是有问题的，需要重新检查脚本、以及具体资源引用问题。</p>
+<p><em>项目成果</em><br>对剧情资源分组策略的调整，一个是实现了符合预期的资源分包结果，另一个是减少了整体包体大小，原因是原有分组脚本是将整个剧情资源目录统一打包，实际上存在一些剧情没有依赖的资源，通过脚本的调整，将这些无用资源忽略了。</p>
+<p>分组脚本的调整是后续工作的重要基础，涉及到后续下载和管理业务的具体实现。</p>
+<p><em>踩坑</em><br>在某次打包中发现包体爆涨，检查是包内剧情资源的大小变大了许多。首先猜测是有额外资源被误设置标签当成包内资源，面对这个问题首先是进行本地打包，查看addressables发现多了很多标签是0的资源，由于标签是跟章节走的，于是把问题重心定位到资源跟章节映射绑定的代码上，经过细查，发现是章节匹配不严谨导致的。</p>
+<p>在章节匹配处，对于找不到章节的资源会返回0，因为在剧情文件中除了主线相关剧情还有一些是角色好感度剧情，而这些角色好感度剧情是没有跟章节绑定的，但是同时也有其他的资源不会跟章节绑定，那就是策划新增的新剧情文件，但是这些剧情文件还没有跟主线配置同步。</p>
+<p>最终导致的是这些新的剧情资源也会被当作包内资源处理（因为角色好感剧情默认也是包内资源）。</p>
+<p>最终处理方式是对于找不到章节的剧情的处理如下：首先确认是否能在主线配置中读取内容（实际上所有剧情都在一个配置表配置，通过剧情类型区分），如果能读取，根据剧情类型区分，如果不能则直接剔除，不参与打包，避免污染包体。</p>
+<p>对于角色好感剧情资源维持原有逻辑。</p>
+<h3 id="剧情资源下载支持"><a href="#剧情资源下载支持" class="headerlink" title="剧情资源下载支持"></a>剧情资源下载支持</h3><p><strong>技术思路</strong><br>剧情资源下载基于项目的多任务并行下载框架进行扩展，实现了根据标签下载相关资源的接口以及对下载进度的监控机制。</p>
+<p>外部通过传递标签调取方法，方法通过addressables查询，addressables会返回标签相关的资源定位信息列表，列表中包含了各种类型的定位信息（如 Asset、Scene 等），其中我们需要的是AssetBundle类型的资源定位信息，以及这些assetbundle所依赖的其他assetbundle列表。</p>
+<p>通过资源定位信息可以拿到资源的PrimaryKey(一般就是资源的路径)，跟热更地址拼接得到下载url，以及下载目标位置，下载目标路径是persistentDataPath下的子目录。</p>
+<p>下一步是将这些下载目标封装为多个下载任务（DownloadJob），交给下载框架进行处理。</p>
+<p>在 Update 方法中每帧轮询任务列表统计进度并且通过回调方法将进度回调给上层。</p>
+<p><strong>代码细节</strong><br><em>多任务并行下载框架实现</em><br>下载框架接收外部传递的DownloadJob列表后，启动协程开始下载。协程内部由两个while循环嵌套组成，外层循环负责总的任务完成进度把控，以及处理并行中任务列表释放；内存循环控制并行任务数量的上限，会持续执行直到并行任务上限或者没有更多等待任务。外层while循环通过yield return null实现分帧轮询。</p>
+<p>被加入并行列表中的任务，会通过更底层UnityWebRequest封装发起真正的下载请求。需要注意的是，资源的下载并不会直接下载到目标位置，而是会先资源下载到persistentDataPath的缓存目录，并且缓存文件以资源路径哈希值命名。这样做有两个目的：1、文件下载完成后需要先进行md5校验，没问题才会移动至目标目录 2、当下载由于各种原因在某个时刻终止，导致文件没有下载完整时，缓存文件并不会对游戏数据产生污染，其次缓存文件不会删除，而是在下次下载同样资源的时候，通过路径哈希找到缓存文件，可以利用UnityWebRequest的Range请求实现断点续传，Range请求通过指定起始字节数可以指定开始下载的位置。</p>
+<p>因此底层UnityWebRequest封装在处理下载请求时，首先会到缓存查找，如果存在缓存则断点续传，否则从零开始下载。</p>
+<p>当资源下载完成之后，通过DownloadJob的Finish回调，让DownloadJob进行md5校验，并以此作为自己是否完成的标记。最后最上层的Tick轮询当发现所有下载任务都已完成并且验证通过后，才会开始统一的文件移动。文件移动通过并行的Task完成。</p>
+<p>之所以不会在文件校验完成之后就移动是因为：1、DownloadJob从封装的角度看不应该拥有这种能力，2、不同的资源可能是存在依赖关系，如果提前移动资源，很可能会因为依赖的资源还未完成而导致游戏异常。</p>
+<p><em>Tick轮询是如何实现的</em><br>项目中存在一种依赖Monobehaiver生命周期的管理类单例，它们对应场景上的一个唯一的物体，该物体上挂着的就是该管理类的脚本。<br>这一类单例通过继承泛型基类实现，在基类中，当外部访问Instance属性时，首先从私有缓存字段返回，如果私有缓存为null，则会获取场景中挂了指定泛型组件的对象，如果存在则获取该组件实例，同时缓存私有字段并返回，如果不存在，则实例化一个gameObject，并且AddComponent为目标组件，最后是完成私有字段缓存和返回。</p>
+<p>这一类单例依赖Tick轮询实现各自的逻辑，通过懒加载在需要的时候才会创建实例</p>
+<p><em>下载框架验证</em><br>在完成初步实现后，需要测试根据标签获取的下载列表是否正确，以及下载框架缓存、校验、移动是否正常运行。具体做法是在本地启动了一个本地文件服务器，模拟资源服务器，将打包后的输出目录作为目标资源，最后在Lua侧将CDN地址改为localhost进行测试，观察本地缓存目录的资源变化。</p>
+<p><em>资源管理业务实现</em><br>这部分主要在Lua侧实现，包括俩个部分，分别是UI的交互业务和全局章节下载管理器</p>
+<ol>
+<li>全局章节下载管理器<br>由于下载入口分散在主线界面、章节列表、缓存管理等多个UI中，为了保证多端状态同步，我在Lua侧实现了一个全局的章节下载管理器。</li>
+</ol>
+<ul>
+<li>状态维护：以章节标签为 Key，在内部维护一个 Table，记录每个章节的下载状态（是否下载中、当前进度、是否已下载、资源大小等）。</li>
+<li>监听注册与注销：当 UI 打开时，通过传入 transform.instanceID 向管理器注册监听；当 UI 关闭或销毁时，通过该 ID 移除对应的监听回调。这利用了实例ID作为唯一标识，彻底避免了 UI 销毁后闭包仍然持有外部引用导致的内存泄漏。</li>
+</ul>
+<p>进度广播：底层 C# 将节流后的进度传递给 Lua 时，管理器会遍历当前注册了该章节的 UI 回调，实现多入口的进度实时同步。</p>
+<ol start="2">
+<li>章节资源删除（防误删机制）<br>由于资源按“共享章节”打了组合标签（如 ch_1_ch_2_common.bundle），当玩家删除某一章时，不能直接删文件。</li>
+</ol>
+<p>实现逻辑：删除接口接收章节标签后，先读取本地 Bundle 目录下的文件名。如果发现某个共享包依赖了待删除的章节，进一步解析该共享包名，检查它依赖的其他章节（如第2章）是否存在。只有当该共享包依赖的所有章节都被确认删除后，才真正物理删除这个 Bundle 文件，否则保留。</p>
+<p>状态刷新：删除完成后，回调 Lua 侧刷新管理器内存中的章节下载状态。</p>
+<p>踩坑记录</p>
+<ol>
+<li>Addressables Catalog 未初始化导致的显示异常</li>
+</ol>
+<p>现象：刚安装包体首次打开时，部分包外资源错误地显示为“已下载”。</p>
+<p>排查：代码逻辑是通过查询 Addressables 资源大小来判断是否下载，而首次启动时查询返回的大小为 0（被判定为无需下载）。</p>
+<p>原因：游戏刚启动时，Addressables.InitializeAsync 的 Catalog 路由表尚未加载完成，此时调用查询接口会失败或返回默认值。</p>
+<p>解决：将资源大小查询及相关依赖 Addressables 的业务逻辑，延后到初始化完成事件之后，或在管理器入口处增加初始化状态校验。</p>
+<ol start="2">
+<li>Lua 闭包与 C# 异步回调的时序覆盖 Bug</li>
+</ol>
+<p>现象：下载失败时，UI 偶尔会瞬间闪过“下载失败”，然后立刻变成“已下载”状态。</p>
+<p>排查：由于需要处理全局广播，C# 的 onComplete 回调被封装在 Lua 闭包中。当时闭包内没有严格区分成功和失败的参数，导致底层先返回失败状态，紧接着被某个异步的“成功”信号覆盖。</p>
+<p>解决：在 C# 侧回调时显式传递 errorMsg，Lua 侧依据 errorMsg &#x3D;&#x3D; nil 严格拦截成功&#x2F;失败逻辑，杜绝了状态覆盖。这让我对异步调度时序和闭包生命周期有了极深的认识。</p>
+<p><em>项目成果</em><br>这个模块对我来说挑战挺大的，因为之前我没有接触过底层的资源分包和下载。</p>
+<p>但我没有一上来就盲目写代码。我把它拆成了三个部分：先研究打包脚本怎么做自动化，再写 C# 侧的并发下载框架，最后做 Lua 侧的业务管理。</p>
+<p>每做完一块，我都会写测试用例验证，比如打个小包看看 Label 对不对，或者启动个本地服务器跑一下下载。等这三块都跑通了，我再做整体联调。中间做本地服务器测试的时候，我不太熟悉怎么模拟 CDN，也是请教了同事才搞定。</p>
+<p>这次经历不仅让我补齐了资源管理的底层短板，更重要的是，我掌握了‘把复杂大需求拆解成小模块，分阶段验证’的工程方法，我觉得这个做事逻辑对我以后做任何大型系统都非常有帮助。</p>
+</div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/icon.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Avywenna</div><div class="author-info-description">転がる岩、君に朝が降る</div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">24</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">17</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">4</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/Avvywenna"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/Avvywenna" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="https://space.bilibili.com/237232911" target="_blank" title="BiliBili"><i class="fab fa-bilibili" style="color: #fb7299;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">hi~ 是迷路的小猫咪吗</div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/CPP%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="C++ 知识手账"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="C++ 知识手账"/></a><div class="content"><a class="title" href="/2026/12/31/CPP%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="C++ 知识手账">C++ 知识手账</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/XLua%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="XLua 知识手账"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="XLua 知识手账"/></a><div class="content"><a class="title" href="/2026/12/31/XLua%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="XLua 知识手账">XLua 知识手账</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/%E5%9B%BE%E5%BA%8A%E6%90%AD%E5%BB%BA/" title="GitHub图床搭建"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="GitHub图床搭建"/></a><div class="content"><a class="title" href="/2026/12/31/%E5%9B%BE%E5%BA%8A%E6%90%AD%E5%BB%BA/" title="GitHub图床搭建">GitHub图床搭建</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/%E7%AE%80%E5%8D%95%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/" title="基于Hexo + GitHub Page的博客搭建碎碎念"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo@main/btr2.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="基于Hexo + GitHub Page的博客搭建碎碎念"/></a><div class="content"><a class="title" href="/2026/12/31/%E7%AE%80%E5%8D%95%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/" title="基于Hexo + GitHub Page的博客搭建碎碎念">基于Hexo + GitHub Page的博客搭建碎碎念</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/31/C#%20%E5%BC%82%E6%AD%A5%E6%9C%BA%E5%88%B6/" title="Untitled">Untitled</a><time datetime="2026-12-31T18:17:41.545Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div></div></div><div class="card-widget card-categories"><div class="item-headline">
+            <i class="fas fa-folder-open"></i>
+            <span>Categories</span>
+            
+          </div>
+          <ul class="card-category-list" id="aside-cat-list">
+            <li class="card-category-list-item "><a class="card-category-list-link" href="/categories/Unity/"><span class="card-category-list-name">Unity</span><span class="card-category-list-count">13</span></a><ul class="card-category-list child"><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/Unity/UGUI/"><span class="card-category-list-name">UGUI</span><span class="card-category-list-count">13</span></a><ul class="card-category-list child"><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/Unity/UGUI/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/"><span class="card-category-list-name">性能优化</span><span class="card-category-list-count">1</span></a></li></ul></li></ul></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E4%BC%8A%E5%9C%B0%E7%9F%A5%E8%99%B9%E5%A4%8F%E7%9A%84%E5%A4%87%E5%BF%98%E5%BD%95/"><span class="card-category-list-name">伊地知虹夏的备忘录</span><span class="card-category-list-count">10</span></a></li>
+          </ul></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>Tags</span></div><div class="card-tag-cloud"><a href="/tags/%E5%90%88%E6%89%B9/" style="font-size: 1.1em; color: #999">合批</a> <a href="/tags/EventSystem/" style="font-size: 1.3em; color: #99a1ac">EventSystem</a> <a href="/tags/RawImage/" style="font-size: 1.1em; color: #999">RawImage</a> <a href="/tags/RectMask2D/" style="font-size: 1.1em; color: #999">RectMask2D</a> <a href="/tags/Selectable/" style="font-size: 1.1em; color: #999">Selectable</a> <a href="/tags/Mask/" style="font-size: 1.1em; color: #999">Mask</a> <a href="/tags/CanvasUpdateRegistry/" style="font-size: 1.1em; color: #999">CanvasUpdateRegistry</a> <a href="/tags/SoftMask/" style="font-size: 1.1em; color: #999">SoftMask</a> <a href="/tags/DrawCall/" style="font-size: 1.1em; color: #999">DrawCall</a> <a href="/tags/UGUI/" style="font-size: 1.5em; color: #99a9bf">UGUI</a> <a href="/tags/Unity/" style="font-size: 1.5em; color: #99a9bf">Unity</a> <a href="/tags/Graphic/" style="font-size: 1.1em; color: #999">Graphic</a> <a href="/tags/ScrollRect/" style="font-size: 1.1em; color: #999">ScrollRect</a> <a href="/tags/ClipperRegistry/" style="font-size: 1.1em; color: #999">ClipperRegistry</a> <a href="/tags/Batch/" style="font-size: 1.1em; color: #999">Batch</a> <a href="/tags/LayoutRebuilder/" style="font-size: 1.1em; color: #999">LayoutRebuilder</a> <a href="/tags/Image/" style="font-size: 1.1em; color: #999">Image</a></div></div><div class="card-widget card-archives">
+    <div class="item-headline">
+      <i class="fas fa-archive"></i>
+      <span>Archives</span>
+      
+    </div>
+  
+    <ul class="card-archive-list">
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/12/">
+            <span class="card-archive-list-date">
+              December 2026
+            </span>
+            <span class="card-archive-list-count">6</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/09/">
+            <span class="card-archive-list-date">
+              September 2026
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/07/">
+            <span class="card-archive-list-date">
+              July 2026
+            </span>
+            <span class="card-archive-list-count">13</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/05/">
+            <span class="card-archive-list-date">
+              May 2026
+            </span>
+            <span class="card-archive-list-count">3</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/02/">
+            <span class="card-archive-list-date">
+              February 2026
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+    </ul>
+  </div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>Website Info</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">Article Count :</div><div class="item-count">24</div></div><div class="webinfo-item"><div class="item-name">Unique Visitors :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">Page Views :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">Last Update :</div><div class="item-count" id="last-push-date" data-lastPushDate="2026-12-31T18:17:49.881Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By Avywenna</span><span class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.4</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.4"></script><script src="/js/main.js?v=5.5.4"></script><div class="js-pjax"></div><div class="aplayer no-destroy" data-id="17791700195" data-server="netease" data-type="playlist" data-fixed="true" data-autoplay="true"> </div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/metingjs/dist/Meting.min.js"></script><script>(() => {
+  const destroyAplayer = () => {
+    if (window.aplayers) {
+      for (let i = 0; i < window.aplayers.length; i++) {
+        if (!window.aplayers[i].options.fixed) {
+          window.aplayers[i].destroy()
+        }
+      }
+    }
+  }
+
+  const runMetingJS = () => {
+    typeof loadMeting === 'function' && document.getElementsByClassName('aplayer').length && loadMeting()
+  }
+
+  btf.addGlobalFn('pjaxSend', destroyAplayer, 'destroyAplayer')
+  btf.addGlobalFn('pjaxComplete', loadMeting, 'runMetingJS')
+})()</script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || item.innerHTML || ""
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    if (e.request.status === 404) {
+      false
+        ? pjax.loadUrl('/404.html')
+        : window.location.href = e.request.responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>

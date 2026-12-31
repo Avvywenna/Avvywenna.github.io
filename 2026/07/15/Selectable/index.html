@@ -1,0 +1,373 @@
+<!DOCTYPE html><html lang="zh" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>UGUI 源码剖析 —— Selectable 组件 | Welcome</title><meta name="author" content="Avywenna"><meta name="copyright" content="Avywenna"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="referrer" content="no-referrer"><meta name="description" content="深入理解 UGUI 中 Selectable 基类的交互状态管理与导航机制">
+<meta property="og:type" content="article">
+<meta property="og:title" content="UGUI 源码剖析 —— Selectable 组件">
+<meta property="og:url" content="https://avvywenna.github.io/2026/07/15/Selectable/index.html">
+<meta property="og:site_name" content="Welcome">
+<meta property="og:description" content="深入理解 UGUI 中 Selectable 基类的交互状态管理与导航机制">
+<meta property="og:locale">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg">
+<meta property="article:published_time" content="2026-07-15T00:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-27T09:44:03.000Z">
+<meta property="article:author" content="Avywenna">
+<meta property="article:tag" content="Selectable">
+<meta property="article:tag" content="UGUI">
+<meta property="article:tag" content="Unity">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "UGUI 源码剖析 —— Selectable 组件",
+  "url": "https://avvywenna.github.io/2026/07/15/Selectable/",
+  "image": "https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg",
+  "datePublished": "2026-07-15T00:00:00.000Z",
+  "dateModified": "2026-12-27T09:44:03.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Avywenna",
+      "url": "https://avvywenna.github.io"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/"><link rel="canonical" href="https://avvywenna.github.io/2026/07/15/Selectable/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.5.4"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', 'ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Failed',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: 'Load More'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'UGUI 源码剖析 —— Selectable 组件',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><meta name="generator" content="Hexo 8.1.2"></head><body><div id="loading-box"><div class="loading-left-bg"></div><div class="loading-right-bg"></div><div class="spinner-box"><div class="configure-border-1"><div class="configure-core"></div></div><div class="configure-border-2"><div class="configure-core"></div></div><div class="loading-word">Loading...</div></div></div><script>(()=>{
+  const $loadingBox = document.getElementById('loading-box')
+  const $body = document.body
+  const preloader = {
+    endLoading: () => {
+      if ($loadingBox.classList.contains('loaded')) return
+      $body.style.overflow = ''
+      $loadingBox.classList.add('loaded')
+    },
+    initLoading: () => {
+      $body.style.overflow = 'hidden'
+      $loadingBox.classList.remove('loaded')
+    }
+  }
+
+  preloader.initLoading()
+
+  if (document.readyState === 'complete') {
+    preloader.endLoading()
+  } else {
+    window.addEventListener('load', preloader.endLoading)
+    document.addEventListener('DOMContentLoaded', preloader.endLoading)
+    // Add timeout protection: force end after 7 seconds
+    setTimeout(preloader.endLoading, 7000)
+  }
+
+  if (true) {
+    btf.addGlobalFn('pjaxSend', preloader.initLoading, 'preloader_init')
+    btf.addGlobalFn('pjaxComplete', preloader.endLoading, 'preloader_end')
+  }
+})()</script><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/icon.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">24</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">17</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">4</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Welcome</span></a><a class="nav-page-title" href="/"><span class="site-name">UGUI 源码剖析 —— Selectable 组件</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  Back to Home</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">UGUI 源码剖析 —— Selectable 组件</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-07-15T00:00:00.000Z" title="Created 2026-07-15 00:00:00">2026-07-15</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-12-27T09:44:03.000Z" title="Updated 2026-12-27 09:44:03">2026-12-27</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Unity/">Unity</a><i class="fas fa-angle-right post-meta-separator"></i><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Unity/UGUI/">UGUI</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h2 id="一、Selectable-是什么"><a href="#一、Selectable-是什么" class="headerlink" title="一、Selectable 是什么"></a>一、Selectable 是什么</h2><p><code>Selectable</code> 是 UGUI 里所有可交互 UI 组件的基类，Button、Toggle、Slider、Scrollbar、Dropdown 都继承它。</p>
+<p>「可以被选择」的意思是：这个 GameObject 可以被 <code>EventSystem.currentSelectedGameObject</code> 持有，而整个场景同一时间只有一个被选中对象。</p>
+<p>Selectable 提供三个能力：状态管理（交互事件切换 Normal、Highlighted、Pressed、Selected、Disabled 五态）、外观过渡（按状态改颜色、Sprite 或播动画）、导航系统（键盘&#x2F;手柄方向键在多个 Selectable 间切焦点）。</p>
+<h2 id="二、Selectable-实现的接口"><a href="#二、Selectable-实现的接口" class="headerlink" title="二、Selectable 实现的接口"></a>二、Selectable 实现的接口</h2><p>Selectable 实现了一系列事件接口：</p>
+<table>
+<thead>
+<tr>
+<th>接口</th>
+<th>触发时机</th>
+<th>处理方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>IPointerDownHandler</code></td>
+<td>指针按下</td>
+<td><code>OnPointerDown</code></td>
+</tr>
+<tr>
+<td><code>IPointerUpHandler</code></td>
+<td>指针抬起</td>
+<td><code>OnPointerUp</code></td>
+</tr>
+<tr>
+<td><code>IPointerEnterHandler</code></td>
+<td>指针进入目标范围</td>
+<td><code>OnPointerEnter</code></td>
+</tr>
+<tr>
+<td><code>IPointerExitHandler</code></td>
+<td>指针离开目标范围</td>
+<td><code>OnPointerExit</code></td>
+</tr>
+<tr>
+<td><code>ISelectHandler</code></td>
+<td>被选中（导航或点击）</td>
+<td><code>OnSelect</code></td>
+</tr>
+<tr>
+<td><code>IDeselectHandler</code></td>
+<td>被取消选中</td>
+<td><code>OnDeselect</code></td>
+</tr>
+<tr>
+<td><code>IMoveHandler</code></td>
+<td>收到导航方向输入</td>
+<td><code>OnMove</code></td>
+</tr>
+</tbody></table>
+<p>事件触发时，Selectable 更新内部 <code>currentSelectionState</code>，然后调 <code>DoStateTransition</code>，按当前 <code>Transition</code> 类型（ColorTint&#x2F;SpriteSwap&#x2F;Animation）改变外观。</p>
+<h2 id="三、状态枚举-SelectionState"><a href="#三、状态枚举-SelectionState" class="headerlink" title="三、状态枚举 SelectionState"></a>三、状态枚举 SelectionState</h2><table>
+<thead>
+<tr>
+<th>状态</th>
+<th>含义</th>
+<th>触发条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Normal</code></td>
+<td>默认</td>
+<td>无交互，且 <code>interactable = true</code></td>
+</tr>
+<tr>
+<td><code>Highlighted</code></td>
+<td>高亮</td>
+<td>指针悬停，或键盘导航聚焦</td>
+</tr>
+<tr>
+<td><code>Pressed</code></td>
+<td>按下</td>
+<td>指针在物体上按下</td>
+</tr>
+<tr>
+<td><code>Selected</code></td>
+<td>选中</td>
+<td>键盘导航或点击被 EventSystem 选中</td>
+</tr>
+<tr>
+<td><code>Disabled</code></td>
+<td>禁用</td>
+<td><code>interactable = false</code></td>
+</tr>
+</tbody></table>
+<p>状态转换逻辑在 <code>currentSelectionState</code> 的 getter 里：OnPointerEnter → isPointerInside &#x3D; true → Highlighted；OnPointerDown → isPointerDown &#x3D; true → Pressed；OnPointerUp → isPointerDown &#x3D; false → 非 Pressed；OnSelect → hasSelection &#x3D; true → Selected；OnDeselect → hasSelection &#x3D; false → 非 Selected。状态变化最终都调 <code>DoStateTransition</code> 更新外观。</p>
+<h2 id="四、外观过渡-DoStateTransition"><a href="#四、外观过渡-DoStateTransition" class="headerlink" title="四、外观过渡 DoStateTransition"></a>四、外观过渡 DoStateTransition</h2><p><code>DoStateTransition</code> 是处理外观变化的核心方法，接收一个状态和「是否即时完成」参数，按 <code>transition</code> 类型执行。</p>
+<p>ColorTint（默认）：按状态从 <code>colors</code> 取对应颜色（normalColor、highlightedColor 等），instant 为 true 直接应用，否则 <code>CrossFadeColor</code> 在 fadeDuration 内渐变。内部调 <code>CanvasRenderer.SetColor</code> 改顶点颜色。CrossFadeColor 是 Graphic 上的方法，用 Tween 系统逐帧插值，会生成协程&#x2F;回调每帧调 canvasRenderer 改颜色。</p>
+<p>SpriteSwap：按状态从 <code>spriteState</code> 取对应 Sprite（highlightedSprite 等），找目标 Graphic（通常 Image）替换 <code>overrideSprite</code>。instant 参数无效（切换即时）。注意 overrideSprite 分配是一次性的，状态恢复不会自动清理，变回 Normal 时 DoStateTransition 会主动把 Sprite 设回 null 或原始值。</p>
+<p>Animation：按状态从 <code>animationTriggers</code> 取 Trigger 名（normalTrigger 等），调 <code>Animator.SetTrigger(triggerName)</code>。instant 无效。Animation 模式依赖 Animator 组件，Awake 里缓存 Animator 引用，没有 Animator 会静默失败。</p>
+<h2 id="五、导航系统-OnMove"><a href="#五、导航系统-OnMove" class="headerlink" title="五、导航系统 OnMove"></a>五、导航系统 OnMove</h2><p><code>OnMove</code> 是 <code>IMoveHandler</code> 的实现，处理键盘方向键（或手柄摇杆）。核心逻辑：在给定方向从所有 Selectable 里选「最合适」的一个，把选中权转移过去。</p>
+<p>步骤 1 确定原点：按移动方向在原 Selectable 边界取起始点——向右取右边界中点，向左取左边界中点，向上取上边界中点，向下取下边界中点。</p>
+<p>步骤 2 遍历候选：遍历 <code>s_Selectables</code>（全局 Selectable 列表），算每个候选相对原点的位置向量 <code>myVector</code>，以及它和移动方向向量 <code>dir</code> 的点积 <code>dot = Vector2.Dot(myVector.normalized, dir)</code>。正值说明候选在移动方向前方，是有效候选；负值在后方，通常丢弃。特殊情况 <code>wantsWrapAround</code> 为 true 允许环绕导航，负值点积取反，候选也能纳入考量。</p>
+<p>步骤 3 价值衡量：点积值越大（越接近 1）越符合移动期望。还要考虑距离，点积相同时距离近的优先，所以实际比较 <code>dot / myVector.sqrMagnitude</code>。</p>
+<p>步骤 4 转移选中：<code>FindSelectable(dir)</code> 返回候选，<code>Navigate</code> 转移选中权——更新 <code>EventSystem.currentSelectedGameObject</code>，触发旧对象 OnDeselect 和新对象 OnSelect。Navigation 开 Visualize 能在 Scene 视图看到导航连线，方便调试。</p>
+<p>这个算法本质是在二维平面上基于角度和距离做启发式搜索，不是基于 UI 树结构，所以不要求 UI 元素在 Hierarchy 里是兄弟，只要屏幕空间有位置关系即可。</p>
+<h2 id="六、全局管理-s-Selectables"><a href="#六、全局管理-s-Selectables" class="headerlink" title="六、全局管理 s_Selectables"></a>六、全局管理 s_Selectables</h2><p>Selectable 用静态数组 <code>s_Selectables</code> 维护场景里所有激活的 Selectable 实例。</p>
+<p>注册注销：OnEnable 把自身插到数组末尾并记录索引；OnDisable 用「交换移除」高效删除——把待移除元素和数组最后一个交换，再缩短长度，两个元素索引都更新，避免整体前移导致 O(n²)。</p>
+<p>扩容：默认容量 10，超过就翻倍建新数组，拷贝旧数组，旧数组等 GC。</p>
+<p>设计目的：这个全局列表主要支持导航系统。按方向键时 OnMove 要快速找当前聚焦元素周围的可选对象，而不是遍历整个场景 GameObject。s_Selectables 相当于「可交互元素注册表」，避免每次导航都 <code>FindObjectsOfType&lt;Selectable&gt;()</code>。这种集中注册在 UI 框架很常见，代价是 OnEnable&#x2F;OnDisable 维护一致性 + 有容量上限。</p>
+<h2 id="七、与-EventSystem-的协作"><a href="#七、与-EventSystem-的协作" class="headerlink" title="七、与 EventSystem 的协作"></a>七、与 EventSystem 的协作</h2><p>双向关系：EventSystem 驱动 Selectable——<code>EventSystem.SetSelectedGameObject</code> 调旧对象 OnDeselect 和新对象 OnSelect；Selectable 驱动 EventSystem——<code>Selectable.Select</code> 调 <code>EventSystem.SetSelectedGameObject</code> 把自身设为当前选中。</p>
+<p>形成闭环：点击 Button 时 IPointerDownHandler 触发 → Selectable.OnPointerDown 调 SetSelectedGameObject → EventSystem 更新 currentSelectedGameObject → 旧对象失焦、新对象获焦。</p>
+<h2 id="八、交互禁用-interactable"><a href="#八、交互禁用-interactable" class="headerlink" title="八、交互禁用 interactable"></a>八、交互禁用 interactable</h2><p><code>interactable = false</code> 时：组件进 Disabled 状态，外观变禁用样式（灰色、禁用 Sprite、禁用动画），但仍会接收事件（不是靠取消订阅实现）。</p>
+<p>具体来说，事件处理方法（如 OnPointerDown）被调用时先检查 interactable：true 执行正常逻辑；false 仍会设 isPointerDown &#x3D; true，只是后续状态同步时因 interactable&#x3D;false 优先进禁用状态。也就是禁用的 Selectable 仍收到事件，只是选择忽略。好处是事件系统不用额外判断目标是否可交互，让组件自己决定响应。</p>
+<p>副作用：GraphicRaycaster 不会跳过 interactable&#x3D;false 的 Selectable（它只检查 raycastTarget），所以禁用的按钮仍挡射线。</p>
+<h2 id="九、与-Button-的关系"><a href="#九、与-Button-的关系" class="headerlink" title="九、与 Button 的关系"></a>九、与 Button 的关系</h2><p>Button 是 Selectable 最简单的派生类：实现 <code>IPointerClickHandler</code> 响应点击，OnPointerClick 里调 <code>onClick.Invoke()</code> 触发绑定的 UnityEvent 回调。</p>
+<p>IPointerClickHandler 在 PointerInputModule 里通过 <code>ExecuteEvents.ExecuteHierarchy</code> 分发，ExecuteEvents 沿 Hierarchy 向上冒泡。所以 Button 挂在父节点时，子节点里任意 Graphic 被点击都可能触发这个 Button 的点击（取决于射线命中顺序）。</p>
+<h2 id="十、注意事项"><a href="#十、注意事项" class="headerlink" title="十、注意事项"></a>十、注意事项</h2><p>s_Selectables 的遍历：OnMove 遍历整个列表，场景里大量 Selectable（几百个按钮）有性能开销，键盘导航高频的场景（手柄 UI）要注意。</p>
+<p>禁用状态的射线检测：interactable&#x3D;false 的按钮仍挡射线点击，要让它禁用时不挡，同时设 <code>Graphic.raycastTarget = false</code>。</p>
+<p>Navigation 可视化：Inspector 里 Navigation 设 Explicit 能手动指定上下左右目标，Auto 和 Horizontal&#x2F;Vertical 用算法自动找。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="https://avvywenna.github.io">Avywenna</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="https://avvywenna.github.io/2026/07/15/Selectable/">https://avvywenna.github.io/2026/07/15/Selectable/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles on this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless otherwise stated.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Unity/">Unity</a><a class="post-meta__tags" href="/tags/UGUI/">UGUI</a><a class="post-meta__tags" href="/tags/Selectable/">Selectable</a></div><div class="post-share"><div class="social-share" data-image="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/07/17/ScrollRect/" title="UGUI 源码剖析 —— ScrollRect 组件"><img class="cover" src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">Previous</div><div class="info-item-2">UGUI 源码剖析 —— ScrollRect 组件</div></div><div class="info-2"><div class="info-item-1">深入理解 UGUI 中 ScrollRect 的布局、交互与物理模拟机制</div></div></div></a><a class="pagination-related" href="/2026/07/14/RawImage/" title="UGUI 源码剖析 —— RawImage 组件"><img class="cover" src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">Next</div><div class="info-item-2">UGUI 源码剖析 —— RawImage 组件</div></div><div class="info-2"><div class="info-item-1">深入理解 UGUI 中 RawImage 组件的设计定位与实现细节</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>Related Articles</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/07/14/RawImage/" title="UGUI 源码剖析 —— RawImage 组件"><img class="cover" src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-14</div><div class="info-item-2">UGUI 源码剖析 —— RawImage 组件</div></div><div class="info-2"><div class="info-item-1">深入理解 UGUI 中 RawImage 组件的设计定位与实现细节</div></div></div></a><a class="pagination-related" href="/2026/07/13/Image/" title="UGUI 源码剖析 —— Image 组件"><img class="cover" src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-13</div><div class="info-item-2">UGUI 源码剖析 —— Image 组件</div></div><div class="info-2"><div class="info-item-1">深入理解 UGUI 中 Image 组件的渲染机制与网格生成逻辑</div></div></div></a><a class="pagination-related" href="/2026/07/06/SoftMaskForUGUI/" title="SoftMaskForUGUI 源码分析与实现原理"><img class="cover" src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-06</div><div class="info-item-2">SoftMaskForUGUI 源码分析与实现原理</div></div><div class="info-2"><div class="info-item-1">深入分析 SoftMaskForUGUI 插件的离屏渲染与软遮罩实现原理</div></div></div></a><a class="pagination-related" href="/2026/07/10/StandaloneInputModule/" title="UGUI 源码剖析 —— StandaloneInputModule"><img class="cover" src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-10</div><div class="info-item-2">UGUI 源码剖析 —— StandaloneInputModule</div></div><div class="info-2"><div class="info-item-1">StandaloneInputModule</div></div></div></a><a class="pagination-related" href="/2026/07/03/LayoutRebuilders/" title="UGUI 源码剖析 —— LayoutRebuilder"><img class="cover" src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-03</div><div class="info-item-2">UGUI 源码剖析 —— LayoutRebuilder</div></div><div class="info-2"><div class="info-item-1">深入理解 UGUI 中 LayoutRebuilder 的布局重建机制</div></div></div></a><a class="pagination-related" href="/2026/07/04/ClipperRegistry/" title="UGUI 源码剖析 —— ClipperRegistry 与 RectMask2D"><img class="cover" src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-04</div><div class="info-item-2">UGUI 源码剖析 —— ClipperRegistry 与 RectMask2D</div></div><div class="info-2"><div class="info-item-1">深入理解 UGUI 中 ClipperRegistry 的裁剪调度机制与 RectMask2D 实现原理</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/icon.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Avywenna</div><div class="author-info-description">転がる岩、君に朝が降る</div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">24</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">17</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">4</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/Avvywenna"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/Avvywenna" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="https://space.bilibili.com/237232911" target="_blank" title="BiliBili"><i class="fab fa-bilibili" style="color: #fb7299;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">hi~ 是迷路的小猫咪吗</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81Selectable-%E6%98%AF%E4%BB%80%E4%B9%88"><span class="toc-number">1.</span> <span class="toc-text">一、Selectable 是什么</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81Selectable-%E5%AE%9E%E7%8E%B0%E7%9A%84%E6%8E%A5%E5%8F%A3"><span class="toc-number">2.</span> <span class="toc-text">二、Selectable 实现的接口</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E7%8A%B6%E6%80%81%E6%9E%9A%E4%B8%BE-SelectionState"><span class="toc-number">3.</span> <span class="toc-text">三、状态枚举 SelectionState</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E5%A4%96%E8%A7%82%E8%BF%87%E6%B8%A1-DoStateTransition"><span class="toc-number">4.</span> <span class="toc-text">四、外观过渡 DoStateTransition</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E5%AF%BC%E8%88%AA%E7%B3%BB%E7%BB%9F-OnMove"><span class="toc-number">5.</span> <span class="toc-text">五、导航系统 OnMove</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E5%85%A8%E5%B1%80%E7%AE%A1%E7%90%86-s-Selectables"><span class="toc-number">6.</span> <span class="toc-text">六、全局管理 s_Selectables</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83%E3%80%81%E4%B8%8E-EventSystem-%E7%9A%84%E5%8D%8F%E4%BD%9C"><span class="toc-number">7.</span> <span class="toc-text">七、与 EventSystem 的协作</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AB%E3%80%81%E4%BA%A4%E4%BA%92%E7%A6%81%E7%94%A8-interactable"><span class="toc-number">8.</span> <span class="toc-text">八、交互禁用 interactable</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B9%9D%E3%80%81%E4%B8%8E-Button-%E7%9A%84%E5%85%B3%E7%B3%BB"><span class="toc-number">9.</span> <span class="toc-text">九、与 Button 的关系</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E3%80%81%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9"><span class="toc-number">10.</span> <span class="toc-text">十、注意事项</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/CPP%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="C++ 知识手账"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="C++ 知识手账"/></a><div class="content"><a class="title" href="/2026/12/31/CPP%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="C++ 知识手账">C++ 知识手账</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/XLua%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="XLua 知识手账"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="XLua 知识手账"/></a><div class="content"><a class="title" href="/2026/12/31/XLua%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="XLua 知识手账">XLua 知识手账</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/%E5%9B%BE%E5%BA%8A%E6%90%AD%E5%BB%BA/" title="GitHub图床搭建"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="GitHub图床搭建"/></a><div class="content"><a class="title" href="/2026/12/31/%E5%9B%BE%E5%BA%8A%E6%90%AD%E5%BB%BA/" title="GitHub图床搭建">GitHub图床搭建</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/%E7%AE%80%E5%8D%95%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/" title="基于Hexo + GitHub Page的博客搭建碎碎念"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo@main/btr2.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="基于Hexo + GitHub Page的博客搭建碎碎念"/></a><div class="content"><a class="title" href="/2026/12/31/%E7%AE%80%E5%8D%95%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/" title="基于Hexo + GitHub Page的博客搭建碎碎念">基于Hexo + GitHub Page的博客搭建碎碎念</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/31/C#%20%E5%BC%82%E6%AD%A5%E6%9C%BA%E5%88%B6/" title="Untitled">Untitled</a><time datetime="2026-12-31T18:17:41.545Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By Avywenna</span><span class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.4</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Reading Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table of Contents"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.4"></script><script src="/js/main.js?v=5.5.4"></script><div class="js-pjax"></div><div class="aplayer no-destroy" data-id="17791700195" data-server="netease" data-type="playlist" data-fixed="true" data-autoplay="true"> </div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/metingjs/dist/Meting.min.js"></script><script>(() => {
+  const destroyAplayer = () => {
+    if (window.aplayers) {
+      for (let i = 0; i < window.aplayers.length; i++) {
+        if (!window.aplayers[i].options.fixed) {
+          window.aplayers[i].destroy()
+        }
+      }
+    }
+  }
+
+  const runMetingJS = () => {
+    typeof loadMeting === 'function' && document.getElementsByClassName('aplayer').length && loadMeting()
+  }
+
+  btf.addGlobalFn('pjaxSend', destroyAplayer, 'destroyAplayer')
+  btf.addGlobalFn('pjaxComplete', loadMeting, 'runMetingJS')
+})()</script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || item.innerHTML || ""
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    if (e.request.status === 404) {
+      false
+        ? pjax.loadUrl('/404.html')
+        : window.location.href = e.request.responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>

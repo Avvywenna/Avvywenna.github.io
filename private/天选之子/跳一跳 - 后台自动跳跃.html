@@ -1,0 +1,342 @@
+<!DOCTYPE html><html lang="zh" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Welcome | Welcome</title><meta name="author" content="Avywenna"><meta name="copyright" content="Avywenna"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="referrer" content="no-referrer"><meta name="description" content="后台自动跳需要实现主界面处于后台（更准确的描述是场景被一些全屏的前台窗口遮挡）时，每隔一段时间自动上报跳跃成功，并根据返回结果播报奖励。在进入游戏时，游戏会启动一个协程（其实是运行在lua中的一个异步任务），在这个任务中通过repeat .. until 语句块将角色跳跃业务、交互、表现等代码包起来当游戏退出时（退出登录），会从外部取消这个异步任务的执行 这个异步任务叫GameLoop，伪代码如下">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Welcome">
+<meta property="og:url" content="https://avvywenna.github.io/private/%E5%A4%A9%E9%80%89%E4%B9%8B%E5%AD%90/%E8%B7%B3%E4%B8%80%E8%B7%B3%20-%20%E5%90%8E%E5%8F%B0%E8%87%AA%E5%8A%A8%E8%B7%B3%E8%B7%83.html">
+<meta property="og:site_name" content="Welcome">
+<meta property="og:description" content="后台自动跳需要实现主界面处于后台（更准确的描述是场景被一些全屏的前台窗口遮挡）时，每隔一段时间自动上报跳跃成功，并根据返回结果播报奖励。在进入游戏时，游戏会启动一个协程（其实是运行在lua中的一个异步任务），在这个任务中通过repeat .. until 语句块将角色跳跃业务、交互、表现等代码包起来当游戏退出时（退出登录），会从外部取消这个异步任务的执行 这个异步任务叫GameLoop，伪代码如下">
+<meta property="og:locale">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/icon.jpg">
+<meta property="article:published_time" content="2026-12-31T18:17:41.547Z">
+<meta property="article:modified_time" content="2026-12-31T18:17:41.547Z">
+<meta property="article:author" content="Avywenna">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/icon.jpg"><script type="application/ld+json"></script><link rel="shortcut icon" href="/"><link rel="canonical" href="https://avvywenna.github.io/private/%E5%A4%A9%E9%80%89%E4%B9%8B%E5%AD%90/%E8%B7%B3%E4%B8%80%E8%B7%B3%20-%20%E5%90%8E%E5%8F%B0%E8%87%AA%E5%8A%A8%E8%B7%B3%E8%B7%83.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.5.4"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', 'ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Failed',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: 'Load More'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Welcome',
+  isHighlightShrink: false,
+  isToc: false,
+  pageType: 'page'
+}</script><meta name="generator" content="Hexo 8.1.2"></head><body><div id="loading-box"><div class="loading-left-bg"></div><div class="loading-right-bg"></div><div class="spinner-box"><div class="configure-border-1"><div class="configure-core"></div></div><div class="configure-border-2"><div class="configure-core"></div></div><div class="loading-word">Loading...</div></div></div><script>(()=>{
+  const $loadingBox = document.getElementById('loading-box')
+  const $body = document.body
+  const preloader = {
+    endLoading: () => {
+      if ($loadingBox.classList.contains('loaded')) return
+      $body.style.overflow = ''
+      $loadingBox.classList.add('loaded')
+    },
+    initLoading: () => {
+      $body.style.overflow = 'hidden'
+      $loadingBox.classList.remove('loaded')
+    }
+  }
+
+  preloader.initLoading()
+
+  if (document.readyState === 'complete') {
+    preloader.endLoading()
+  } else {
+    window.addEventListener('load', preloader.endLoading)
+    document.addEventListener('DOMContentLoaded', preloader.endLoading)
+    // Add timeout protection: force end after 7 seconds
+    setTimeout(preloader.endLoading, 7000)
+  }
+
+  if (true) {
+    btf.addGlobalFn('pjaxSend', preloader.initLoading, 'preloader_init')
+    btf.addGlobalFn('pjaxComplete', preloader.endLoading, 'preloader_end')
+  }
+})()</script><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/icon.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">24</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">17</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">4</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div></div></div></div><div class="page" id="body-wrap"><header class="not-home-page" id="page-header" style="background: transparent;"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Welcome</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="page-site-info"><h1 id="site-title"></h1></div></header><main class="layout" id="content-inner"><div id="page"><div class="container" id="article-container"><p>后台自动跳需要实现主界面处于后台（更准确的描述是场景被一些全屏的前台窗口遮挡）时，每隔一段时间自动上报跳跃成功，并根据返回结果播报奖励。<br>在进入游戏时，游戏会启动一个协程（其实是运行在lua中的一个异步任务），在这个任务中通过repeat .. until 语句块将角色跳跃业务、交互、表现等代码包起来<br>当游戏退出时（退出登录），会从外部取消这个异步任务的执行</p>
+<p>这个异步任务叫GameLoop，伪代码如下</p>
+<p>GameLoop &#x3D; async(function(self)<br>	初始场景地块<br>	初始跳台<br>	初始角色+相机</p>
+<pre><code>repeat
+	等待控制权回到协程（战斗、剧情、前台窗口等有各种东西会阻断）
+	等待输入（有手动输入 和 自动输入两种模式）
+	播放跳跃表现
+	协议请求+数据处理
+	生成新的地块
+	生成新的跳台
+	序列化当前地块、跳台等地图数据
+until(exit)
+</code></pre>
+<p>end)</p>
+<p>对于后台自动挂机，需要支持随时开启、停止、以及有自己独有的数据处理流程，因此不适合在原有任务中增加代码实现</p>
+<p>由于后台自动挂机的流程是：<br>等待计时<br>安全性检查<br>协议交互<br>表现+数据处理</p>
+<p>跟原有任务流程类似，只不过是一个简化版本，因此这里可以另外创建一个新的异步任务<br>在主界面进入后台时，启动任务；当主界面返回时，取消任务</p>
+<p>这里面会涉及到两个任务之间切换的问题<br>1、从一个任务被挂起、到另一个任务执行时，中间会产生未处理完的数据<br>	未处理完的数据产生的原因：在任务流程内，通过挂起协程等待的方式来等待协议数据返回，这个等待过程中任务会被取消，此时返回数据无法被处理</p>
+<p>2、当主界面从后台回到前台时，需要刷新跳台（因为在后台挂机期间跳台是发生了变化的）</p>
+<p>3、如何实现人物在后台挂机过程中有实际的场景移动效果（因为我们需要的是纯脚本来完成挂机的任务，因此实际上不会对场景产生影响，但是当玩家回到主界面后，需要给到玩家一些反馈）</p>
+<p>关于问题1<br>首先第一层处理是对返回的消息数据缓存，直到数据处理完全后把缓存清空，这种前提下，如果任务中途被取消了，控制权会回到原任务，在原任务中对缓存数据进行检测，如果有缓存数据，则进行相关的恢复操作如继续对缓存数据进行处理（在原任务中），如果没有缓存数据，说明之前的数据已经处理完成，此时回到原任务中，需要回到循环开始的位置执行新的循环</p>
+<p>第二层处理是，假如现在后台任务正在等待数据、处理数据、那么就不允许取消，或者延迟取消，通过打标记的方式，将取消放在数据处理完后 (实际上没有做这一层处理，所以在一些极端情况下，客户端会丢失一些表现，但是由于本来就在后台运行，所以这些问题感知不会很强)</p>
+<p>关于问题2<br>只需要在后台任务退出时（被取消时，或者自然结束时），添加一下标记就可以了<br>具体做法是在全局记录一个后台挂机过程中更新的跳台id，当任务退出回到前台任务时，如果存在这个id，说明跳台数据在后台时被更新过，这个时候需要重新生成新的跳台</p>
+<p>关于问题3<br>这个问题主要需要解决如何让角色看起来不在开始的位置。<br>有两种思路<br>1.在回到前台任务刷新跳台时，同时刷新角色位置，不过这一步做起来会比较复杂（我个人觉得）。有几种做法，一种是将角色位置设置到下一个跳台上，然后再生成一个跳台；第二种做法是将所有跳台、角色都统一往前移动一定位置，但是这个做法涉及到区域位置的合法性问题，例如如果正好在地图拐角的话，并不能直接移动。</p>
+<p>2.在开始后台挂机任务时，直接执行一到两次的真实的动画、场景表现（实际上是在后台进行的），这样就可以做到0成本达到期望的效果。我采用的是这种做法，将前台任务中关于地块生成、跳台生成等核心代码搬过来，然后进行一些简化（主要是去掉了特效表现相关）。</p>
+<p>bug 记录<br>1、跳台重新生成，导致角色掉落消失<br>问题产生的原因是：<br>我在进入后台的时候，第一次上报会进行一次真实的场景表现（尽管玩家看不到），会涉及实际的角色动作、跳台生成、地块生成。如果在角色落地的一瞬间（或者落地前，主界面切换回前台的话，会在前台任务触发跳台重新生成，这个时候就会把角色脚底下的跳台先回收，这个时候角色就掉下来了。<br>解决办法是将前台任务中的跳台重新生成代码干掉，不需要从后台回到前台时重生跳台，因为在进入前台的时候会进行一次真实跳跃表现，这个时候就会重新生成跳台</p>
+<p>2、从后台回到前台时，有时候回触发角色空跳（就是下一个台子还没有生成，但是角色在进行跳跃动作）<br>猜测这个问题是由于在后台任务进行跳跃过程，还没有走到生成新台子的时候，任务被干掉了，导致台子没有出现，回到前台任务时，就会发生错误<br>解决思路是将后台任务中的一次完整跳跃表现视为一个原子行为，其他尝试打断任务的操作都需要等待这个行为完全执行结束</p>
+<p>3、在第一个bug解决的时候，忘记了一开始是为什么要在回到前台时要重新生成台子，所以虽然删掉代码让表现正常了，但是却引起了另一个问题。<br>回到前台重新生成台子是为了让最后推送的台子数据跟场景表现保持一致<br>例如进入后台前的台子类型是1，在后台经过一段时间，这个时候台子类型可能是2了，这个时候回到前台，场景上的台子如果不重新生成，这个台子类型还是1，但是跳跃上去的反馈是跟类型相关的，就会产生前后不一致的问题</p>
+<p>4、偶尔会触发角色跨越了第二个台子直接跳到第三个（？<br>这个问题大概率是两个任务切换导致的，在弱网环境频繁重连的情况下尤其容易出现（具体执行路径目前尚不明朗）<br>解决办法是想办法将两个任务的分界划分清楚，即后台任务的核心代码部分需要完全执行完整，才允许切换回到前台任务<br>需要做的事情有：<br>1、在后台任务开始执行原子操作时，开启一个Awaiter；在操作完成后，回收这个Awaiter<br>2、在前台任务中的awaitCheck中监听这个Awaiter<br>3、将所有尝试直接调用Task:Cancel()来停止后台任务的接口都改为设置全局标记 __backgroundExitCall &#x3D; true，如此在前台任务中每次在开始核心逻辑、结束核心逻辑时 检查__backgroundExitCall的值，如果为true，则退出repeat 循环，并且让任务流程自然结束</p>
+<p>5、地块加载偶现生成失败<br>地块加载的逻辑是每次在处理完一次角色跳跃后，进行地块生成，新跳台生成<br>地块生成时会检测玩家是否在地块边界，如果是 则拿上次生成操作中 存储在本地变量中的地块预制体路径，用于生成<br>其伪代码如下<br>start{<br>	local next_block &#x3D; GetRandomArea() – 场景初始化时 不关心第一个地块是什么类型，因此可以是给一个默认的地块类型、或者随机一个<br>	local need_more &#x3D; false – 是否需要继续生成 由于相机视口大小的关系，需要生成的地块总存在一个上限<br>	do<br>		need_more &#x3D; generate_block(next_block)<br>		if need_more then<br>			next_block &#x3D; GetRandomArea(next_block.block_type)<br>		end</p>
+<pre><code>while(need_more)
+</code></pre>
+<p>}</p>
+</div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/icon.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Avywenna</div><div class="author-info-description">転がる岩、君に朝が降る</div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">24</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">17</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">4</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/Avvywenna"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/Avvywenna" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="https://space.bilibili.com/237232911" target="_blank" title="BiliBili"><i class="fab fa-bilibili" style="color: #fb7299;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">hi~ 是迷路的小猫咪吗</div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/CPP%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="C++ 知识手账"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="C++ 知识手账"/></a><div class="content"><a class="title" href="/2026/12/31/CPP%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="C++ 知识手账">C++ 知识手账</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/XLua%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="XLua 知识手账"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="XLua 知识手账"/></a><div class="content"><a class="title" href="/2026/12/31/XLua%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="XLua 知识手账">XLua 知识手账</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/%E5%9B%BE%E5%BA%8A%E6%90%AD%E5%BB%BA/" title="GitHub图床搭建"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="GitHub图床搭建"/></a><div class="content"><a class="title" href="/2026/12/31/%E5%9B%BE%E5%BA%8A%E6%90%AD%E5%BB%BA/" title="GitHub图床搭建">GitHub图床搭建</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/%E7%AE%80%E5%8D%95%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/" title="基于Hexo + GitHub Page的博客搭建碎碎念"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo@main/btr2.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="基于Hexo + GitHub Page的博客搭建碎碎念"/></a><div class="content"><a class="title" href="/2026/12/31/%E7%AE%80%E5%8D%95%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/" title="基于Hexo + GitHub Page的博客搭建碎碎念">基于Hexo + GitHub Page的博客搭建碎碎念</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/31/C#%20%E5%BC%82%E6%AD%A5%E6%9C%BA%E5%88%B6/" title="Untitled">Untitled</a><time datetime="2026-12-31T18:17:41.545Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div></div></div><div class="card-widget card-categories"><div class="item-headline">
+            <i class="fas fa-folder-open"></i>
+            <span>Categories</span>
+            
+          </div>
+          <ul class="card-category-list" id="aside-cat-list">
+            <li class="card-category-list-item "><a class="card-category-list-link" href="/categories/Unity/"><span class="card-category-list-name">Unity</span><span class="card-category-list-count">13</span></a><ul class="card-category-list child"><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/Unity/UGUI/"><span class="card-category-list-name">UGUI</span><span class="card-category-list-count">13</span></a><ul class="card-category-list child"><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/Unity/UGUI/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/"><span class="card-category-list-name">性能优化</span><span class="card-category-list-count">1</span></a></li></ul></li></ul></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E4%BC%8A%E5%9C%B0%E7%9F%A5%E8%99%B9%E5%A4%8F%E7%9A%84%E5%A4%87%E5%BF%98%E5%BD%95/"><span class="card-category-list-name">伊地知虹夏的备忘录</span><span class="card-category-list-count">10</span></a></li>
+          </ul></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>Tags</span></div><div class="card-tag-cloud"><a href="/tags/%E5%90%88%E6%89%B9/" style="font-size: 1.1em; color: #999">合批</a> <a href="/tags/EventSystem/" style="font-size: 1.3em; color: #99a1ac">EventSystem</a> <a href="/tags/RawImage/" style="font-size: 1.1em; color: #999">RawImage</a> <a href="/tags/RectMask2D/" style="font-size: 1.1em; color: #999">RectMask2D</a> <a href="/tags/Selectable/" style="font-size: 1.1em; color: #999">Selectable</a> <a href="/tags/Mask/" style="font-size: 1.1em; color: #999">Mask</a> <a href="/tags/CanvasUpdateRegistry/" style="font-size: 1.1em; color: #999">CanvasUpdateRegistry</a> <a href="/tags/SoftMask/" style="font-size: 1.1em; color: #999">SoftMask</a> <a href="/tags/DrawCall/" style="font-size: 1.1em; color: #999">DrawCall</a> <a href="/tags/UGUI/" style="font-size: 1.5em; color: #99a9bf">UGUI</a> <a href="/tags/Unity/" style="font-size: 1.5em; color: #99a9bf">Unity</a> <a href="/tags/Graphic/" style="font-size: 1.1em; color: #999">Graphic</a> <a href="/tags/ScrollRect/" style="font-size: 1.1em; color: #999">ScrollRect</a> <a href="/tags/ClipperRegistry/" style="font-size: 1.1em; color: #999">ClipperRegistry</a> <a href="/tags/Batch/" style="font-size: 1.1em; color: #999">Batch</a> <a href="/tags/LayoutRebuilder/" style="font-size: 1.1em; color: #999">LayoutRebuilder</a> <a href="/tags/Image/" style="font-size: 1.1em; color: #999">Image</a></div></div><div class="card-widget card-archives">
+    <div class="item-headline">
+      <i class="fas fa-archive"></i>
+      <span>Archives</span>
+      
+    </div>
+  
+    <ul class="card-archive-list">
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/12/">
+            <span class="card-archive-list-date">
+              December 2026
+            </span>
+            <span class="card-archive-list-count">6</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/09/">
+            <span class="card-archive-list-date">
+              September 2026
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/07/">
+            <span class="card-archive-list-date">
+              July 2026
+            </span>
+            <span class="card-archive-list-count">13</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/05/">
+            <span class="card-archive-list-date">
+              May 2026
+            </span>
+            <span class="card-archive-list-count">3</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/02/">
+            <span class="card-archive-list-date">
+              February 2026
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+    </ul>
+  </div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>Website Info</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">Article Count :</div><div class="item-count">24</div></div><div class="webinfo-item"><div class="item-name">Unique Visitors :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">Page Views :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">Last Update :</div><div class="item-count" id="last-push-date" data-lastPushDate="2026-12-31T18:17:49.881Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By Avywenna</span><span class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.4</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.4"></script><script src="/js/main.js?v=5.5.4"></script><div class="js-pjax"></div><div class="aplayer no-destroy" data-id="17791700195" data-server="netease" data-type="playlist" data-fixed="true" data-autoplay="true"> </div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/metingjs/dist/Meting.min.js"></script><script>(() => {
+  const destroyAplayer = () => {
+    if (window.aplayers) {
+      for (let i = 0; i < window.aplayers.length; i++) {
+        if (!window.aplayers[i].options.fixed) {
+          window.aplayers[i].destroy()
+        }
+      }
+    }
+  }
+
+  const runMetingJS = () => {
+    typeof loadMeting === 'function' && document.getElementsByClassName('aplayer').length && loadMeting()
+  }
+
+  btf.addGlobalFn('pjaxSend', destroyAplayer, 'destroyAplayer')
+  btf.addGlobalFn('pjaxComplete', loadMeting, 'runMetingJS')
+})()</script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || item.innerHTML || ""
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    if (e.request.status === 404) {
+      false
+        ? pjax.loadUrl('/404.html')
+        : window.location.href = e.request.responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>

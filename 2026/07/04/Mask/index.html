@@ -1,0 +1,389 @@
+<!DOCTYPE html><html lang="zh" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>UGUI 源码剖析 —— Mask 组件 | Welcome</title><meta name="author" content="Avywenna"><meta name="copyright" content="Avywenna"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="referrer" content="no-referrer"><meta name="description" content="深入理解 UGUI 中 Mask 组件的模板缓冲实现原理与性能特征">
+<meta property="og:type" content="article">
+<meta property="og:title" content="UGUI 源码剖析 —— Mask 组件">
+<meta property="og:url" content="https://avvywenna.github.io/2026/07/04/Mask/index.html">
+<meta property="og:site_name" content="Welcome">
+<meta property="og:description" content="深入理解 UGUI 中 Mask 组件的模板缓冲实现原理与性能特征">
+<meta property="og:locale">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg">
+<meta property="article:published_time" content="2026-07-04T00:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-27T09:44:03.000Z">
+<meta property="article:author" content="Avywenna">
+<meta property="article:tag" content="Mask">
+<meta property="article:tag" content="UGUI">
+<meta property="article:tag" content="Unity">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "UGUI 源码剖析 —— Mask 组件",
+  "url": "https://avvywenna.github.io/2026/07/04/Mask/",
+  "image": "https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg",
+  "datePublished": "2026-07-04T00:00:00.000Z",
+  "dateModified": "2026-12-27T09:44:03.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Avywenna",
+      "url": "https://avvywenna.github.io"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/"><link rel="canonical" href="https://avvywenna.github.io/2026/07/04/Mask/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.5.4"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', 'ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Failed',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: 'Load More'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'UGUI 源码剖析 —— Mask 组件',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><meta name="generator" content="Hexo 8.1.2"></head><body><div id="loading-box"><div class="loading-left-bg"></div><div class="loading-right-bg"></div><div class="spinner-box"><div class="configure-border-1"><div class="configure-core"></div></div><div class="configure-border-2"><div class="configure-core"></div></div><div class="loading-word">Loading...</div></div></div><script>(()=>{
+  const $loadingBox = document.getElementById('loading-box')
+  const $body = document.body
+  const preloader = {
+    endLoading: () => {
+      if ($loadingBox.classList.contains('loaded')) return
+      $body.style.overflow = ''
+      $loadingBox.classList.add('loaded')
+    },
+    initLoading: () => {
+      $body.style.overflow = 'hidden'
+      $loadingBox.classList.remove('loaded')
+    }
+  }
+
+  preloader.initLoading()
+
+  if (document.readyState === 'complete') {
+    preloader.endLoading()
+  } else {
+    window.addEventListener('load', preloader.endLoading)
+    document.addEventListener('DOMContentLoaded', preloader.endLoading)
+    // Add timeout protection: force end after 7 seconds
+    setTimeout(preloader.endLoading, 7000)
+  }
+
+  if (true) {
+    btf.addGlobalFn('pjaxSend', preloader.initLoading, 'preloader_init')
+    btf.addGlobalFn('pjaxComplete', preloader.endLoading, 'preloader_end')
+  }
+})()</script><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/icon.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">24</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">17</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">4</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Welcome</span></a><a class="nav-page-title" href="/"><span class="site-name">UGUI 源码剖析 —— Mask 组件</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  Back to Home</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">UGUI 源码剖析 —— Mask 组件</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-07-04T00:00:00.000Z" title="Created 2026-07-04 00:00:00">2026-07-04</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-12-27T09:44:03.000Z" title="Updated 2026-12-27 09:44:03">2026-12-27</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Unity/">Unity</a><i class="fas fa-angle-right post-meta-separator"></i><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Unity/UGUI/">UGUI</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h1 id="一、Mask-是什么"><a href="#一、Mask-是什么" class="headerlink" title="一、Mask 是什么"></a>一、Mask 是什么</h1><p><code>Mask</code> 是 UGUI 里实现任意形状裁剪的组件。和 <code>RectMask2D</code> 不同，Mask 不局限于矩形，能配合任意 <code>Image</code> 或 <code>RawImage</code> 的网格形状（圆形头像、星形图标）裁剪。</p>
+<p>Mask 的实现依赖 GPU 的模板缓冲（Stencil Buffer），这也是它和 RectMask2D 性能特征截然不同的根本原因。</p>
+<h1 id="二、Graphic-的材质管理机制"><a href="#二、Graphic-的材质管理机制" class="headerlink" title="二、Graphic 的材质管理机制"></a>二、Graphic 的材质管理机制</h1><p>理解 Mask 之前先了解 Graphic 的材质管理，因为 Mask 正是靠改 Graphic 材质工作的。</p>
+<p>Graphic 内部维护两个材质相关成员：默认材质（只读，通过 Canvas API 获取的通用 UI 材质，如 <code>UI/Default</code>，不可改）和自定义材质（可写，用户通过 <code>Graphic.material</code> 设置）。</p>
+<p>访问 <code>Graphic.materialForRendering</code> 时，优先返回自定义材质，否则返回默认材质。拿到基础材质后，Graphic 检查自身 GameObject 上有没有实现 <code>IMaterialModifier</code> 接口的组件，按顺序调 <code>GetModifiedMaterial</code> 对材质做链式修改，最终得到渲染用的材质实例。Mask 就是 <code>IMaterialModifier</code> 的一种实现。</p>
+<h1 id="三、Mask-的-GetModifiedMaterial-流程"><a href="#三、Mask-的-GetModifiedMaterial-流程" class="headerlink" title="三、Mask 的 GetModifiedMaterial 流程"></a>三、Mask 的 GetModifiedMaterial 流程</h1><p>第一步，找主导排序上下文的 Canvas：从当前 Mask 节点向上遍历，找最近的、能决定渲染顺序的 Canvas，这个 Canvas 作为模板缓冲操作的「上下文容器」。</p>
+<p>第二步，算模板深度值：从当前 Mask 节点向上遍历到该 Canvas，统计路径上所有 Mask 组件数量（不含自身，从 0 计数），作为自己的模板深度值（Stencil Depth）。比如 Canvas -&gt; MaskA -&gt; MaskB -&gt; childs，MaskB 渲染时深度值是 1，MaskA 是 0，嵌套越深深度值越大。</p>
+<p>模板深度上限 8，嵌套超过 8 层 UGUI 会警告并限制最大深度 8。因为 Unity 模板缓冲通常用 8 位整数（0~255），Mask 用 1 位表示一个层级，所以最多 8 层嵌套。</p>
+<p>第三步，把深度值转二进制：深度值 <code>d</code> 转成 <code>1 &lt;&lt; d</code>。d&#x3D;0 → 1（00000001），d&#x3D;1 → 2（00000010），d&#x3D;2 → 4（00000100）。这个二进制数用于算模板测试的参考值（Reference Value），不同深度的 Mask 天然用不同的参考值，不会相互干扰。遮罩掩码公式是 <code>desiredStencilBit | (desiredStencilBit - 1)</code>。</p>
+<p>第四步，生成两个材质实例：</p>
+<table>
+<thead>
+<tr>
+<th>材质</th>
+<th>模板测试操作</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>写入材质（Write Material）</td>
+<td>模板测试始终通过，把模板值写入缓冲</td>
+<td>渲染 Mask 图形时把当前 Mask 的模板值写进 Stencil Buffer</td>
+</tr>
+<tr>
+<td>恢复材质（Restore Material）</td>
+<td>模板测试按掩码匹配，恢复之前的模板状态</td>
+<td>渲染完被遮罩子元素后，清空或恢复该 Mask 占用的模板位</td>
+</tr>
+</tbody></table>
+<p>两个材质通过不同 API 设到 <code>CanvasRenderer</code>：<code>SetMaterial</code> 设写入材质（渲染 Mask 自身图形），<code>SetPopMaterial</code> 设恢复材质（渲染完恢复模板缓冲状态）。</p>
+<h1 id="四、Mask-的完整渲染流程"><a href="#四、Mask-的完整渲染流程" class="headerlink" title="四、Mask 的完整渲染流程"></a>四、Mask 的完整渲染流程</h1><p>Canvas 执行合批和渲染时，带 Mask 的子树的流程：</p>
+<ol>
+<li>写入阶段：GPU 渲染 Mask 自身 Graphic（如 Image 网格），同时把模板参考值写入 Stencil Buffer，缓冲里记录了 Mask 的有效区域。</li>
+<li>渲染子元素：子 Graphic 的材质模板测试被配置成「仅当模板值与当前 Mask 掩码匹配才通过」，所以只有 Mask 区域内的像素被渲染。</li>
+<li>恢复阶段：渲染完，<code>SetPopMaterial</code> 指定的恢复材质执行，清除 Mask 写入的模板值，恢复缓冲到之前状态，给同级或父级的其他 Mask 让路。</li>
+</ol>
+<p>子元素如果是 <code>MaskableGraphic</code>（Image、RawImage），同样通过 <code>GetModifiedMaterial</code> 生成用于通过模板测试的材质，用的是最近 Mask 的参考值。</p>
+<p>这也是为什么一个 Mask 会产生额外 DrawCall：写入阶段至少 1 个（渲染 Mask 自身图形）、恢复阶段至少 1 个（清模板状态），子元素 DrawCall 视内容而定，但都受模板测试约束。</p>
+<p>三个 Mask 嵌套时模板缓冲变化（遮罩掩码公式 <code>desiredStencilBit | (desiredStencilBit - 1)</code>）：</p>
+<ul>
+<li>从上到下 <code>desiredStencilBit</code> 分别是 00000001、00000010、00000100（由深度值位运算得到）。</li>
+<li>第一个遮罩覆盖范围参考值是 00000001，模板恢复时清空缓冲设置。</li>
+<li>第二个遮罩参考值 00000011，恢复时把缓冲值设为 desiredStencilBit - 1，也就是 00000001（恰好是上次的参考值）。</li>
+<li>第三个遮罩参考值 00000111，恢复时设为 00000011。</li>
+</ul>
+<p>渲染顺序：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">Mask 0 写入缓冲 00000001</span><br><span class="line">  Mask 1 写入缓冲 00000011</span><br><span class="line">    Mask 2 写入缓冲 00000111</span><br><span class="line">    .. 子 Graphic 参与渲染</span><br><span class="line">    Mask 2 恢复缓冲 00000011</span><br><span class="line">  Mask 1 恢复缓冲 00000001</span><br><span class="line">Mask 0 恢复缓冲 清空</span><br></pre></td></tr></table></figure>
+
+<p>每次遮罩完成测试后，通过 PopMaterial 恢复到上一个遮罩设置的缓冲值，二进制掩码设计让这种操作完美契合。</p>
+<p>简单理解：Mask 处会打断外部合批，Mask 及其子节点构成一个渲染作用域，保证依赖测试模板的遮罩效果正确渲染。所以它不仅增加 DrawCall，还打断外部合批，不过 Mask 内部还是会内部合批。</p>
+<h1 id="五、Mask-的优缺点"><a href="#五、Mask-的优缺点" class="headerlink" title="五、Mask 的优缺点"></a>五、Mask 的优缺点</h1><p>优点：支持任意形状裁剪，裁剪区域由 Graphic 网格决定，能配合任意 Sprite 形状（圆、星形、文字轮廓）。</p>
+<p>缺点：额外 DrawCall 开销（每个 Mask 至少 +2，多层嵌套叠加）；打断合批（子节点用不同模板测试状态，无法与外部同材质 UI 合批）；模板深度限制（最多 8 层）；边缘锯齿（裁剪结果是像素完全显示或完全丢弃，不混合边缘颜色，对角线或曲线边缘明显）。</p>
+<h1 id="六、边缘锯齿问题详解"><a href="#六、边缘锯齿问题详解" class="headerlink" title="六、边缘锯齿问题详解"></a>六、边缘锯齿问题详解</h1><p>锯齿根源是模板测试的离散性：模板测试本质是二元判断，像素在遮罩内（通过）或不在（丢弃），不会像 Alpha Blend 那样混合边缘颜色，所以没有平滑过渡。RectMask2D 边缘锯齿不明显是因为矩形边界天然和像素网格对齐，而 Mask 常用于圆形或不规则形状，斜线曲线边缘更明显。</p>
+<p>常见解决：</p>
+<table>
+<thead>
+<tr>
+<th>方案</th>
+<th>实现</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SoftMask 插件（第三方）</td>
+<td>Alpha 测试替代模板测试，Shader 实现软边缘</td>
+<td>需要高质量遮罩</td>
+</tr>
+<tr>
+<td>增加遮罩图形分辨率</td>
+<td>更高分辨率 Sprite，减少像素块感</td>
+<td>静态遮罩</td>
+</tr>
+<tr>
+<td>边缘预制半透明像素</td>
+<td>图片边缘加渐变透明度</td>
+<td>简单场景</td>
+</tr>
+</tbody></table>
+<h1 id="七、Mask-与-RectMask2D-对比"><a href="#七、Mask-与-RectMask2D-对比" class="headerlink" title="七、Mask 与 RectMask2D 对比"></a>七、Mask 与 RectMask2D 对比</h1><table>
+<thead>
+<tr>
+<th>特性</th>
+<th>Mask</th>
+<th>RectMask2D</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>裁剪形状</td>
+<td>任意形状（Graphic 网格决定）</td>
+<td>仅矩形</td>
+</tr>
+<tr>
+<td>实现原理</td>
+<td>模板缓冲（Stencil Buffer）</td>
+<td>Shader 矩形裁剪</td>
+</tr>
+<tr>
+<td>额外 DrawCall</td>
+<td>+2（写入 + 恢复）</td>
+<td>0</td>
+</tr>
+<tr>
+<td>打断合批</td>
+<td>是</td>
+<td>否</td>
+</tr>
+<tr>
+<td>嵌套深度限制</td>
+<td>最多 8 层</td>
+<td>无限制</td>
+</tr>
+<tr>
+<td>边缘质量</td>
+<td>容易锯齿</td>
+<td>相对平滑（矩形对齐）</td>
+</tr>
+<tr>
+<td>适用场景</td>
+<td>圆形头像、不规则遮罩</td>
+<td>列表滚动、矩形裁剪</td>
+</tr>
+</tbody></table>
+<h1 id="八、IMaterialModifier-链式调用"><a href="#八、IMaterialModifier-链式调用" class="headerlink" title="八、IMaterialModifier 链式调用"></a>八、IMaterialModifier 链式调用</h1><p>多个 <code>IMaterialModifier</code> 同时挂同一 GameObject 时（比如 Mask 和某个自定义材质修改器），UGUI 按组件在 Inspector 里的顺序依次调 <code>GetModifiedMaterial</code>，形成责任链：原始材质 → IMaterialModifier A → IMaterialModifier B → 最终材质。这让材质修改逻辑能灵活组合，不用改 Graphic 自身代码。</p>
+<h1 id="九、潜在性能陷阱"><a href="#九、潜在性能陷阱" class="headerlink" title="九、潜在性能陷阱"></a>九、潜在性能陷阱</h1><p>Mask 嵌套过深：每层都加 DrawCall，超 8 层触发警告和截断。Mask 节点下 Graphic 触发材质实例化：Mask 给每个子 Graphic 改材质，可能大量创建材质实例，增加内存。频繁启用&#x2F;禁用 Mask：会触发其下所有 Graphic 材质重算，可能短暂性能峰值。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="https://avvywenna.github.io">Avywenna</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="https://avvywenna.github.io/2026/07/04/Mask/">https://avvywenna.github.io/2026/07/04/Mask/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles on this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless otherwise stated.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Unity/">Unity</a><a class="post-meta__tags" href="/tags/UGUI/">UGUI</a><a class="post-meta__tags" href="/tags/Mask/">Mask</a></div><div class="post-share"><div class="social-share" data-image="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/07/06/SoftMaskForUGUI/" title="SoftMaskForUGUI 源码分析与实现原理"><img class="cover" src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">Previous</div><div class="info-item-2">SoftMaskForUGUI 源码分析与实现原理</div></div><div class="info-2"><div class="info-item-1">深入分析 SoftMaskForUGUI 插件的离屏渲染与软遮罩实现原理</div></div></div></a><a class="pagination-related" href="/2026/07/04/ClipperRegistry/" title="UGUI 源码剖析 —— ClipperRegistry 与 RectMask2D"><img class="cover" src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">Next</div><div class="info-item-2">UGUI 源码剖析 —— ClipperRegistry 与 RectMask2D</div></div><div class="info-2"><div class="info-item-1">深入理解 UGUI 中 ClipperRegistry 的裁剪调度机制与 RectMask2D 实现原理</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>Related Articles</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/07/01/Graphic/" title="UGUI 源码剖析 —— Graphic 核心机制"><img class="cover" src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-01</div><div class="info-item-2">UGUI 源码剖析 —— Graphic 核心机制</div></div><div class="info-2"><div class="info-item-1">深入理解 UGUI 中 Graphic 类的底层原理与性能优化要点</div></div></div></a><a class="pagination-related" href="/2026/07/10/StandaloneInputModule/" title="UGUI 源码剖析 —— StandaloneInputModule"><img class="cover" src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-10</div><div class="info-item-2">UGUI 源码剖析 —— StandaloneInputModule</div></div><div class="info-2"><div class="info-item-1">StandaloneInputModule</div></div></div></a><a class="pagination-related" href="/2026/07/17/ScrollRect/" title="UGUI 源码剖析 —— ScrollRect 组件"><img class="cover" src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-17</div><div class="info-item-2">UGUI 源码剖析 —— ScrollRect 组件</div></div><div class="info-2"><div class="info-item-1">深入理解 UGUI 中 ScrollRect 的布局、交互与物理模拟机制</div></div></div></a><a class="pagination-related" href="/2026/07/06/SoftMaskForUGUI/" title="SoftMaskForUGUI 源码分析与实现原理"><img class="cover" src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-06</div><div class="info-item-2">SoftMaskForUGUI 源码分析与实现原理</div></div><div class="info-2"><div class="info-item-1">深入分析 SoftMaskForUGUI 插件的离屏渲染与软遮罩实现原理</div></div></div></a><a class="pagination-related" href="/2026/07/13/Image/" title="UGUI 源码剖析 —— Image 组件"><img class="cover" src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-13</div><div class="info-item-2">UGUI 源码剖析 —— Image 组件</div></div><div class="info-2"><div class="info-item-1">深入理解 UGUI 中 Image 组件的渲染机制与网格生成逻辑</div></div></div></a><a class="pagination-related" href="/2026/07/14/RawImage/" title="UGUI 源码剖析 —— RawImage 组件"><img class="cover" src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-14</div><div class="info-item-2">UGUI 源码剖析 —— RawImage 组件</div></div><div class="info-2"><div class="info-item-1">深入理解 UGUI 中 RawImage 组件的设计定位与实现细节</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/icon.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Avywenna</div><div class="author-info-description">転がる岩、君に朝が降る</div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">24</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">17</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">4</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/Avvywenna"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/Avvywenna" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="https://space.bilibili.com/237232911" target="_blank" title="BiliBili"><i class="fab fa-bilibili" style="color: #fb7299;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">hi~ 是迷路的小猫咪吗</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%80%E3%80%81Mask-%E6%98%AF%E4%BB%80%E4%B9%88"><span class="toc-number">1.</span> <span class="toc-text">一、Mask 是什么</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BA%8C%E3%80%81Graphic-%E7%9A%84%E6%9D%90%E8%B4%A8%E7%AE%A1%E7%90%86%E6%9C%BA%E5%88%B6"><span class="toc-number">2.</span> <span class="toc-text">二、Graphic 的材质管理机制</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%89%E3%80%81Mask-%E7%9A%84-GetModifiedMaterial-%E6%B5%81%E7%A8%8B"><span class="toc-number">3.</span> <span class="toc-text">三、Mask 的 GetModifiedMaterial 流程</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%9B%9B%E3%80%81Mask-%E7%9A%84%E5%AE%8C%E6%95%B4%E6%B8%B2%E6%9F%93%E6%B5%81%E7%A8%8B"><span class="toc-number">4.</span> <span class="toc-text">四、Mask 的完整渲染流程</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BA%94%E3%80%81Mask-%E7%9A%84%E4%BC%98%E7%BC%BA%E7%82%B9"><span class="toc-number">5.</span> <span class="toc-text">五、Mask 的优缺点</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E8%BE%B9%E7%BC%98%E9%94%AF%E9%BD%BF%E9%97%AE%E9%A2%98%E8%AF%A6%E8%A7%A3"><span class="toc-number">6.</span> <span class="toc-text">六、边缘锯齿问题详解</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%83%E3%80%81Mask-%E4%B8%8E-RectMask2D-%E5%AF%B9%E6%AF%94"><span class="toc-number">7.</span> <span class="toc-text">七、Mask 与 RectMask2D 对比</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%85%AB%E3%80%81IMaterialModifier-%E9%93%BE%E5%BC%8F%E8%B0%83%E7%94%A8"><span class="toc-number">8.</span> <span class="toc-text">八、IMaterialModifier 链式调用</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B9%9D%E3%80%81%E6%BD%9C%E5%9C%A8%E6%80%A7%E8%83%BD%E9%99%B7%E9%98%B1"><span class="toc-number">9.</span> <span class="toc-text">九、潜在性能陷阱</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/CPP%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="C++ 知识手账"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="C++ 知识手账"/></a><div class="content"><a class="title" href="/2026/12/31/CPP%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="C++ 知识手账">C++ 知识手账</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/XLua%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="XLua 知识手账"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="XLua 知识手账"/></a><div class="content"><a class="title" href="/2026/12/31/XLua%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="XLua 知识手账">XLua 知识手账</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/%E5%9B%BE%E5%BA%8A%E6%90%AD%E5%BB%BA/" title="GitHub图床搭建"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="GitHub图床搭建"/></a><div class="content"><a class="title" href="/2026/12/31/%E5%9B%BE%E5%BA%8A%E6%90%AD%E5%BB%BA/" title="GitHub图床搭建">GitHub图床搭建</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/%E7%AE%80%E5%8D%95%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/" title="基于Hexo + GitHub Page的博客搭建碎碎念"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo@main/btr2.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="基于Hexo + GitHub Page的博客搭建碎碎念"/></a><div class="content"><a class="title" href="/2026/12/31/%E7%AE%80%E5%8D%95%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/" title="基于Hexo + GitHub Page的博客搭建碎碎念">基于Hexo + GitHub Page的博客搭建碎碎念</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/31/C#%20%E5%BC%82%E6%AD%A5%E6%9C%BA%E5%88%B6/" title="Untitled">Untitled</a><time datetime="2026-12-31T18:17:41.545Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By Avywenna</span><span class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.4</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Reading Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table of Contents"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.4"></script><script src="/js/main.js?v=5.5.4"></script><div class="js-pjax"></div><div class="aplayer no-destroy" data-id="17791700195" data-server="netease" data-type="playlist" data-fixed="true" data-autoplay="true"> </div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/metingjs/dist/Meting.min.js"></script><script>(() => {
+  const destroyAplayer = () => {
+    if (window.aplayers) {
+      for (let i = 0; i < window.aplayers.length; i++) {
+        if (!window.aplayers[i].options.fixed) {
+          window.aplayers[i].destroy()
+        }
+      }
+    }
+  }
+
+  const runMetingJS = () => {
+    typeof loadMeting === 'function' && document.getElementsByClassName('aplayer').length && loadMeting()
+  }
+
+  btf.addGlobalFn('pjaxSend', destroyAplayer, 'destroyAplayer')
+  btf.addGlobalFn('pjaxComplete', loadMeting, 'runMetingJS')
+})()</script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || item.innerHTML || ""
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    if (e.request.status === 404) {
+      false
+        ? pjax.loadUrl('/404.html')
+        : window.location.href = e.request.responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>

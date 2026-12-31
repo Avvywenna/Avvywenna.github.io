@@ -1,0 +1,328 @@
+<!DOCTYPE html><html lang="zh" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>UGUI 源码剖析 —— ScrollRect 组件 | Welcome</title><meta name="author" content="Avywenna"><meta name="copyright" content="Avywenna"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="referrer" content="no-referrer"><meta name="description" content="深入理解 UGUI 中 ScrollRect 的布局、交互与物理模拟机制">
+<meta property="og:type" content="article">
+<meta property="og:title" content="UGUI 源码剖析 —— ScrollRect 组件">
+<meta property="og:url" content="https://avvywenna.github.io/2026/07/17/ScrollRect/index.html">
+<meta property="og:site_name" content="Welcome">
+<meta property="og:description" content="深入理解 UGUI 中 ScrollRect 的布局、交互与物理模拟机制">
+<meta property="og:locale">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg">
+<meta property="article:published_time" content="2026-07-17T00:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-27T09:42:26.000Z">
+<meta property="article:author" content="Avywenna">
+<meta property="article:tag" content="ScrollRect">
+<meta property="article:tag" content="UGUI">
+<meta property="article:tag" content="Unity">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "UGUI 源码剖析 —— ScrollRect 组件",
+  "url": "https://avvywenna.github.io/2026/07/17/ScrollRect/",
+  "image": "https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg",
+  "datePublished": "2026-07-17T00:00:00.000Z",
+  "dateModified": "2026-12-27T09:42:26.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Avywenna",
+      "url": "https://avvywenna.github.io"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/"><link rel="canonical" href="https://avvywenna.github.io/2026/07/17/ScrollRect/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.5.4"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', 'ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Failed',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: 'Load More'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'UGUI 源码剖析 —— ScrollRect 组件',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><meta name="generator" content="Hexo 8.1.2"></head><body><div id="loading-box"><div class="loading-left-bg"></div><div class="loading-right-bg"></div><div class="spinner-box"><div class="configure-border-1"><div class="configure-core"></div></div><div class="configure-border-2"><div class="configure-core"></div></div><div class="loading-word">Loading...</div></div></div><script>(()=>{
+  const $loadingBox = document.getElementById('loading-box')
+  const $body = document.body
+  const preloader = {
+    endLoading: () => {
+      if ($loadingBox.classList.contains('loaded')) return
+      $body.style.overflow = ''
+      $loadingBox.classList.add('loaded')
+    },
+    initLoading: () => {
+      $body.style.overflow = 'hidden'
+      $loadingBox.classList.remove('loaded')
+    }
+  }
+
+  preloader.initLoading()
+
+  if (document.readyState === 'complete') {
+    preloader.endLoading()
+  } else {
+    window.addEventListener('load', preloader.endLoading)
+    document.addEventListener('DOMContentLoaded', preloader.endLoading)
+    // Add timeout protection: force end after 7 seconds
+    setTimeout(preloader.endLoading, 7000)
+  }
+
+  if (true) {
+    btf.addGlobalFn('pjaxSend', preloader.initLoading, 'preloader_init')
+    btf.addGlobalFn('pjaxComplete', preloader.endLoading, 'preloader_end')
+  }
+})()</script><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/icon.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">24</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">17</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">4</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Welcome</span></a><a class="nav-page-title" href="/"><span class="site-name">UGUI 源码剖析 —— ScrollRect 组件</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  Back to Home</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">UGUI 源码剖析 —— ScrollRect 组件</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-07-17T00:00:00.000Z" title="Created 2026-07-17 00:00:00">2026-07-17</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-12-27T09:42:26.000Z" title="Updated 2026-12-27 09:42:26">2026-12-27</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Unity/">Unity</a><i class="fas fa-angle-right post-meta-separator"></i><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Unity/UGUI/">UGUI</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h2 id="一、ScrollRect-是什么"><a href="#一、ScrollRect-是什么" class="headerlink" title="一、ScrollRect 是什么"></a>一、ScrollRect 是什么</h2><p><code>ScrollRect</code> 是 UGUI 里实现滚动视图的核心组件，提供三个功能：滑动条的布局支持（根据内容尺寸动态显示&#x2F;隐藏滚动条、自动调 Viewport 尺寸）、交互事件处理（拖拽、滚轮）、物理模拟（惯性滑动、回弹）。</p>
+<h2 id="二、布局重建流程"><a href="#二、布局重建流程" class="headerlink" title="二、布局重建流程"></a>二、布局重建流程</h2><p><code>ScrollRect</code> 同时实现 <code>ICanvasElement</code>、<code>ILayoutElement</code> 和 <code>ILayoutGroup</code>，在布局系统里承担双重角色。</p>
+<h3 id="1-ICanvasElement-Rebuild"><a href="#1-ICanvasElement-Rebuild" class="headerlink" title="1. ICanvasElement.Rebuild"></a>1. ICanvasElement.Rebuild</h3><p><code>ScrollRect</code> 通过 <code>Rebuild</code> 参与 <code>CanvasUpdateRegistry</code> 的统一重建：Prelayout 阶段缓存滚动条状态相关数据（是否可见、尺寸），PostLayout 阶段更新自身包围盒、滚动条位置和大小。</p>
+<h3 id="2-ILayoutElement（不参与布局计算）"><a href="#2-ILayoutElement（不参与布局计算）" class="headerlink" title="2. ILayoutElement（不参与布局计算）"></a>2. ILayoutElement（不参与布局计算）</h3><p><code>ScrollRect</code> 虽然实现了 <code>ILayoutElement</code>，但没提供有效布局数据：<code>CalculateLayoutInputHorizontal</code>&#x2F;<code>CalculateLayoutInputVertical</code> 空实现，<code>minWidth</code>&#x2F;<code>preferredWidth</code> 等都返回 -1。也就是说 ScrollRect 不会主动影响父布局容器的尺寸决策，尺寸由父容器决定或手动设置。</p>
+<h3 id="3-ILayoutGroup（核心布局逻辑）"><a href="#3-ILayoutGroup（核心布局逻辑）" class="headerlink" title="3. ILayoutGroup（核心布局逻辑）"></a>3. ILayoutGroup（核心布局逻辑）</h3><p>ScrollRect 作为布局容器，在 <code>SetLayoutHorizontal</code> 和 <code>SetLayoutVertical</code> 里实现核心逻辑，职责是根据滚动条显示状态动态调 Viewport 尺寸。</p>
+<h4 id="SetLayoutHorizontal"><a href="#SetLayoutHorizontal" class="headerlink" title="SetLayoutHorizontal"></a>SetLayoutHorizontal</h4><p>处理 Viewport 在滚动条显示状态影响下的尺寸调整，流程：</p>
+<p>第一步更新缓存：调 <code>UpdateCachedData</code>，更新水平&#x2F;垂直滚动条是否动态显示（<code>m_HorizontalScrollbar != null &amp;&amp; visibility == AutoHide</code>）、滚动条尺寸（<code>m_HorizontalScrollbarWidth</code> 等）、滚动条与 Viewport 间距（<code>m_HSliderSpacing</code>&#x2F;<code>m_VSliderSpacing</code>）。</p>
+<p>第二步让 Viewport 完全覆盖可用区域：Viewport 的 <code>anchorMin</code> 设 (0,0)、<code>anchorMax</code> 设 (1,1)、<code>sizeDelta</code> 设 zero，此时 Viewport 完全贴合父容器，没给滚动条留空间。</p>
+<p>为什么用 sizeDelta 而不是 size：anchorMin&#x2F;Max 设成 (0,0,1,1) 后，sizeDelta 表示包围盒与父容器边界的距离，默认描述包围盒宽高。sizeDelta &#x3D; zero 表示完全贴合，sizeDelta.x &lt; 0 表示宽度上留了空间。</p>
+<p>第三步第一次强制重建：调 <code>LayoutRebuild.ForceRebuildLayoutImmediate(content)</code>。Viewport 尺寸变化后，内部 Content（及其子元素）可能受自动布局组件（如 ContentSizeFitter）影响而变尺寸，这个调用确保后续判断滚动条是否显示时 Content 尺寸是最新的。</p>
+<p>第四步处理垂直滚动条动态显示：如果 Content 高度 &gt; Viewport 高度（差至少 0.01），就把 Viewport 的 <code>sizeDelta.x</code> 减去垂直滚动条宽度和间距，给垂直滚动条留空间。</p>
+<p>第五步第二次强制重建：再调 <code>ForceRebuildLayoutImmediate(content)</code>，因为 Viewport 宽度减小后 Content 宽高可能又变，要再次确认最终尺寸。</p>
+<p>第六步处理水平滚动条动态显示：如果 Content 宽度 &gt; Viewport 宽度（差至少 0.01），把 Viewport 的 <code>sizeDelta.y</code> 减水平滚动条高度和间距。</p>
+<p>第七步对垂直滚动条兜底：边界情况——如果一开始 Content 高度不足以触发垂直滚动条，但处理水平滚动条时水平滚动条占了 Viewport 高度，导致 Viewport 变矮、Content 高度反而超过 Viewport，垂直滚动条的条件被触发了。所以最后再查一次垂直滚动条要不要显示，要显示但之前没处理，就再调一次 Viewport 宽度。</p>
+<p>简单理解：整个流程在反复执行「Viewport 填满 → 检查要不要滚动条 → 要就留空间 → 再查另一边是否也因此要滚动条」，直到所有滚动条显示状态确定。</p>
+<h4 id="SetLayoutVertical"><a href="#SetLayoutVertical" class="headerlink" title="SetLayoutVertical"></a>SetLayoutVertical</h4><p>处理滚动条本身的尺寸调整：根据显示状态分别调水平&#x2F;垂直滚动条的 RectTransform 尺寸。滚动条本身占空间，另一侧滚动条要在初始尺寸下扣除被占的部分。比如垂直滚动条可见，水平滚动条总宽度要减垂直滚动条宽度，防止重叠。</p>
+<h3 id="为什么用-ForceRebuildLayoutImmediate"><a href="#为什么用-ForceRebuildLayoutImmediate" class="headerlink" title="为什么用 ForceRebuildLayoutImmediate"></a>为什么用 ForceRebuildLayoutImmediate</h3><p><code>SetLayoutHorizontal</code> 里调了两次 <code>ForceRebuildLayoutImmediate</code>（初始化 Viewport 后一次、调垂直滚动条后一次）。这个调用是同步的，立即完成布局计算，不等下一帧 PerformUpdate。</p>
+<p>原因是执行过程中后续判断（Content 高度是否超 Viewport）要依赖最新 Content 尺寸，不立即重建的话 Content 尺寸还是旧值，判断就错。这也是 <code>ForceRebuildLayoutImmediate</code> 的典型场景——同一帧内要拿布局后的尺寸，必须立即重建。</p>
+<h2 id="三、拖拽与滚动交互事件"><a href="#三、拖拽与滚动交互事件" class="headerlink" title="三、拖拽与滚动交互事件"></a>三、拖拽与滚动交互事件</h2><p><code>ScrollRect</code> 实现 <code>IBeginDragHandler</code>、<code>IDragHandler</code>、<code>IEndDragHandler</code> 和 <code>IScrollHandler</code> 响应指针交互。</p>
+<h3 id="1-拖拽事件"><a href="#1-拖拽事件" class="headerlink" title="1. 拖拽事件"></a>1. 拖拽事件</h3><p>OnBeginDrag：初始化拖拽数据——记录拖拽开始指针位置、Content 当前位置、缓存包围盒（<code>m_ViewBounds</code>&#x2F;<code>m_ContentBounds</code>）、重置惯性速度（正在减速就立即停）。</p>
+<p>OnDrag：把指针位移应用到 Content 位置，Content 跟随指针。但根据 <code>MovementType</code> 对位移做不同处理：</p>
+<table>
+<thead>
+<tr>
+<th>MovementType</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Unrestricted</code></td>
+<td>Content 完全跟随指针，无边界限制</td>
+</tr>
+<tr>
+<td><code>Elastic</code></td>
+<td>跟随指针，但超出 Viewport 边界时产生「被拉住」感，超出越多阻力越大</td>
+</tr>
+<tr>
+<td><code>Clamped</code></td>
+<td>严格限制在 Viewport 边界内，不超出</td>
+</tr>
+</tbody></table>
+<p>实现：先算 Content 位置 &#x3D; 初始位置 + 指针位移，再算 Content 与 Viewport 的偏移量（Offset，Content 超出 Viewport 边界的距离）。Unrestricted 忽略偏移；Elastic 把偏移通过曲线函数 <code>RubberDelta</code> 修正后加回，产生阻力；Clamped 直接把偏移限制到 0。</p>
+<p>OnEndDrag：重置拖拽标志 <code>m_Dragging = false</code>。</p>
+<h3 id="2-滚轮事件（IScrollHandler-OnScroll）"><a href="#2-滚轮事件（IScrollHandler-OnScroll）" class="headerlink" title="2. 滚轮事件（IScrollHandler.OnScroll）"></a>2. 滚轮事件（IScrollHandler.OnScroll）</h3><p>滚轮不涉及指针位置，Content 位移直接由滚轮值决定：<code>position += scrollDelta * scrollSensitivity</code>。<code>scrollDelta</code> 来自 <code>PointerEventData.scrollDelta</code>，通常 y 分量是垂直滚轮，x 是水平滚轮。和拖拽类似，Clamped 模式对 Content 位置做边界限制。</p>
+<h2 id="四、物理模拟"><a href="#四、物理模拟" class="headerlink" title="四、物理模拟"></a>四、物理模拟</h2><p>ScrollRect 的物理模拟在 <code>LateUpdate</code> 里，处理三种情况：</p>
+<h3 id="1-回弹（Elastic）"><a href="#1-回弹（Elastic）" class="headerlink" title="1. 回弹（Elastic）"></a>1. 回弹（Elastic）</h3><p>拖拽结束、Content 没完全覆盖 Viewport（一部分在 Viewport 外）且 MovementType &#x3D; Elastic 时，Content 要回到完全覆盖 Viewport 的位置。核心实现是 <code>Mathf.SmoothDamp</code>，根据起始值、目标值、当前速度、平滑时间算平滑插值，实现回弹动画。</p>
+<h3 id="2-惯性滑动"><a href="#2-惯性滑动" class="headerlink" title="2. 惯性滑动"></a>2. 惯性滑动</h3><p>拖拽结束、Content 速度不为 0、开启惯性（<code>m_Inertia = true</code>）时，Content 继续沿当前方向滑并逐渐减速到 0。核心：<code>velocity *= Mathf.Pow(m_DecelerationRate, Time.deltaTime)</code>。<code>m_DecelerationRate</code> 是 0 到 1 之间的系数（默认 0.135），速度按指数衰减，小于 1.0 时强制设 0 停止。</p>
+<h3 id="3-拖拽中的速度计算"><a href="#3-拖拽中的速度计算" class="headerlink" title="3. 拖拽中的速度计算"></a>3. 拖拽中的速度计算</h3><p>拖拽时如果开启惯性，ScrollRect 实时算 Content 当前速度：<code>velocity = (content.anchoredPosition - m_PrevPosition) / Time.deltaTime</code>，<code>m_PrevPosition</code> 是上一帧位置。这个速度在 OnEndDrag 后作为惯性滑动初速度。</p>
+<h2 id="五、重要成员方法"><a href="#五、重要成员方法" class="headerlink" title="五、重要成员方法"></a>五、重要成员方法</h2><h3 id="1-UpdateBounds"><a href="#1-UpdateBounds" class="headerlink" title="1. UpdateBounds"></a>1. UpdateBounds</h3><p>ScrollRect 里核心但容易被忽略的方法，作用是以 Viewport 为参考系计算 Content 和 Viewport 的包围盒（Bounds）。</p>
+<p>Bounds 通过中心位置和宽高在空间里确定矩形区域，轴对齐，即使 UI 旋转也能算出完全包含它的最小轴对齐区域。</p>
+<p>m_ContentBounds 的计算：取 Content 四顶点世界坐标 → 转到 Viewport 局部空间 → 遍历四个局部坐标选 minX&#x2F;maxX&#x2F;minY&#x2F;maxY 构成包围盒。</p>
+<p>m_ViewBounds 直接以 Viewport 自身的中心点、尺寸创建。</p>
+<p>AdjustBounds：计算完成后把 m_ContentBounds 调整到至少和 m_ViewBounds 一样大，目的是简化边界计算——判断 Content 是否完全覆盖 Viewport 时，比较两个包围盒边界即可。注意改包围盒不影响 Content 实际尺寸，只用于计算判断。Clamped 模式下 AdjustBounds 还会把 m_ContentBounds 调整到和 m_ViewBounds 重合的位置（如果偏离的话）。</p>
+<p>ScrollRect 对 content 位置的计算几乎都依赖这两个包围盒：先算当前状态包围盒，做各种情景处理，最后把包围盒数据应用到本体。</p>
+<h3 id="2-CalculateOffset"><a href="#2-CalculateOffset" class="headerlink" title="2. CalculateOffset"></a>2. CalculateOffset</h3><p>辅助方法，计算 m_ContentBounds 是否完全覆盖 m_ViewBounds，返回偏差向量。返回值含义：<code>Vector2.zero</code> 表示完全覆盖；<code>x &lt; 0</code> 表示 Content 水平方向向右侧偏了 -x 距离；<code>x &gt; 0</code> 表示向左侧偏了 x 距离；垂直同理。这个偏差在 OnDrag 和 LateUpdate 里广泛用于算 Content 位置修正量。</p>
+<h2 id="六、性能注意事项"><a href="#六、性能注意事项" class="headerlink" title="六、性能注意事项"></a>六、性能注意事项</h2><ol>
+<li><p><code>ForceRebuildLayoutImmediate</code> 的成本：SetLayoutHorizontal 调了两次强制重建，每次都遍历 Content 下所有子元素算布局，列表项多时有开销。这个成本主要在布局变化时发生，不会滚动每帧都发生。</p>
+</li>
+<li><p><code>LateUpdate</code> 里的计算：即使 ScrollRect 静止，LateUpdate 里判断（检查速度是否为 0）也会执行，场景里大量 ScrollRect 可能有累积开销。</p>
+</li>
+<li><p>内容更新时的重建：Content 子元素数量变化（动态增删列表项）时要调 <code>SetDirty</code> 触发布局重建，否则 ScrollRect 包围盒不更新，滚动条显示状态可能不对。</p>
+</li>
+</ol>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="https://avvywenna.github.io">Avywenna</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="https://avvywenna.github.io/2026/07/17/ScrollRect/">https://avvywenna.github.io/2026/07/17/ScrollRect/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles on this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless otherwise stated.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Unity/">Unity</a><a class="post-meta__tags" href="/tags/UGUI/">UGUI</a><a class="post-meta__tags" href="/tags/ScrollRect/">ScrollRect</a></div><div class="post-share"><div class="social-share" data-image="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/09/30/Unity%20GC/" title="Unity Boehm GC"><img class="cover" src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">Previous</div><div class="info-item-2">Unity Boehm GC</div></div><div class="info-2"><div class="info-item-1">Unity 垃圾回收笔记</div></div></div></a><a class="pagination-related" href="/2026/07/15/Selectable/" title="UGUI 源码剖析 —— Selectable 组件"><img class="cover" src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">Next</div><div class="info-item-2">UGUI 源码剖析 —— Selectable 组件</div></div><div class="info-2"><div class="info-item-1">深入理解 UGUI 中 Selectable 基类的交互状态管理与导航机制</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>Related Articles</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/07/03/LayoutRebuilders/" title="UGUI 源码剖析 —— LayoutRebuilder"><img class="cover" src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-03</div><div class="info-item-2">UGUI 源码剖析 —— LayoutRebuilder</div></div><div class="info-2"><div class="info-item-1">深入理解 UGUI 中 LayoutRebuilder 的布局重建机制</div></div></div></a><a class="pagination-related" href="/2026/07/04/Mask/" title="UGUI 源码剖析 —— Mask 组件"><img class="cover" src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-04</div><div class="info-item-2">UGUI 源码剖析 —— Mask 组件</div></div><div class="info-2"><div class="info-item-1">深入理解 UGUI 中 Mask 组件的模板缓冲实现原理与性能特征</div></div></div></a><a class="pagination-related" href="/2026/07/04/ClipperRegistry/" title="UGUI 源码剖析 —— ClipperRegistry 与 RectMask2D"><img class="cover" src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-04</div><div class="info-item-2">UGUI 源码剖析 —— ClipperRegistry 与 RectMask2D</div></div><div class="info-2"><div class="info-item-1">深入理解 UGUI 中 ClipperRegistry 的裁剪调度机制与 RectMask2D 实现原理</div></div></div></a><a class="pagination-related" href="/2026/07/01/Graphic/" title="UGUI 源码剖析 —— Graphic 核心机制"><img class="cover" src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-01</div><div class="info-item-2">UGUI 源码剖析 —— Graphic 核心机制</div></div><div class="info-2"><div class="info-item-1">深入理解 UGUI 中 Graphic 类的底层原理与性能优化要点</div></div></div></a><a class="pagination-related" href="/2026/07/02/UGUI%20Batches/" title="Unity UGUI 合批机制深度解析"><img class="cover" src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-02</div><div class="info-item-2">Unity UGUI 合批机制深度解析</div></div><div class="info-2"><div class="info-item-1">深入理解 UGUI 的合批原理、深度计算机制与实用优化策略</div></div></div></a><a class="pagination-related" href="/2026/07/10/StandaloneInputModule/" title="UGUI 源码剖析 —— StandaloneInputModule"><img class="cover" src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-10</div><div class="info-item-2">UGUI 源码剖析 —— StandaloneInputModule</div></div><div class="info-2"><div class="info-item-1">StandaloneInputModule</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/icon.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Avywenna</div><div class="author-info-description">転がる岩、君に朝が降る</div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">24</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">17</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">4</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/Avvywenna"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/Avvywenna" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="https://space.bilibili.com/237232911" target="_blank" title="BiliBili"><i class="fab fa-bilibili" style="color: #fb7299;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">hi~ 是迷路的小猫咪吗</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81ScrollRect-%E6%98%AF%E4%BB%80%E4%B9%88"><span class="toc-number">1.</span> <span class="toc-text">一、ScrollRect 是什么</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E5%B8%83%E5%B1%80%E9%87%8D%E5%BB%BA%E6%B5%81%E7%A8%8B"><span class="toc-number">2.</span> <span class="toc-text">二、布局重建流程</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-ICanvasElement-Rebuild"><span class="toc-number">2.1.</span> <span class="toc-text">1. ICanvasElement.Rebuild</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-ILayoutElement%EF%BC%88%E4%B8%8D%E5%8F%82%E4%B8%8E%E5%B8%83%E5%B1%80%E8%AE%A1%E7%AE%97%EF%BC%89"><span class="toc-number">2.2.</span> <span class="toc-text">2. ILayoutElement（不参与布局计算）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-ILayoutGroup%EF%BC%88%E6%A0%B8%E5%BF%83%E5%B8%83%E5%B1%80%E9%80%BB%E8%BE%91%EF%BC%89"><span class="toc-number">2.3.</span> <span class="toc-text">3. ILayoutGroup（核心布局逻辑）</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#SetLayoutHorizontal"><span class="toc-number">2.3.1.</span> <span class="toc-text">SetLayoutHorizontal</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#SetLayoutVertical"><span class="toc-number">2.3.2.</span> <span class="toc-text">SetLayoutVertical</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E7%94%A8-ForceRebuildLayoutImmediate"><span class="toc-number">2.4.</span> <span class="toc-text">为什么用 ForceRebuildLayoutImmediate</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E6%8B%96%E6%8B%BD%E4%B8%8E%E6%BB%9A%E5%8A%A8%E4%BA%A4%E4%BA%92%E4%BA%8B%E4%BB%B6"><span class="toc-number">3.</span> <span class="toc-text">三、拖拽与滚动交互事件</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E6%8B%96%E6%8B%BD%E4%BA%8B%E4%BB%B6"><span class="toc-number">3.1.</span> <span class="toc-text">1. 拖拽事件</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E6%BB%9A%E8%BD%AE%E4%BA%8B%E4%BB%B6%EF%BC%88IScrollHandler-OnScroll%EF%BC%89"><span class="toc-number">3.2.</span> <span class="toc-text">2. 滚轮事件（IScrollHandler.OnScroll）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E7%89%A9%E7%90%86%E6%A8%A1%E6%8B%9F"><span class="toc-number">4.</span> <span class="toc-text">四、物理模拟</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E5%9B%9E%E5%BC%B9%EF%BC%88Elastic%EF%BC%89"><span class="toc-number">4.1.</span> <span class="toc-text">1. 回弹（Elastic）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E6%83%AF%E6%80%A7%E6%BB%91%E5%8A%A8"><span class="toc-number">4.2.</span> <span class="toc-text">2. 惯性滑动</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E6%8B%96%E6%8B%BD%E4%B8%AD%E7%9A%84%E9%80%9F%E5%BA%A6%E8%AE%A1%E7%AE%97"><span class="toc-number">4.3.</span> <span class="toc-text">3. 拖拽中的速度计算</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E9%87%8D%E8%A6%81%E6%88%90%E5%91%98%E6%96%B9%E6%B3%95"><span class="toc-number">5.</span> <span class="toc-text">五、重要成员方法</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-UpdateBounds"><span class="toc-number">5.1.</span> <span class="toc-text">1. UpdateBounds</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-CalculateOffset"><span class="toc-number">5.2.</span> <span class="toc-text">2. CalculateOffset</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E6%80%A7%E8%83%BD%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9"><span class="toc-number">6.</span> <span class="toc-text">六、性能注意事项</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/CPP%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="C++ 知识手账"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="C++ 知识手账"/></a><div class="content"><a class="title" href="/2026/12/31/CPP%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="C++ 知识手账">C++ 知识手账</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/XLua%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="XLua 知识手账"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="XLua 知识手账"/></a><div class="content"><a class="title" href="/2026/12/31/XLua%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="XLua 知识手账">XLua 知识手账</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/%E5%9B%BE%E5%BA%8A%E6%90%AD%E5%BB%BA/" title="GitHub图床搭建"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="GitHub图床搭建"/></a><div class="content"><a class="title" href="/2026/12/31/%E5%9B%BE%E5%BA%8A%E6%90%AD%E5%BB%BA/" title="GitHub图床搭建">GitHub图床搭建</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/%E7%AE%80%E5%8D%95%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/" title="基于Hexo + GitHub Page的博客搭建碎碎念"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo@main/btr2.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="基于Hexo + GitHub Page的博客搭建碎碎念"/></a><div class="content"><a class="title" href="/2026/12/31/%E7%AE%80%E5%8D%95%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/" title="基于Hexo + GitHub Page的博客搭建碎碎念">基于Hexo + GitHub Page的博客搭建碎碎念</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/31/C#%20%E5%BC%82%E6%AD%A5%E6%9C%BA%E5%88%B6/" title="Untitled">Untitled</a><time datetime="2026-12-31T18:17:41.545Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By Avywenna</span><span class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.4</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Reading Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table of Contents"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.4"></script><script src="/js/main.js?v=5.5.4"></script><div class="js-pjax"></div><div class="aplayer no-destroy" data-id="17791700195" data-server="netease" data-type="playlist" data-fixed="true" data-autoplay="true"> </div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/metingjs/dist/Meting.min.js"></script><script>(() => {
+  const destroyAplayer = () => {
+    if (window.aplayers) {
+      for (let i = 0; i < window.aplayers.length; i++) {
+        if (!window.aplayers[i].options.fixed) {
+          window.aplayers[i].destroy()
+        }
+      }
+    }
+  }
+
+  const runMetingJS = () => {
+    typeof loadMeting === 'function' && document.getElementsByClassName('aplayer').length && loadMeting()
+  }
+
+  btf.addGlobalFn('pjaxSend', destroyAplayer, 'destroyAplayer')
+  btf.addGlobalFn('pjaxComplete', loadMeting, 'runMetingJS')
+})()</script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || item.innerHTML || ""
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    if (e.request.status === 404) {
+      false
+        ? pjax.loadUrl('/404.html')
+        : window.location.href = e.request.responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>

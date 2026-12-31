@@ -1,0 +1,360 @@
+<!DOCTYPE html><html lang="zh" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Welcome | Welcome</title><meta name="author" content="Avywenna"><meta name="copyright" content="Avywenna"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="referrer" content="no-referrer"><meta name="description" content="UI要素 背景视频，展示目标女主，播放一遍然后特性过渡到插图 视频资源由aigc生成，之后导入转码成游戏资源，经过第三方库转码（压缩大小），存储在统一的视频资源路径 视频播放使用Unity的VideoPlayer组件。 VideoPlayer 接收 VideoClip 和 RenderTexture，将视频画面输出到 RenderTexture 上，而业务层需要一个接口，输入资源地址就能播放对应视">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Welcome">
+<meta property="og:url" content="https://avvywenna.github.io/private/%E9%A1%B9%E7%9B%AE%E7%BB%8F%E5%8E%86/%E9%A1%B9%E7%9B%AE%E7%BB%8F%E5%8E%86-%E8%A7%92%E8%89%B2%E5%8D%A1%E6%B1%A0%E5%A4%8D%E7%9B%98.html">
+<meta property="og:site_name" content="Welcome">
+<meta property="og:description" content="UI要素 背景视频，展示目标女主，播放一遍然后特性过渡到插图 视频资源由aigc生成，之后导入转码成游戏资源，经过第三方库转码（压缩大小），存储在统一的视频资源路径 视频播放使用Unity的VideoPlayer组件。 VideoPlayer 接收 VideoClip 和 RenderTexture，将视频画面输出到 RenderTexture 上，而业务层需要一个接口，输入资源地址就能播放对应视">
+<meta property="og:locale">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/icon.jpg">
+<meta property="article:published_time" content="2026-12-31T18:17:41.548Z">
+<meta property="article:modified_time" content="2026-12-31T18:17:41.548Z">
+<meta property="article:author" content="Avywenna">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/icon.jpg"><script type="application/ld+json"></script><link rel="shortcut icon" href="/"><link rel="canonical" href="https://avvywenna.github.io/private/%E9%A1%B9%E7%9B%AE%E7%BB%8F%E5%8E%86/%E9%A1%B9%E7%9B%AE%E7%BB%8F%E5%8E%86-%E8%A7%92%E8%89%B2%E5%8D%A1%E6%B1%A0%E5%A4%8D%E7%9B%98.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.5.4"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', 'ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Failed',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: 'Load More'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Welcome',
+  isHighlightShrink: false,
+  isToc: false,
+  pageType: 'page'
+}</script><meta name="generator" content="Hexo 8.1.2"></head><body><div id="loading-box"><div class="loading-left-bg"></div><div class="loading-right-bg"></div><div class="spinner-box"><div class="configure-border-1"><div class="configure-core"></div></div><div class="configure-border-2"><div class="configure-core"></div></div><div class="loading-word">Loading...</div></div></div><script>(()=>{
+  const $loadingBox = document.getElementById('loading-box')
+  const $body = document.body
+  const preloader = {
+    endLoading: () => {
+      if ($loadingBox.classList.contains('loaded')) return
+      $body.style.overflow = ''
+      $loadingBox.classList.add('loaded')
+    },
+    initLoading: () => {
+      $body.style.overflow = 'hidden'
+      $loadingBox.classList.remove('loaded')
+    }
+  }
+
+  preloader.initLoading()
+
+  if (document.readyState === 'complete') {
+    preloader.endLoading()
+  } else {
+    window.addEventListener('load', preloader.endLoading)
+    document.addEventListener('DOMContentLoaded', preloader.endLoading)
+    // Add timeout protection: force end after 7 seconds
+    setTimeout(preloader.endLoading, 7000)
+  }
+
+  if (true) {
+    btf.addGlobalFn('pjaxSend', preloader.initLoading, 'preloader_init')
+    btf.addGlobalFn('pjaxComplete', preloader.endLoading, 'preloader_end')
+  }
+})()</script><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/icon.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">24</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">17</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">4</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div></div></div></div><div class="page" id="body-wrap"><header class="not-home-page" id="page-header" style="background: transparent;"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Welcome</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="page-site-info"><h1 id="site-title"></h1></div></header><main class="layout" id="content-inner"><div id="page"><div class="container" id="article-container"><h2 id="UI要素"><a href="#UI要素" class="headerlink" title="UI要素"></a>UI要素</h2><ol>
+<li><p>背景视频，展示目标女主，播放一遍然后特性过渡到插图<br> 视频资源由aigc生成，之后导入转码成游戏资源，经过第三方库转码（压缩大小），存储在统一的视频资源路径<br> 视频播放使用Unity的VideoPlayer组件。<br> <code>VideoPlayer</code> 接收 <code>VideoClip</code> 和 <code>RenderTexture</code>，将视频画面输出到 <code>RenderTexture</code> 上，而业务层需要一个接口，输入资源地址就能播放对应视频，因此需要实现一个中间层脚本来完成这件事。<br> 中间层脚本获取目标物体身上的 <code>VideoPlayer</code> 以及 <code>RawImage</code> 组件，接收资源地址后，通过 <code>Addressables</code> 或其他资源框架异步加载资源（通过 handler 回调、或者await handler.Task、或者协程yield return，或者uniTask），之后创建跟 clip 尺寸匹配的 renderTexture，分别赋值给 videoPlayer 和 rawImage，最后调用videoPlayer的接口播放视频。<br> 在OnDestroy时，处理资源句柄、videoPlayer、renderTexture、rawImage的资源释放和状态重置<br> VideoPlayer 支持是否循环播放、播放速度的一些基础配置。</p>
+<p> 在进入卡池时开始播放视频，在视频结束时播放UGUI上的渐入动画来从视频过渡到插画，这个通过给videoPlayer.loopPointReached添加监听实现。</p>
+</li>
+<li><p>卡池标题，卡池详情按钮，单抽按钮，十连按钮、返回按钮、卡池详情（概率相关展示）<br> 在初版的实现中，每一个卡池是独立的预制体，因此这些UI要素几乎都是独立的UI，对应的业务代码是复用同一个脚本，在实例化卡池时，只需要将同一个脚本绑定不同的预制体即可</p>
+<p> 这不要求预制体的结构层级&#x2F;命名一致，因为脚本中访问预制体的组件是通过中间一个注册表实现的，在处理预制体时，需要往注册脚本上注册需要的组件以及绑定的ID，在卡池脚本中则通过ID获取，卡池脚本负责动画表现、抽卡交互等，涉及到卡池id、卡池详情这些数据是通过入口参数指定卡池id然后读取配置表实现。</p>
+<p> 上面这个做法在新增卡池时，只需要根据美术示例图拼接新的预制体（拷贝旧预制体进行修改），脚本是复用的所以不用改，当然这是大部分的情况。</p>
+<p> 实际上在项目迭代过程中，卡池分为常驻卡池、限定卡池、特殊活动卡池，虽然这些卡池都有基本的抽取逻辑，但是除此之外可能会有其他特定的需求，例如新增活动礼包入口、不同的按钮逻辑、不同的抽卡表现逻辑等，随着卡池的迭代，后面的卡池慢慢出现了越来越多的分歧，这个时候不管是在原有复用脚本上修改，还是拷贝脚本，在新脚本上调整都不太合适，会导致后续代码变得无法维护，问题排查也会比较困难。</p>
+<p> 因此我的解决思路是将原有的卡池预制体模组化，即将卡池的各个部分提取为单独的模组，并绑定独立的脚本进行业务处理</p>
+<p> 卡池的组成无非是抽卡按钮、详情按钮、活动礼包按钮、卡池信息UI等，因此第一步是将卡池提取出一个模板结构，在这些按钮的位置留下空节点，在代码中动态将真正的UI实体加载并挂载指定节点下，然后将指定脚本跟实体绑定，在没有挂载任何实体的模板，是一个完全空的预制体</p>
+<p> 接着需要创建一个配置表，用于配置不同卡池的组件信息，例如对于一个卡池，它需要指定 以下内容：<br> {<br> Title &#x3D; {<br>     asset &#x3D; “xxx.prefab”,<br>     position  &#x3D; {0,0,0},<br>     script &#x3D; “xxx.lua”<br>     otherInfo &#x3D; ..<br> }，<br> Button &#x3D; {<br> asset &#x3D;  “xxx.prefab”,<br> position  &#x3D; {0,0,0},<br> script &#x3D; “xxx.lua”<br> otherInfo &#x3D; ..<br> },<br> 等等<br> }<br> 对于标题、抽卡按钮等这些组件，由于一开始是在独立的卡池预制体里制作的，在此之前已经制作好了动画，这些动画是绑定节点路径的，因此一些已经存在了的节点是无法修改，就会导致这些组件虽然可以动态加载不同的实体，但是都要挂在固定的节点下，这就是为什么模板里会有一些固定的节点，目的是兼容已经制作好了的动画</p>
+<p> 但实际上以这种模组化方式动态拼接整个完整的预制体，理论上是不依赖任何固有节点的，而是依赖配置的内容。如果需要动画，则直接在实体上制作就好了，相当于动画也进行了拆分为独立的模块。</p>
+<p> 除了固定节点的部分，后续新增卡池时，如果出现了之前卡池没有的组件，只需要制作新增的ui模组，而不是新增一整个新的卡池预制体，接着按约定的配置格式添加UI预制体地址、需要绑定的脚本、以及一些额外的自定义数据等即可</p>
+<p> 经过上面的重构，卡池的运行模式由原来的单一脚本复用绑定不同的预制体 首先变成了 多个逻辑冗余的脚本绑定各自的预制体 最后变成了  一个用于加载拼接指定卡池的脚本 绑定卡池的模板预制体，可以看到 在新增卡池时 只需要增加新的UI模组以及对应的业务脚本、以及修改配置即可。</p>
+<p> 同时，由于所有卡池实际上都是在一个模板框架下添加不同的UI模组，实际上所有卡池可以共享同一套脚本+预制体的实例，即切换卡池时，隐藏上一个卡池挂载的模组，添加下一个卡池的模组，完成切换。</p>
+<p> 然而实际上在项目中还是以每个卡池使用各自的模板预制体的方式加载卡池，这是因为每一个卡池都有独立的入场出场动画，这样主要是为了 1、保留动画的独立性 2、避免了可能在同一个预制体下会产生的模组冲突问题 3、特效同学不需要返工调整动画。而在运行时内存的占用跟原来的版本差不多。</p>
+<p> 当然实际上如果要实现所有卡池只需要在同一套脚本+模板实例下运行，理论上是可以实现的</p>
+<p> 由于业务逻辑都拆分到了具体的模组上，所以用于动态拼接的脚本本身不实现任何卡池相关的业务，而是用于处理根据卡池ID读取指定配置的模组，并且完成脚本绑定，最后统一开始这些模组的生命周期。</p>
+<p> 考虑到多个预制体的异步加载时机无法精确统一，所以拼接脚本会管理一个列表统计每一个模组的加载状态，每一个模组资源的加载都是异步，通过回调进行脚本绑定，在回调中，默认会先SetActive false隐藏，然后检查是否所有模组都完成，如果是，则执行这些模组的脚本的OnOpen或者OnStart等，用于初始化，并且同时激活，这样他们的动画才会匹配在一起<br> 而在脚本销毁时，需要将这些创建的物体统一销毁，并且调用各自脚本的OnDestroy</p>
+<p> ** 后续优化方向<br> 关于模板预制体上的预设节点，首先有一些节点预留是为了兼容已有的动画，其次根据需要可以再添加一下固定的挂在节点，例如静态的UI和动态的UI分离节点。</p>
+<p> 针对上面的做法，可以在预制体上预留两个Canvas 分别用于挂静态和动态的UI，然后在模组配置上，强制要求用户填写该UI模组是哪一类的，在绑定逻辑中进行针对性挂载，如此一来就无需明确指定要挂在哪个节点</p>
+</li>
+<li><p>累抽礼包活动入口<br> 活动礼包入口属于特定卡池才存在的UI，是跟卡池独立的另一个功能，在重构之前，这个入口是跟独立卡池预制体存在的，而重构之后，则独立为一个模组。</p>
+</li>
+<li><p>多个卡池页签，用于卡池切换<br> 此处的页签组会根据卡池的数据进行加载，例如有三个卡池，就会进行拷贝页签cloner来加载不同卡池的外观，同时绑定各自的点击回调。</p>
+<p> 该页签组没有考虑使用对象池和循环复用列表，而是有多少个卡池，则拷贝多少份对象，主要是因为这些页签会根据选中状态自身占用的空间会变化，为了保持美术指定的固定间隔，需要代码控制页签的位置，所以无法套用已知的循环复用列表组件，因为已知的复用列表组件要求列表元素的大小固定</p>
+<p> 但是如果要手动实现这一套复用代码，需要花费比直接拷贝更多的时间（在不使用ai的情况下），因此在跟策划沟通后，确认卡池不会过多，且由配置端进行控制，因此就直接这样写了。</p>
+<p> 另外的原因是当时还没有深入使用ai的习惯，所以是手写的，如果是现在的话，我会考虑使用ai直接帮我实现对象池和复用的效果。</p>
+</li>
+</ol>
+<p>功能要素：</p>
+<ol>
+<li><p>根据策划配置&#x2F;服务器活动数据 加载页签组（非循环复用）<br> 策划配置指定卡池的名称、卡池里会有哪些角色、UP角色是哪个、以及这些角色的掉率（展示用），还有卡池绑定的活动id<br> 服务器则根据活动id的配置来决定是否下发活动数据以及卡池数据<br> 客户端需要根据策划的配置以及服务器的数据来整合出正在活动的卡池数据，用于加载页签组</p>
+</li>
+<li><p>加载选中页签对应卡池的UI（不同样式的标题、不同样式的抽卡按钮、不同样式的累抽礼包）、背景视频<br> 这一块在上面详细说过了，也就是重构之后的由配置驱动+节点模组化</p>
+</li>
+<li><p>左右滑动屏幕（或点击左右按钮）实现卡池前后切换<br> 选中页签 跟 左右切换其实最终都会调用到主脚本的 OpenPool(卡池id)，而左右切换需要进行边界检查</p>
+</li>
+<li><p>点击单抽&#x2F;十连请求抽卡，点击之后播放抽卡动画 -&gt; 展示单抽&#x2F;十连结果<br> 实际上在卡池界面中，卡池的预制体是挂在一个UI容器上的，这个UI容器是卡池界面，负责处理卡池预制体的生命周期管理、以及返回逻辑、通用的抽卡逻辑等<br> 点击抽卡时，会先执行按钮模组绑定的脚本业务，接着它会调用到（通过发起UI事件，而不是直接持有外部容器的引用）卡池容器的通用抽卡逻辑，通用的抽卡逻辑会根据卡池id、抽卡次数检查道具相关的检查最后会通过协议发起请求</p>
+<p> 抽卡的结果不会直接发送给容器脚本，而是会接入到游戏同一个奖励播报管线中，这个管线是一个先进先出列表，游戏内所有的奖励道具相关的播报都需要先包装为一个RewardCtrlData的对象，然后插入到管线中，管线会在特定时机被执行用于取出下一个对象并执行<br> 对于抽卡结果的对象，在执行时开始它的抽卡动画（是一个几秒钟的视频）以及后续的抽卡结果表现。</p>
+<p> 这个管线会在尝试执行下一个奖励对象时，检查当前是否可以进行播报，例如检查是否在战斗中、是否在剧情中、是否有其他的奖励对象正在处理等等</p>
+</li>
+<li><p>支持从外部跳转进指定卡池（选中目标页签）</p>
+<p> 外部打开窗口时，可以指定参数，具体脚本可以获取参数然后实现自己的业务<br> 然而在卡池系统中，选中卡池时会加载并播放视频，而这个视频资源加载是延迟的，因此会发生跳转进来之后，背景有一瞬间的白屏（因为视频在加载）然后恢复，这个情况是无法忍受的，同时也无法通过预加载的手段解决，因为你无法预测玩家会从哪个页签进来，当然也不可能预加载所有的视频。</p>
+<p> 我的思路是既然无法解决加载延迟的问题，那就想办法不让白屏出现，有两个思路，一个是默认先展示插画，在视频加载出来之前先隐藏rawImage，等加载完后显示rawImage，这样就会导致画面看起来会有一瞬间的画面由静止跳到动画的过程，但是至少不会看起来像bug，第二个思路在视频加载出来前放一个纯色的背景，等视频加载完之后，纯色背景通过渐变消失，让视频画面出现，实际项目中，后者的效果比前者更好一些，所以是用的方案二</p>
+<p> 说到这里其实可以提一下，实际上在常规的切换卡池时，也是在做视频加载这件事，因此在一开始，其实切换卡池的时候会出现UI先切换过去了，然后视频背景才变化，体感非常奇怪，然后也试过切换卡池时，等视频加载完再统一切换UI，这样的话，就会变成了我点了页签，但是有一段时间无响应，也是很奇怪的。</p>
+<p> 对于这种情况我考虑到如果只用一个视频组件（一个rawImage）的话，这种延迟确实无法解决，但是如果是同时用两个视频组件的话，情况就可以改善，因为这两个视频组件可以通过淡入淡出的方式来淡化资源加载的时间，即前一个视频组件变透明淡出，中途可能会短暂停留在纯色背景的画面，下一个视频加载完后，开始淡入覆盖，如此一来就能解决这个画面响应跟不上操作的问题，玩家在点击切换的时候，UI变了，背景视频也在变只不过是在淡入淡出</p>
+<p> 后来我将这个两个视频组件的结构做成了一个通用的视频播放组件，在其他需要播放视频+切换的场景中可以直接使用<br> 该组件只提供一个播放接口，内部则维护两个player，根据实际情况决定使用哪个player，在使用一个player时，另一个player会进行隐藏、释放。</p>
+</li>
+</ol>
+<p>业内解决视频组件加载延迟的方案是使用首帧占位，然后在后台加载视频，直到可以渲染第一帧画面时再切换回来，完成过渡，然而在等待加载的过程，首帧画面处于静止，所以可以给这个画面添加一个渐亮渐暗的呼吸效果表示视频在加载（或者就是一个渐入的动画），这样玩家看起来不会觉得奇怪</p>
+</div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/icon.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Avywenna</div><div class="author-info-description">転がる岩、君に朝が降る</div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">24</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">17</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">4</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/Avvywenna"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/Avvywenna" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="https://space.bilibili.com/237232911" target="_blank" title="BiliBili"><i class="fab fa-bilibili" style="color: #fb7299;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">hi~ 是迷路的小猫咪吗</div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/CPP%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="C++ 知识手账"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="C++ 知识手账"/></a><div class="content"><a class="title" href="/2026/12/31/CPP%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="C++ 知识手账">C++ 知识手账</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/XLua%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="XLua 知识手账"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="XLua 知识手账"/></a><div class="content"><a class="title" href="/2026/12/31/XLua%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="XLua 知识手账">XLua 知识手账</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/%E5%9B%BE%E5%BA%8A%E6%90%AD%E5%BB%BA/" title="GitHub图床搭建"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="GitHub图床搭建"/></a><div class="content"><a class="title" href="/2026/12/31/%E5%9B%BE%E5%BA%8A%E6%90%AD%E5%BB%BA/" title="GitHub图床搭建">GitHub图床搭建</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/%E7%AE%80%E5%8D%95%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/" title="基于Hexo + GitHub Page的博客搭建碎碎念"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo@main/btr2.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="基于Hexo + GitHub Page的博客搭建碎碎念"/></a><div class="content"><a class="title" href="/2026/12/31/%E7%AE%80%E5%8D%95%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/" title="基于Hexo + GitHub Page的博客搭建碎碎念">基于Hexo + GitHub Page的博客搭建碎碎念</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/31/C#%20%E5%BC%82%E6%AD%A5%E6%9C%BA%E5%88%B6/" title="Untitled">Untitled</a><time datetime="2026-12-31T18:17:41.545Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div></div></div><div class="card-widget card-categories"><div class="item-headline">
+            <i class="fas fa-folder-open"></i>
+            <span>Categories</span>
+            
+          </div>
+          <ul class="card-category-list" id="aside-cat-list">
+            <li class="card-category-list-item "><a class="card-category-list-link" href="/categories/Unity/"><span class="card-category-list-name">Unity</span><span class="card-category-list-count">13</span></a><ul class="card-category-list child"><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/Unity/UGUI/"><span class="card-category-list-name">UGUI</span><span class="card-category-list-count">13</span></a><ul class="card-category-list child"><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/Unity/UGUI/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/"><span class="card-category-list-name">性能优化</span><span class="card-category-list-count">1</span></a></li></ul></li></ul></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E4%BC%8A%E5%9C%B0%E7%9F%A5%E8%99%B9%E5%A4%8F%E7%9A%84%E5%A4%87%E5%BF%98%E5%BD%95/"><span class="card-category-list-name">伊地知虹夏的备忘录</span><span class="card-category-list-count">10</span></a></li>
+          </ul></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>Tags</span></div><div class="card-tag-cloud"><a href="/tags/%E5%90%88%E6%89%B9/" style="font-size: 1.1em; color: #999">合批</a> <a href="/tags/EventSystem/" style="font-size: 1.3em; color: #99a1ac">EventSystem</a> <a href="/tags/RawImage/" style="font-size: 1.1em; color: #999">RawImage</a> <a href="/tags/RectMask2D/" style="font-size: 1.1em; color: #999">RectMask2D</a> <a href="/tags/Selectable/" style="font-size: 1.1em; color: #999">Selectable</a> <a href="/tags/Mask/" style="font-size: 1.1em; color: #999">Mask</a> <a href="/tags/CanvasUpdateRegistry/" style="font-size: 1.1em; color: #999">CanvasUpdateRegistry</a> <a href="/tags/SoftMask/" style="font-size: 1.1em; color: #999">SoftMask</a> <a href="/tags/DrawCall/" style="font-size: 1.1em; color: #999">DrawCall</a> <a href="/tags/UGUI/" style="font-size: 1.5em; color: #99a9bf">UGUI</a> <a href="/tags/Unity/" style="font-size: 1.5em; color: #99a9bf">Unity</a> <a href="/tags/Graphic/" style="font-size: 1.1em; color: #999">Graphic</a> <a href="/tags/ScrollRect/" style="font-size: 1.1em; color: #999">ScrollRect</a> <a href="/tags/ClipperRegistry/" style="font-size: 1.1em; color: #999">ClipperRegistry</a> <a href="/tags/Batch/" style="font-size: 1.1em; color: #999">Batch</a> <a href="/tags/LayoutRebuilder/" style="font-size: 1.1em; color: #999">LayoutRebuilder</a> <a href="/tags/Image/" style="font-size: 1.1em; color: #999">Image</a></div></div><div class="card-widget card-archives">
+    <div class="item-headline">
+      <i class="fas fa-archive"></i>
+      <span>Archives</span>
+      
+    </div>
+  
+    <ul class="card-archive-list">
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/12/">
+            <span class="card-archive-list-date">
+              December 2026
+            </span>
+            <span class="card-archive-list-count">6</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/09/">
+            <span class="card-archive-list-date">
+              September 2026
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/07/">
+            <span class="card-archive-list-date">
+              July 2026
+            </span>
+            <span class="card-archive-list-count">13</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/05/">
+            <span class="card-archive-list-date">
+              May 2026
+            </span>
+            <span class="card-archive-list-count">3</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/02/">
+            <span class="card-archive-list-date">
+              February 2026
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+    </ul>
+  </div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>Website Info</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">Article Count :</div><div class="item-count">24</div></div><div class="webinfo-item"><div class="item-name">Unique Visitors :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">Page Views :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">Last Update :</div><div class="item-count" id="last-push-date" data-lastPushDate="2026-12-31T18:17:49.881Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By Avywenna</span><span class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.4</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.4"></script><script src="/js/main.js?v=5.5.4"></script><div class="js-pjax"></div><div class="aplayer no-destroy" data-id="17791700195" data-server="netease" data-type="playlist" data-fixed="true" data-autoplay="true"> </div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/metingjs/dist/Meting.min.js"></script><script>(() => {
+  const destroyAplayer = () => {
+    if (window.aplayers) {
+      for (let i = 0; i < window.aplayers.length; i++) {
+        if (!window.aplayers[i].options.fixed) {
+          window.aplayers[i].destroy()
+        }
+      }
+    }
+  }
+
+  const runMetingJS = () => {
+    typeof loadMeting === 'function' && document.getElementsByClassName('aplayer').length && loadMeting()
+  }
+
+  btf.addGlobalFn('pjaxSend', destroyAplayer, 'destroyAplayer')
+  btf.addGlobalFn('pjaxComplete', loadMeting, 'runMetingJS')
+})()</script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || item.innerHTML || ""
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    if (e.request.status === 404) {
+      false
+        ? pjax.loadUrl('/404.html')
+        : window.location.href = e.request.responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>

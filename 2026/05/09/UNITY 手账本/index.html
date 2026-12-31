@@ -1,0 +1,401 @@
+<!DOCTYPE html><html lang="zh" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Unity 手账本 | Welcome</title><meta name="author" content="Avywenna"><meta name="copyright" content="Avywenna"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="referrer" content="no-referrer"><meta name="description" content="Unity 开发中常用知识点记录">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Unity 手账本">
+<meta property="og:url" content="https://avvywenna.github.io/2026/05/09/UNITY%20%E6%89%8B%E8%B4%A6%E6%9C%AC/index.html">
+<meta property="og:site_name" content="Welcome">
+<meta property="og:description" content="Unity 开发中常用知识点记录">
+<meta property="og:locale">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg">
+<meta property="article:published_time" content="2026-05-09T00:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-27T09:37:15.000Z">
+<meta property="article:author" content="Avywenna">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Unity 手账本",
+  "url": "https://avvywenna.github.io/2026/05/09/UNITY%20%E6%89%8B%E8%B4%A6%E6%9C%AC/",
+  "image": "https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg",
+  "datePublished": "2026-05-09T00:00:00.000Z",
+  "dateModified": "2026-12-27T09:37:15.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Avywenna",
+      "url": "https://avvywenna.github.io"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/"><link rel="canonical" href="https://avvywenna.github.io/2026/05/09/UNITY%20%E6%89%8B%E8%B4%A6%E6%9C%AC/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.5.4"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', 'ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Failed',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: 'Load More'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Unity 手账本',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><meta name="generator" content="Hexo 8.1.2"></head><body><div id="loading-box"><div class="loading-left-bg"></div><div class="loading-right-bg"></div><div class="spinner-box"><div class="configure-border-1"><div class="configure-core"></div></div><div class="configure-border-2"><div class="configure-core"></div></div><div class="loading-word">Loading...</div></div></div><script>(()=>{
+  const $loadingBox = document.getElementById('loading-box')
+  const $body = document.body
+  const preloader = {
+    endLoading: () => {
+      if ($loadingBox.classList.contains('loaded')) return
+      $body.style.overflow = ''
+      $loadingBox.classList.add('loaded')
+    },
+    initLoading: () => {
+      $body.style.overflow = 'hidden'
+      $loadingBox.classList.remove('loaded')
+    }
+  }
+
+  preloader.initLoading()
+
+  if (document.readyState === 'complete') {
+    preloader.endLoading()
+  } else {
+    window.addEventListener('load', preloader.endLoading)
+    document.addEventListener('DOMContentLoaded', preloader.endLoading)
+    // Add timeout protection: force end after 7 seconds
+    setTimeout(preloader.endLoading, 7000)
+  }
+
+  if (true) {
+    btf.addGlobalFn('pjaxSend', preloader.initLoading, 'preloader_init')
+    btf.addGlobalFn('pjaxComplete', preloader.endLoading, 'preloader_end')
+  }
+})()</script><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/icon.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">24</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">17</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">4</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Welcome</span></a><a class="nav-page-title" href="/"><span class="site-name">Unity 手账本</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  Back to Home</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">Unity 手账本</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-05-09T00:00:00.000Z" title="Created 2026-05-09 00:00:00">2026-05-09</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-12-27T09:37:15.000Z" title="Updated 2026-12-27 09:37:15">2026-12-27</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E4%BC%8A%E5%9C%B0%E7%9F%A5%E8%99%B9%E5%A4%8F%E7%9A%84%E5%A4%87%E5%BF%98%E5%BD%95/">伊地知虹夏的备忘录</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h1 id="一、StreamingAssets"><a href="#一、StreamingAssets" class="headerlink" title="一、StreamingAssets"></a>一、StreamingAssets</h1><p>Unity 项目里的 <code>StreamingAssets</code> 目录，放进去的文件不会被打包进 AssetBundle，而是以原始文件的形式存在独立位置，游戏运行时加载。</p>
+<p>代码里用 <code>Application.streamingAssetsPath</code> 拿各平台的正确路径，再通过 <code>WWW</code> 类或文件流访问。</p>
+<p>两种访问方式：</p>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>用法</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>WWW</code> 类</td>
+<td><code>&quot;file://&quot; + Application.streamingAssetsPath + &quot;/file_name&quot;</code></td>
+<td>一次性加载整个文件到内存</td>
+</tr>
+<tr>
+<td>文件流</td>
+<td><code>Application.streamingAssetsPath + &quot;/file_name&quot;</code></td>
+<td>按需读字节流，适合大文件</td>
+</tr>
+</tbody></table>
+<p>注意：Android 平台上流文件会打进 <code>.jar</code>，不支持用 <code>File</code> 类直接访问，只能用 <code>WWW</code>。</p>
+<h1 id="二、BetterStreamingAssets"><a href="#二、BetterStreamingAssets" class="headerlink" title="二、BetterStreamingAssets"></a>二、BetterStreamingAssets</h1><p><code>BetterStreamingAssets</code> 是个 Unity 插件，提供统一且线程安全的方式访问 <code>StreamingAssets</code> 里的文件。在 Android 上尤其有用，能绕开低效的 <code>WWW</code> 或嵌入 AssetBundle 的数据。</p>
+<p>它有几个好处：基于 .NET 标准文件系统 API，熟悉 C# 文件操作的能无缝上手；线程安全，多人交互场景稳定；针对 Android 优化，解决原生方法的效率瓶颈；支持多种安装方式（Unity 包管理器、GitHub 导入等）；报错详细，尤其对 Android 文件压缩问题有明确提示，方便调试。</p>
+<h1 id="三、Application-version"><a href="#三、Application-version" class="headerlink" title="三、Application.version"></a>三、Application.version</h1><p><code>Application.version</code> 是应用版本，在 <code>ProjectSettings → Player</code> 里改。</p>
+<p>应用版本和资源版本是两个概念：</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>含义</th>
+<th>更新方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>应用版本</td>
+<td>对应不同的安装包</td>
+<td>重新下载安装包</td>
+</tr>
+<tr>
+<td>资源版本</td>
+<td>检查是否有资源更新（bug 修复、资源优化、替换等）</td>
+<td>应用内下载更新</td>
+</tr>
+</tbody></table>
+<p>常见的版本号格式 <code>x.y.z</code>：</p>
+<ul>
+<li><code>x</code>（MAJOR）：主版本，重大更新，可能不兼容旧版</li>
+<li><code>y</code>（MINOR）：次版本，新增功能，向下兼容</li>
+<li><code>z</code>（PATCH）：修订号，紧急修复、小调整</li>
+</ul>
+<p>后缀修饰符：<code>-alpha</code>（内测）、<code>-beta</code>（公测）、<code>-RC</code>（发布候选）。</p>
+<p>比如 <code>1.0.0-beta.2</code> 就是 1.0.0 的第二个公开测试版。也可以加时间戳或自增构建号来区分同一版本的不同打包产物，比如 <code>1.0.0-20260101</code>。</p>
+<h1 id="四、Application-persistentDataPath"><a href="#四、Application-persistentDataPath" class="headerlink" title="四、Application.persistentDataPath"></a>四、Application.persistentDataPath</h1><p>游戏应用的持久化数据存储路径，指向设备上的公共目录。</p>
+<p>特点：应用更新、版本迭代不会擦除这个路径上的数据；用户可以手动擦除；主要存游戏运行中产生的缓存、版本文件等。</p>
+<h1 id="五、单例模式"><a href="#五、单例模式" class="headerlink" title="五、单例模式"></a>五、单例模式</h1><p>单例是 Unity 开发里最常用的设计模式之一。三个要点：</p>
+<ol>
+<li>构造器私有化（防止外部创建实例）</li>
+<li>一个全局唯一的静态实例（<code>static</code> 声明，可以声明时初始化，也可以第一次访问时初始化）</li>
+<li>这个静态实例只读（只给 getter）</li>
+</ol>
+<h1 id="六、MonoBehaviour-生命周期"><a href="#六、MonoBehaviour-生命周期" class="headerlink" title="六、MonoBehaviour 生命周期"></a>六、MonoBehaviour 生命周期</h1><p>Unity 脚本的生命周期按固定顺序执行。</p>
+<h2 id="初始化"><a href="#初始化" class="headerlink" title="初始化"></a>初始化</h2><ul>
+<li><code>Awake</code>：GameObject 实例化后调用</li>
+<li><code>OnEnable</code>：紧随 Awake，对象被启用时调用</li>
+<li><code>Reset</code>：编辑器模式下添加组件时调用，运行时不会触发</li>
+<li><code>Start</code>：所有 Awake、OnEnable 完成后，第一帧 Update 之前调用</li>
+</ul>
+<p>注意：GameObject 实例化时如果没激活，Awake 会在激活后才调用。</p>
+<h2 id="主循环"><a href="#主循环" class="headerlink" title="主循环"></a>主循环</h2><h3 id="1-Physics（物理更新）"><a href="#1-Physics（物理更新）" class="headerlink" title="1. Physics（物理更新）"></a>1. Physics（物理更新）</h3><p>物理循环和主循环同步，一帧内可能执行多次（取决于 <code>fixed time step</code> 是否小于真实帧间隔）。</p>
+<ul>
+<li><code>FixedUpdate</code></li>
+<li>Internal Physics Update</li>
+<li>Animation Update（物理相关）</li>
+<li><code>OnTriggerXXX</code> &#x2F; <code>OnCollisionXXX</code></li>
+<li><code>yield WaitForFixedUpdate</code></li>
+</ul>
+<h3 id="2-Input-Events（输入事件）"><a href="#2-Input-Events（输入事件）" class="headerlink" title="2. Input Events（输入事件）"></a>2. Input Events（输入事件）</h3><ul>
+<li><code>OnMouseXXX</code></li>
+</ul>
+<h3 id="3-Game-Logic（游戏主逻辑）"><a href="#3-Game-Logic（游戏主逻辑）" class="headerlink" title="3. Game Logic（游戏主逻辑）"></a>3. Game Logic（游戏主逻辑）</h3><p>每帧一次，按实际帧时间进行：</p>
+<ul>
+<li><code>Update</code></li>
+<li><code>yield null</code></li>
+<li><code>yield WaitForSeconds</code></li>
+<li><code>yield WWW</code></li>
+<li><code>yield StartCoroutine</code></li>
+<li>Animation Update（动画状态机更新）</li>
+<li><code>LateUpdate</code></li>
+</ul>
+<h3 id="4-Scene-Rendering（场景渲染）"><a href="#4-Scene-Rendering（场景渲染）" class="headerlink" title="4. Scene Rendering（场景渲染）"></a>4. Scene Rendering（场景渲染）</h3><ul>
+<li><code>OnPreCull</code>：相机剔除前</li>
+<li><code>OnWillRenderObject</code>：每个物体、每个相机一次</li>
+<li><code>OnBecameVisible</code> &#x2F; <code>OnBecameInvisible</code></li>
+<li><code>OnPreRender</code>：相机渲染前</li>
+<li><code>OnRenderObject</code>：场景渲染完成</li>
+<li><code>OnPostRender</code>：相机渲染完成</li>
+<li><code>OnRenderImage</code>：图像后处理</li>
+</ul>
+<h3 id="5-Gizmo-Rendering（编辑器辅助渲染）"><a href="#5-Gizmo-Rendering（编辑器辅助渲染）" class="headerlink" title="5. Gizmo Rendering（编辑器辅助渲染）"></a>5. Gizmo Rendering（编辑器辅助渲染）</h3><ul>
+<li><code>OnDrawGizmos</code></li>
+</ul>
+<h3 id="6-GUI-Rendering"><a href="#6-GUI-Rendering" class="headerlink" title="6. GUI Rendering"></a>6. GUI Rendering</h3><p>一帧内多次调用 <code>OnGUI</code>：先处理布局和重绘事件，再为每个输入事件处理局部和输入设备事件。</p>
+<h3 id="7-End-of-Frame"><a href="#7-End-of-Frame" class="headerlink" title="7. End of Frame"></a>7. End of Frame</h3><ul>
+<li><code>yield WaitForEndOfFrame</code></li>
+</ul>
+<h3 id="8-Pausing"><a href="#8-Pausing" class="headerlink" title="8. Pausing"></a>8. Pausing</h3><p>检测到暂停时调用 <code>OnApplicationPause</code>，之后还会再走一帧处理暂停状态下的 UI——所以暂停不会马上生效。</p>
+<h3 id="9-Decommissioning（销毁）"><a href="#9-Decommissioning（销毁）" class="headerlink" title="9. Decommissioning（销毁）"></a>9. Decommissioning（销毁）</h3><ul>
+<li><code>OnApplicationQuit</code></li>
+<li><code>OnDisable</code></li>
+<li><code>OnDestroy</code></li>
+</ul>
+<h1 id="七、协程"><a href="#七、协程" class="headerlink" title="七、协程"></a>七、协程</h1><p>协程是个可暂停执行、直到给定的 <code>YieldInstruction</code> 完成后才恢复的函数。</p>
+<p>协程会在当前帧所有 <code>Update</code> 调用完之后，才继续执行协程逻辑。</p>
+<h1 id="八、编辑器扩展"><a href="#八、编辑器扩展" class="headerlink" title="八、编辑器扩展"></a>八、编辑器扩展</h1><p>Unity 可以写自定义脚本，给已有组件或自定义组件扩展 Inspector，添加额外功能。</p>
+<h1 id="九、SerializeField-与-HideInInspector"><a href="#九、SerializeField-与-HideInInspector" class="headerlink" title="九、SerializeField 与 HideInInspector"></a>九、SerializeField 与 HideInInspector</h1><p><code>[SerializeField]</code> 让 <code>private</code> 字段在 Inspector 里显示且可序列化，同时不影响字段的私有性。</p>
+<p>序列化就是把内存数据转成字符串、二进制流等可存储形式存到本地。</p>
+<p>和 <code>[HideInInspector]</code> 的区别：</p>
+<table>
+<thead>
+<tr>
+<th>特性</th>
+<th>作用</th>
+<th>适用字段</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[SerializeField]</code></td>
+<td>Inspector 中显示并序列化</td>
+<td><code>private</code> 字段</td>
+</tr>
+<tr>
+<td><code>[HideInInspector]</code></td>
+<td>Inspector 中隐藏</td>
+<td><code>public</code> 字段</td>
+</tr>
+</tbody></table>
+<p>注意：不能用在静态字段上（静态字段不会被序列化）。可序列化的条件：字段必须是实例字段，类型必须是 Unity 能处理的（如 <code>MonoBehaviour</code>、<code>ScriptableObject</code>，或标了 <code>[Serializable]</code> 的类型）。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="https://avvywenna.github.io">Avywenna</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="https://avvywenna.github.io/2026/05/09/UNITY%20%E6%89%8B%E8%B4%A6%E6%9C%AC/">https://avvywenna.github.io/2026/05/09/UNITY%20%E6%89%8B%E8%B4%A6%E6%9C%AC/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles on this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless otherwise stated.</span></div></div><div class="tag_share"><div class="post-share"><div class="social-share" data-image="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/07/01/Graphic/" title="UGUI 源码剖析 —— Graphic 核心机制"><img class="cover" src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">Previous</div><div class="info-item-2">UGUI 源码剖析 —— Graphic 核心机制</div></div><div class="info-2"><div class="info-item-1">深入理解 UGUI 中 Graphic 类的底层原理与性能优化要点</div></div></div></a><a class="pagination-related  no-desc" href="/2026/05/07/%E7%B3%BB%E7%BB%9F%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0/" title="系统开发"><img class="cover" src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">Next</div><div class="info-item-2">系统开发</div></div></div></a></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/icon.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Avywenna</div><div class="author-info-description">転がる岩、君に朝が降る</div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">24</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">17</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">4</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/Avvywenna"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/Avvywenna" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="https://space.bilibili.com/237232911" target="_blank" title="BiliBili"><i class="fab fa-bilibili" style="color: #fb7299;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">hi~ 是迷路的小猫咪吗</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%80%E3%80%81StreamingAssets"><span class="toc-number">1.</span> <span class="toc-text">一、StreamingAssets</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BA%8C%E3%80%81BetterStreamingAssets"><span class="toc-number">2.</span> <span class="toc-text">二、BetterStreamingAssets</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%89%E3%80%81Application-version"><span class="toc-number">3.</span> <span class="toc-text">三、Application.version</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%9B%9B%E3%80%81Application-persistentDataPath"><span class="toc-number">4.</span> <span class="toc-text">四、Application.persistentDataPath</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E5%8D%95%E4%BE%8B%E6%A8%A1%E5%BC%8F"><span class="toc-number">5.</span> <span class="toc-text">五、单例模式</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%85%AD%E3%80%81MonoBehaviour-%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F"><span class="toc-number">6.</span> <span class="toc-text">六、MonoBehaviour 生命周期</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%88%9D%E5%A7%8B%E5%8C%96"><span class="toc-number">6.1.</span> <span class="toc-text">初始化</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%BB%E5%BE%AA%E7%8E%AF"><span class="toc-number">6.2.</span> <span class="toc-text">主循环</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-Physics%EF%BC%88%E7%89%A9%E7%90%86%E6%9B%B4%E6%96%B0%EF%BC%89"><span class="toc-number">6.2.1.</span> <span class="toc-text">1. Physics（物理更新）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-Input-Events%EF%BC%88%E8%BE%93%E5%85%A5%E4%BA%8B%E4%BB%B6%EF%BC%89"><span class="toc-number">6.2.2.</span> <span class="toc-text">2. Input Events（输入事件）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-Game-Logic%EF%BC%88%E6%B8%B8%E6%88%8F%E4%B8%BB%E9%80%BB%E8%BE%91%EF%BC%89"><span class="toc-number">6.2.3.</span> <span class="toc-text">3. Game Logic（游戏主逻辑）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-Scene-Rendering%EF%BC%88%E5%9C%BA%E6%99%AF%E6%B8%B2%E6%9F%93%EF%BC%89"><span class="toc-number">6.2.4.</span> <span class="toc-text">4. Scene Rendering（场景渲染）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-Gizmo-Rendering%EF%BC%88%E7%BC%96%E8%BE%91%E5%99%A8%E8%BE%85%E5%8A%A9%E6%B8%B2%E6%9F%93%EF%BC%89"><span class="toc-number">6.2.5.</span> <span class="toc-text">5. Gizmo Rendering（编辑器辅助渲染）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-GUI-Rendering"><span class="toc-number">6.2.6.</span> <span class="toc-text">6. GUI Rendering</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-End-of-Frame"><span class="toc-number">6.2.7.</span> <span class="toc-text">7. End of Frame</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-Pausing"><span class="toc-number">6.2.8.</span> <span class="toc-text">8. Pausing</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-Decommissioning%EF%BC%88%E9%94%80%E6%AF%81%EF%BC%89"><span class="toc-number">6.2.9.</span> <span class="toc-text">9. Decommissioning（销毁）</span></a></li></ol></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%83%E3%80%81%E5%8D%8F%E7%A8%8B"><span class="toc-number">7.</span> <span class="toc-text">七、协程</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%85%AB%E3%80%81%E7%BC%96%E8%BE%91%E5%99%A8%E6%89%A9%E5%B1%95"><span class="toc-number">8.</span> <span class="toc-text">八、编辑器扩展</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B9%9D%E3%80%81SerializeField-%E4%B8%8E-HideInInspector"><span class="toc-number">9.</span> <span class="toc-text">九、SerializeField 与 HideInInspector</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/CPP%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="C++ 知识手账"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="C++ 知识手账"/></a><div class="content"><a class="title" href="/2026/12/31/CPP%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="C++ 知识手账">C++ 知识手账</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/XLua%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="XLua 知识手账"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="XLua 知识手账"/></a><div class="content"><a class="title" href="/2026/12/31/XLua%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="XLua 知识手账">XLua 知识手账</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/%E5%9B%BE%E5%BA%8A%E6%90%AD%E5%BB%BA/" title="GitHub图床搭建"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="GitHub图床搭建"/></a><div class="content"><a class="title" href="/2026/12/31/%E5%9B%BE%E5%BA%8A%E6%90%AD%E5%BB%BA/" title="GitHub图床搭建">GitHub图床搭建</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/%E7%AE%80%E5%8D%95%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/" title="基于Hexo + GitHub Page的博客搭建碎碎念"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo@main/btr2.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="基于Hexo + GitHub Page的博客搭建碎碎念"/></a><div class="content"><a class="title" href="/2026/12/31/%E7%AE%80%E5%8D%95%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/" title="基于Hexo + GitHub Page的博客搭建碎碎念">基于Hexo + GitHub Page的博客搭建碎碎念</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/31/C#%20%E5%BC%82%E6%AD%A5%E6%9C%BA%E5%88%B6/" title="Untitled">Untitled</a><time datetime="2026-12-31T18:17:41.545Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By Avywenna</span><span class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.4</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Reading Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table of Contents"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.4"></script><script src="/js/main.js?v=5.5.4"></script><div class="js-pjax"></div><div class="aplayer no-destroy" data-id="17791700195" data-server="netease" data-type="playlist" data-fixed="true" data-autoplay="true"> </div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/metingjs/dist/Meting.min.js"></script><script>(() => {
+  const destroyAplayer = () => {
+    if (window.aplayers) {
+      for (let i = 0; i < window.aplayers.length; i++) {
+        if (!window.aplayers[i].options.fixed) {
+          window.aplayers[i].destroy()
+        }
+      }
+    }
+  }
+
+  const runMetingJS = () => {
+    typeof loadMeting === 'function' && document.getElementsByClassName('aplayer').length && loadMeting()
+  }
+
+  btf.addGlobalFn('pjaxSend', destroyAplayer, 'destroyAplayer')
+  btf.addGlobalFn('pjaxComplete', loadMeting, 'runMetingJS')
+})()</script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || item.innerHTML || ""
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    if (e.request.status === 404) {
+      false
+        ? pjax.loadUrl('/404.html')
+        : window.location.href = e.request.responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>

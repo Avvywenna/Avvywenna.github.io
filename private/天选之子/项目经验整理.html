@@ -1,0 +1,798 @@
+<!DOCTYPE html><html lang="zh" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>项目经验整理 | Welcome</title><meta name="author" content="Avywenna"><meta name="copyright" content="Avywenna"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="referrer" content="no-referrer"><meta name="description" content="项目中遇到的问题与模块实现记录">
+<meta property="og:type" content="website">
+<meta property="og:title" content="项目经验整理">
+<meta property="og:url" content="https://avvywenna.github.io/private/%E5%A4%A9%E9%80%89%E4%B9%8B%E5%AD%90/%E9%A1%B9%E7%9B%AE%E7%BB%8F%E9%AA%8C%E6%95%B4%E7%90%86.html">
+<meta property="og:site_name" content="Welcome">
+<meta property="og:description" content="项目中遇到的问题与模块实现记录">
+<meta property="og:locale">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/icon.jpg">
+<meta property="article:published_time" content="2026-07-19T00:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-31T18:17:41.547Z">
+<meta property="article:author" content="Avywenna">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/icon.jpg"><script type="application/ld+json"></script><link rel="shortcut icon" href="/"><link rel="canonical" href="https://avvywenna.github.io/private/%E5%A4%A9%E9%80%89%E4%B9%8B%E5%AD%90/%E9%A1%B9%E7%9B%AE%E7%BB%8F%E9%AA%8C%E6%95%B4%E7%90%86.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.5.4"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', 'ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Failed',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: 'Load More'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '项目经验整理',
+  isHighlightShrink: false,
+  isToc: false,
+  pageType: 'page'
+}</script><meta name="generator" content="Hexo 8.1.2"></head><body><div id="loading-box"><div class="loading-left-bg"></div><div class="loading-right-bg"></div><div class="spinner-box"><div class="configure-border-1"><div class="configure-core"></div></div><div class="configure-border-2"><div class="configure-core"></div></div><div class="loading-word">Loading...</div></div></div><script>(()=>{
+  const $loadingBox = document.getElementById('loading-box')
+  const $body = document.body
+  const preloader = {
+    endLoading: () => {
+      if ($loadingBox.classList.contains('loaded')) return
+      $body.style.overflow = ''
+      $loadingBox.classList.add('loaded')
+    },
+    initLoading: () => {
+      $body.style.overflow = 'hidden'
+      $loadingBox.classList.remove('loaded')
+    }
+  }
+
+  preloader.initLoading()
+
+  if (document.readyState === 'complete') {
+    preloader.endLoading()
+  } else {
+    window.addEventListener('load', preloader.endLoading)
+    document.addEventListener('DOMContentLoaded', preloader.endLoading)
+    // Add timeout protection: force end after 7 seconds
+    setTimeout(preloader.endLoading, 7000)
+  }
+
+  if (true) {
+    btf.addGlobalFn('pjaxSend', preloader.initLoading, 'preloader_init')
+    btf.addGlobalFn('pjaxComplete', preloader.endLoading, 'preloader_end')
+  }
+})()</script><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/icon.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">24</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">17</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">4</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div></div></div></div><div class="page" id="body-wrap"><header class="not-home-page" id="page-header" style="background: transparent;"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Welcome</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="page-site-info"><h1 id="site-title">项目经验整理</h1></div></header><main class="layout" id="content-inner"><div id="page"><div class="container" id="article-container"><h1 id="一、Async-Await-框架使用不当引发的协程调度-Bug"><a href="#一、Async-Await-框架使用不当引发的协程调度-Bug" class="headerlink" title="一、Async&#x2F;Await 框架使用不当引发的协程调度 Bug"></a>一、Async&#x2F;Await 框架使用不当引发的协程调度 Bug</h1><h2 id="背景"><a href="#背景" class="headerlink" title="背景"></a>背景</h2><p>在自动跳跃功能中，玩家开启自动跳跃后，系统会循环执行以下逻辑：</p>
+<figure class="highlight lua"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line"><span class="keyword">repeat</span></span><br><span class="line">    await 检查是否阻断</span><br><span class="line">    处理跳跃交互与表现</span><br><span class="line"><span class="keyword">until</span> (exitLoop == <span class="literal">true</span>)</span><br></pre></td></tr></table></figure>
+
+<p>每一次循环迭代开始前，都会检查是否存在阻断事件（如界面阻挡、体力不足、存在可提交任务、存在可自动挑战关卡等）。对于每一种阻断事件，都会创建一个 <code>awaiter</code> 异步任务，并在阻断处等待该任务完成后，回到循环起点重新进行全量检查。</p>
+<h2 id="Bug-描述"><a href="#Bug-描述" class="headerlink" title="Bug 描述"></a>Bug 描述</h2><p>当<strong>连续遇到两个可自动提交的任务</strong>时，会导致阻断检查卡死在最后一个 <code>await</code> 处，即有一个任务的提交未被完成，协程永久停滞。</p>
+<h2 id="伪代码还原"><a href="#伪代码还原" class="headerlink" title="伪代码还原"></a>伪代码还原</h2><p>阻断检查处的逻辑：</p>
+<figure class="highlight lua"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">begin:</span><br><span class="line">    ...</span><br><span class="line">    <span class="keyword">if</span> canSubmit() <span class="keyword">then</span></span><br><span class="line">        var awaiter = new()</span><br><span class="line">        task.submit(awaiter)</span><br><span class="line">        await awaiter</span><br><span class="line">        <span class="keyword">goto</span> begin</span><br><span class="line">    <span class="keyword">end</span></span><br></pre></td></tr></table></figure>
+
+<p><code>task.submit</code> 的实现：</p>
+<figure class="highlight lua"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">task.submit = <span class="function"><span class="keyword">function</span><span class="params">(awaiter)</span></span></span><br><span class="line">    task.awaiter = awaiter</span><br><span class="line">    tasknet.commit(task)</span><br><span class="line"><span class="keyword">end</span></span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+<p>服务端返回后的回调：</p>
+<figure class="highlight lua"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">function</span> <span class="title">task.onSubmit</span><span class="params">()</span></span></span><br><span class="line">    <span class="keyword">if</span> task.awaiter <span class="keyword">then</span></span><br><span class="line">        task.awaiter.commit()</span><br><span class="line">        task.awaiter = <span class="literal">nil</span></span><br><span class="line">    <span class="keyword">end</span></span><br><span class="line"><span class="keyword">end</span></span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+<h2 id="问题根因"><a href="#问题根因" class="headerlink" title="问题根因"></a>问题根因</h2><p>当连续两个可提交任务出现时，执行流程如下：</p>
+<ol>
+<li>第一个任务触发 → 创建 <code>awaiter1</code> → <code>task.submit(awaiter1)</code> → <code>await awaiter1</code></li>
+<li>服务端返回 → <code>onSubmit()</code> 执行 <code>awaiter1.commit()</code></li>
+<li><code>awaiter1.commit()</code> 触发后，程序<strong>立即切换回</strong> <code>await awaiter1</code> 处继续执行</li>
+<li>回到 <code>begin</code>，发现第二个可提交任务 → 创建 <code>awaiter2</code> → <code>task.submit(awaiter2)</code></li>
+<li><code>task.submit(awaiter2)</code> 将 <code>task.awaiter</code> 覆盖为 <code>awaiter2</code></li>
+<li>回到阻断检查处，开始 <code>await awaiter2</code>，协程挂起</li>
+<li><strong>此时</strong>，第一步中被搁置的 <code>task.awaiter = nil</code> 终于执行</li>
+<li>但此时 <code>task.awaiter</code> 已经被覆盖为 <code>awaiter2</code>，所以被置为 <code>nil</code> 的是<strong>正在等待的 <code>awaiter2</code></strong></li>
+<li><code>awaiter2</code> 永远等不到完成信号 → 协程永久卡死</li>
+</ol>
+<h2 id="协程调度顺序"><a href="#协程调度顺序" class="headerlink" title="协程调度顺序"></a>协程调度顺序</h2><p>根本原因在于协程的调度顺序：</p>
+<blockquote>
+<p>当一个 <code>awaiter</code> 被完成（<code>commit</code>）时，会<strong>立即切换到之前等待该 <code>awaiter</code> 的协程</strong>，继续执行后续代码，直到该协程再次被挂起或结束，才会切换回 <code>onSubmit</code> 执行剩余代码。</p>
+</blockquote>
+<p>因此 <code>task.awaiter = nil</code> 这行代码的执行时机，晚于 <code>awaiter.commit()</code> 触发的协程切换。</p>
+<h2 id="解决方案"><a href="#解决方案" class="headerlink" title="解决方案"></a>解决方案</h2><p>在调用 <code>awaiter.commit()</code> <strong>之前</strong>或<strong>同时</strong>，先清理 <code>task.awaiter</code> 引用，确保不会误清理后续被覆盖的 <code>awaiter</code>：</p>
+<blockquote>
+<p>function task.onSubmit()<br>    if task.awaiter then<br>        var localAwaiter &#x3D; task.awaiter<br>        task.awaiter &#x3D; nil          &#x2F;&#x2F; 先清理引用<br>        localAwaiter.commit()       &#x2F;&#x2F; 再完成异步任务<br>    end<br>end</p>
+</blockquote>
+<h2 id="经验教训"><a href="#经验教训" class="headerlink" title="经验教训"></a>经验教训</h2><ul>
+<li>异步回调中，<strong>先清理引用，再触发完成信号</strong>，避免协程切换后引用被覆盖。</li>
+<li>涉及协程&#x2F;异步的代码，需要特别关注<strong>执行顺序</strong>，不能按同步代码的直觉来推演。</li>
+<li>这类 bug 难以通过日志定位，需要结合协程调度机制进行推理。</li>
+</ul>
+<h1 id="二、道具聚集动画"><a href="#二、道具聚集动画" class="headerlink" title="二、道具聚集动画"></a>二、道具聚集动画</h1><h2 id="功能描述"><a href="#功能描述" class="headerlink" title="功能描述"></a>功能描述</h2><p>道具动态聚集效果：多个道具图标对象从同一位置生成并散开，然后向一个目标位置聚集。通常用于玩家经验获得、系统货币获取等场景，提供视觉反馈。</p>
+<h2 id="程序实现框架"><a href="#程序实现框架" class="headerlink" title="程序实现框架"></a>程序实现框架</h2><blockquote>
+<p>系统获取道具 → 触发聚集动画调用 → 解析调用参数（道具类型、起点、终点）→ 生成目标对象并初始化动画状态 → 调用动画播放 → 动画播放结束，资源回收</p>
+</blockquote>
+<h2 id="具体实现细节"><a href="#具体实现细节" class="headerlink" title="具体实现细节"></a>具体实现细节</h2><h3 id="UI-层设计"><a href="#UI-层设计" class="headerlink" title="UI 层设计"></a>UI 层设计</h3><ul>
+<li>播放动画的界面是一个<strong>常驻界面</strong>，层级位于常规界面之上</li>
+<li>每次播放动画时，在该界面内部动态生成 <code>item</code> 对象，播放完成后回收</li>
+</ul>
+<h3 id="起点与终点的确定"><a href="#起点与终点的确定" class="headerlink" title="起点与终点的确定"></a>起点与终点的确定</h3><p>调用动画接口时，需传递以下参数：</p>
+<ul>
+<li>起点：<code>A</code> 界面的 <code>a</code> 节点</li>
+<li>终点：<code>B</code> 界面的 <code>b</code> 节点</li>
+</ul>
+<p>在生成 <code>item</code> 时，将这两个节点的位置转换到<strong>同一参考系</strong>下，然后传递给贝塞尔动画组件。</p>
+<p>起点和终点支持<strong>策划配置</strong>，配置 Key 为道具 ID。</p>
+<h3 id="贝塞尔动画实现"><a href="#贝塞尔动画实现" class="headerlink" title="贝塞尔动画实现"></a>贝塞尔动画实现</h3><ul>
+<li>内部基于 <strong>贝塞尔曲线</strong>（Bezier Curve）实现</li>
+<li>曲线函数输入起点和终点，通过比例 <code>t</code> 获得对应位置</li>
+<li><code>t</code> 值来自每帧累计时间：<ul>
+<li>指定总动画时间</li>
+<li>每帧累加 <code>deltaTime</code></li>
+<li>计算 <code>t = currentTime / totalTime</code></li>
+<li>将 <code>t</code> 代入贝塞尔曲线函数，得到当前位置</li>
+</ul>
+</li>
+</ul>
+<h3 id="资源回收"><a href="#资源回收" class="headerlink" title="资源回收"></a>资源回收</h3><p>动画播放结束后，执行结束回调：</p>
+<ul>
+<li>回收动态生成的 <code>item</code> 对象</li>
+<li>释放相关资源引用</li>
+</ul>
+<h1 id="三、项目中的模块"><a href="#三、项目中的模块" class="headerlink" title="三、项目中的模块"></a>三、项目中的模块</h1><h2 id="1-UI系统"><a href="#1-UI系统" class="headerlink" title="1. UI系统"></a>1. UI系统</h2><p><strong>UI框架</strong></p>
+<p>最底层的一个脚本是 UIBaseComponent，这个脚本面向的是最基础的UI元素，它提供基本的控制UI显示&#x2F;隐藏的接口，以及对Monobehaiver生命周期的绑定。这个脚本的作用用于对Unity侧基本组件的业务封装，例如一个Text、Image、Button等。</p>
+<p>在UIBaseComponent之上的是UIBaseContainer。UIBaseContainer 是对UIBaseComponent的包装，例如一个UI节点，里面包含了多个组件，每一个组件可以独自封装到UIBaseComponent，而这些组件的组合就组成了UIBaseContainer，当然UIBaseContainer自身也可以是一个组件，因为本质也是UIBaseComponent。UIBaseContainer 主要提供对子组件操作和管理的接口。</p>
+<p>在UIBaseContainer之上的是UIBaseView。UIBaseView 通常是一个完整的界面，内部包含若干UIBaseContainer、UIBaseComponent，当然也可以包含另一个UIBaseView。UIBaseView在UIBaseContainer基础上实现了对于一个常规UI界面的通用接口，例如维护了一个AssetCache来在运行时获取对象，以及计时器、子UIBaseView的维护、窗口相关生命周期函数等。</p>
+<p>总体来说，我们在实现一个UI业务时，这个UI的脚本需要继承UIBaseView；当需要实现一个通用的UI模块时（如头像、通用标识等），可以通过继承UIBaseContainer来实现通用逻辑；当需要对Unity侧一个组件进行Lua封装时，可以通过继承UIBaseComponent来实现。</p>
+<p><strong>UI管理</strong></p>
+<p>项目内通过UIManager来对多个Window进行管理，Window是一个对具体界面的配置，配置中包括Window的预制体、Lua脚本以及其他的可选配置。</p>
+<p>UIManager 主要负责管理Window，提供Window打开、Window关闭、以及Window堆栈的管理。</p>
+<ul>
+<li>window 的打开</li>
+</ul>
+<p>通过 UIManager.OpenWindow(WindowName) 打开一个窗口。通过WindowName可以从WindowConfig枚举里获取打开窗口需要的数据，例如需要加载哪个预制体、实例化哪个脚本、打开窗口时的环境设置、窗口类型等。</p>
+<p>当OpenWindow被调用后，并不会立即执行加载逻辑，而是会将打开窗口的参数包装为一个OpenWindow的CMD，插入到命令队列中，然后启动一个异步任务来调取命令队列中的命令数据执行真正的窗口启动逻辑。</p>
+<p>该异步任务会循环遍历命令队列，对于每一个命令，会创建对应的异步任务并等待，如打开窗口的异步任务是OpenWindowAsync。当这个异步任务完成后，循环会继续找到下一个命令，直到所有命令执行完成。</p>
+<p><em>命令队列</em></p>
+<p>使用命令队列来控制执行的目的：</p>
+<ol>
+<li><p>防止一帧内多个窗口打开造成渲染压力 和 CPU 压力，通过命令队列，将多个窗口操作分散到多帧内。</p>
+</li>
+<li><p>窗口防重入</p>
+</li>
+<li><p>可以支持窗口优先级</p>
+</li>
+</ol>
+<p><em>window的打开逻辑</em></p>
+<p>打开窗口分为三步：</p>
+<ol>
+<li>调用资源加载加快按资源路径实例化预制体（底层是Addressable + assetbundle）</li>
+<li>得到的预制体实例参与到窗口脚本的实例化，调用窗口的OnCreate、OnEnable等生命周期方法</li>
+<li>将窗口添加到窗口堆栈</li>
+</ol>
+<p><em>窗口堆栈</em></p>
+<p>窗口堆栈本质是一个窗口队列，并且遵从后进先出的规则。</p>
+<p>当一个<strong>新的</strong>窗口打开时，窗口堆栈会在其顶部插入新窗口；当窗口关闭时，窗口堆栈会从顶部将其移除。窗口堆栈的核心职责是维护这种最后打开的窗口位于堆栈顶部，先打开的窗口会被夹在堆栈里面。</p>
+<p>可以想象到当打开的窗口越来越多（窗口跳转或者多级弹窗）时，这些层层叠叠的窗口会填满相机视口，此时这些预制体上的组件都在运作，尽管它们被遮挡了，这种状态下整个场景的运行性能会变得很差，主要一个体现就是帧率会掉。</p>
+<p>因此窗口堆栈在插入新窗口时还会对栈内窗口进行整理：</p>
+<ul>
+<li>如果插入的新窗口是全屏窗口（来自WindowConfig的配置），这个窗口会将原有窗口遮挡，因此会遍历原有堆栈的窗口调用它们的隐藏（但并不是关闭）。</li>
+<li>当窗口关闭时，会将顶部窗口移除，同时会恢复新的顶部窗口的显示。</li>
+<li>在进行隐藏和显示时，会调用窗口关联UIBaseView的相应OnHide&#x2F;OnShow接口</li>
+</ul>
+<p>会令旧窗口隐藏的情况不限于全屏窗口，如果新窗口是一个非全屏弹窗，但是这个弹窗需要背景模糊效果时，也会隐藏旧窗口&#x2F;弹窗。</p>
+<p><em>背景模糊</em></p>
+<p>本质是窗口背景上放置一张对原有相机画面的截图，然后进行简单的高斯模糊。此时背景上是一张全屏的固定贴图，因此此时完全可以将背景窗口隐藏。</p>
+<p><strong>堆栈bug</strong></p>
+<p>该框架下的堆栈存在一个bug，就是忽略了对同一个窗口的反复打开的处理。</p>
+<p>当一个窗口反复打开时，此时堆栈上会出现两个相同的窗口引用，当关闭窗口时，堆栈上同一个引用的窗口引用都会进入关闭的状态，最终会导致窗口关闭之后，无法恢复到正常状态。</p>
+<p>我对它的处理分为三种情况：</p>
+<ol>
+<li><p>堆栈里不存在目标窗口，直接插入</p>
+</li>
+<li><p>当前栈顶窗口就是目标窗口，不处理</p>
+</li>
+<li><p>目标窗口在栈中，从目标窗口从栈中移除，然后再插入到栈顶</p>
+</li>
+<li><p>补充了当一个窗口在栈内被重新打开时的生命周期函数</p>
+</li>
+</ol>
+<h2 id="资源管理"><a href="#资源管理" class="headerlink" title="资源管理"></a>资源管理</h2><p>项目使用Addressable作为资源管理的框架进行资源的加载和释放，通过C#和Lua的封装来提供上层使用，对于一个资源路径，会从Addressable获取一个跟路径绑定实例，然后通过调用接口来实例化资源。</p>
+<p>项目中的资源包括预制体、贴图、音频以及剧情配置资源。这些资源在工程中按照系统模块来进行管理，例如游戏业务相关的放在Windows目录、特性资源放在Effect目录、战斗模块的放在Battle等。</p>
+<p>每一个模块路径资源，都有一个对应的AutoGroup分组脚本，分组脚本需要做的事情是给指定路径的资源设置上唯一标签，并且设置Addressable为按标签分包，addressable会给标签相同的资源打包为同一个bundle，在运行时可以通过标签来加载相关联的资源。</p>
+<p>对于剧情资源，会按包内包外进行区分设置标签，并且二者的加载类型也不相同，对于包外资源，其加载类型是optional，而包内资源是install time 或 fastfollow。</p>
+<p>我在项目中实现剧情分包下载需求时，处理了剧情资源的分组策略：</p>
+<ol>
+<li>按照策划配置将剧情划分为包外、包内</li>
+</ol>
+<p>使用两个不同的分组脚本，遍历剧情资源路径，分别对目标路径设置不同的标签</p>
+<ol start="2">
+<li>分别给每一个章节的独立资源和通用资源打标签</li>
+</ol>
+<p>遍历所有资源，同时给这些资源标记所在章节，对于同一章节的资源，如果这些资源只有被这一章使用，那么会给这些资源打上指定章节的标签，否则，会被打上通用标签。</p>
+<p>一开始，对于通用资源会被会被打上一个通用标签（如“inpack_common”表示包内通用资源），但是这个common包在相关章节资源下载时，会被一同下载，导致随着后续章节增加，这个通用包会越来越大，导致后续下载时会下载到很多几乎不会用到的资源。</p>
+<p>发现这个问题之后，优化的方向改为了按共享章节来命名，例如 1 2 3 共享一个A资源，那么会给这个资源打上common_1_2_3，而 4 5 6 共享B资源，那么资源B的标签是 4_5_6，如此会极大减轻了资源下载时的压力。</p>
+<ol start="3">
+<li>排查资源引用问题</li>
+</ol>
+<p>在资源分组时，会同时查找当前资源所依赖的资源，这些资源也会被打上标签，例如 A 依赖 B，那么B会被打上跟A一样的标签，意味着A和B会放到一个包内， 但是如果C也依赖 B 的话，C所在的bundle 会依赖B所在的bundle，那么C的bundle下载时，会下载B的bundle。在某些情况下，这种情况是允许的，例如 独立资源 依赖了 通用资源，但是反过来就是异常的。</p>
+<p>排查资源引用的问题，本质就是看最终分组之后，组之间的依赖是否正常，符合预期。</p>
+<p>在项目内具体做法是本地对资源跑一次打包脚本，然后看Addressable的打包报告，里面可以看到bundle的引用关系。</p>
+<p><strong>对依赖错误的解决办法</strong></p>
+<p>经过排查之后主要的问题是剧情以外的如战斗ui、普通ui会引用错剧情里的字体、贴图资源，导致一些剧情独立章节的bundle会被包内的资源引用，这些独立bundle资源没有下载时，依赖方会显示异常。</p>
+<ul>
+<li>这部分的错误在打包报告里查看，然后手动调整为正确的引用，然后再次打包确认结果</li>
+<li>为了防止后续这种误操作，在text、image这些组件上通过编辑器扩展的方式来检查给定资源的分组跟当前UI的路径是否匹配，如果不匹配就不允许赋值。</li>
+</ul>
+<h2 id="剧情资源分组下载"><a href="#剧情资源分组下载" class="headerlink" title="剧情资源分组下载"></a>剧情资源分组下载</h2><p>剧情资源分组下载是我在项目中做过相对困难的一个需求，难点在于 1. 资源管理 2. 资源下载和应用。这两个点都是我以前没有接触过的。</p>
+<p>剧情分组资源下载的需求目的是解决由剧情资源导致包体过大的问题，将一些基础章节跟随包体安装，其余章节需要运行时下载才能使用。在实现的过程中，可以将需求拆分以下三个模块：</p>
+<ol>
+<li><p>剧情资源分组处理</p>
+</li>
+<li><p>剧情资源C#侧下载脚本实现</p>
+</li>
+<li><p>剧情资源Lua侧下载管理器以及UI交互</p>
+</li>
+</ol>
+<p><strong>剧情资源分组处理</strong></p>
+<p>在项目中，对于每一个大的系统模块都通过一个独立分组脚本来给相应目录标记标签，在资源打包的时候会先跑一遍分组脚本再执行打包流程，打包过程中addressable会将相同标签的资源打到同一个bundle。</p>
+<p>最初所有模块的分组脚本只是简单地给自己的目录设置标签，区别在于设置的标签名不一致， 剧情资源是一个单独的模块，因此也不例外。最开始所有剧情资源都会跟包体一起安装，因此需要对剧情的分组再次进行细分，只让指定的几个章节进入包体。</p>
+<p>在讨论具体剧情分组怎么做之前，需要先了解剧情资源的组织方式。</p>
+<p>当游戏内播放剧情时，需要指定一个剧情id，通过剧情id可以索引到同名的json配置文件，在配置文件中，记录着剧情每一步的表现形式以及引用的资源。相反每一个配置文件对应的是一节剧情，每一章由多个小节组成。这些配置文件会统一存放在一个目录，而它们引用的资源存放在相邻的另一个章节资源目录，除此之外，还有一个通用资源目录专门用于存放所有章节通用资源。即剧情资源的分为配置文件、章节资源、通用资源。对于配置文件目录，还会根据本地化语言进行区分，例如项目中的配置文件还分为zh 和 zh-tw，这两个目录中的内容区别在于引用的资源不一致，主要体现在和谐的程度。</p>
+<p>剧情分组细分需要解决两件事：</p>
+<ol>
+<li>遍历所有剧情配置文件(.json)，从中提取出该小节引用的资源；然后查找该小节所在的章节序号，最后给这些资源打上该章节的标签。</li>
+</ol>
+<p>此处的要点是：</p>
+<ul>
+<li><p>从配置文件中读取的资源，需要进一步查找该资源的依赖资源，需要将这些依赖也一同设置标签。</p>
+</li>
+<li><p>小节属于哪个章节，在剧情配置文件中并没有指定，唯一的线索是策划的剧情配置表，对于某一节剧情，配置表中会给这一节配置它的小节id，章节id，以及故事id也就是配置id。因此这里想要知道该配置是属于哪个章节，需要从配置表中解析然后查找，虽然这样也可以做，但是由于配置表会经过导出脚本输出为lua table，因此如果能够读取并解析lua table为C#可用的格式也可以解决上面的问题，而这种加载lua脚本在C#中访问的功能，正是XLua支持的，所以这里最终是通过实例化一个临时的LuaEnv，通过 LuaEnv 载入指定的lua table 并返回，就可以在C# 中访问这个table的数据，后续想要知道某个小节是在哪个章节直接从table中查找就可以了。</p>
+</li>
+<li><p>对于一些被多个章节标记，说明它是一个共享资源，需要分到一个通用bundle，例如标签叫 “stroy_common”。例如资源A被章节 1 2 4引用，所以资源A会被打进story_common的bundle中，而资源B被章节3 5 6引用，所以资源B也会被打进story_common的bundle中。而除此之外的其他资源都被单独章节引用，它们的标签是 “ch_xxx”，各自使用一个bundle。如此一来就会产生随着章节资源扩展，这个通用的包也会越来越大，直接导致的问题是，当玩家下载章节3的资源时，除了章节3本身的bundle，也会下载story_common的bundle，而实际上这个story_common 存在许多并不需要的资源。所以实际上不能按这种简单粗暴的方式进行通用资源处理，正确的处理方式是给每一个被多章节引用的资源，打上以这些章节命名的标签，例如上面的资源A，它的标签应该是 “1_2_4”，资源B的标签是”3_5_6”，这样在下载的时候，避免下载过多无效资源。</p>
+</li>
+<li><p>实际上addressable支持给一个资源设置多个label，在打包成bundle时，会将这些label拼接起来作为bundle名称，而在按label加载资源时，addressable会查找哪些bundle使用了这个label。</p>
+</li>
+</ul>
+<ol start="2">
+<li>需要区分本地化环境，即根据当前项目设置的目标语言，读取对应的剧情配置目录。</li>
+</ol>
+<p>此处的要点是：</p>
+<p>实际上没有什么要点，因为这两个不同语言的配置文件是完全独立的，只要从项目设置中读取到本地化设置，直接选择对应的目录就可以了。</p>
+<hr>
+<p>实际实现过程中，将原来的分组脚本拆为两个分组脚本，一个用于处理包内资源，一个用于处理包外资源。相比于一开始将整个剧情资源目录设置为一个标签，分组处理后，不仅直接包体减少了，还省去了很多本来没有被使用的资源。</p>
+<p><strong>剧情资源C#侧下载脚本实现</strong></p>
+<p>实现下载脚本需要知道以下几个点：</p>
+<ul>
+<li>下载什么</li>
+<li>从哪里下载</li>
+<li>下载到哪里</li>
+<li>使用什么下载</li>
+</ul>
+<p><em>下载什么</em></p>
+<p>在分组策略中，我们将一个章节的资源通过label打包为一个独立bundle，以及其依赖的共享bundle。通过label，我们可以从addressable中查找跟label相关的资源信息。</p>
+<blockquote>
+<p>Addressables.LoadResourceLocationsAsync(label)</p>
+</blockquote>
+<p>Addressable 将这些信息存储在Catalog里，Catalog是Addressable的资源清单，记录资源状态以及依赖关系。</p>
+<p>LoadResourceLocationsAsync 返回相关资源的定位信（IList<IResourceLocation>）：</p>
+<ul>
+<li>InternalId 通常是资源的路径 例如“Assets&#x2F;xxx&#x2F;a.bundle”</li>
+<li>Dependencies 是该资源的依赖列表</li>
+<li>ResourceType 是相应资源的类型</li>
+</ul>
+<p>通过这个接口返回的IResourceLocation列表包含了所有跟label相关的资源信息，包括相关的单个文件、或者是bundle。</p>
+<p>由于我们打包之后，资源是按bundle为单位组织的，因此需要通过ResourceType只选中类型是AssetBundle的资源，并且通过Dependencies将其依赖的AssetBundle也加入到下载列表中，最终我们由给定的label，从catalog查找到了所有相关的asset bundle信息，这就是我们要下载的内容。</p>
+<p><em>从哪里下载</em></p>
+<p>工程打包后的资源会上传到资源服务器，在资源服务器上资源按照版本号、平台的方式对资源进行管理，例如..&#x2F;1.0.1&#x2F;Android&#x2F;optional&#x2F;story_common.bundle。资源服务器的地址会在游戏启动初始化时向服务器请求得到。</p>
+<p>上面我们已经知道要下载的内容，在这里需要将这些要下载的bundle转换为资源服务器下载地址。</p>
+<p><em>下载到哪里</em></p>
+<p>项目的包外资源会被下载到持久化存储路径进行管理，也就是Application.persistentDataPath，存放在此处的资源不会随着应用更新而清除，因此适合用于类似于剧情的缓存数据。</p>
+<p><em>使用什么下载</em></p>
+<p>项目中使用的下载终端是UnityWebRequest，UnityWebRequest支持WWW请求，可以从网络或者本地文件下载文件。</p>
+<p>基于 UnityWebRequest，项目实现了支持多任务并行下载的框架，即同时进行多个UnityWebRequest下载任务，然后在框架中(MonoBehaiver)持续监控下载任务的进度，当一个任务完成后，首先检查其文件完整性，然后将其写入到缓存中，完成一个文件的下载。</p>
+<p>当我们需要下载某个章节的资源时，首先获取待下载的资源列表，将这些数据转换为一个个下载任务，每一个任务包含了下载大小、下载地址等信息，然后交给多任务下载框架开始下载，下载框架最终会创建一个新的UnityWebRequest 发起请求，然后在Update中监控这些请求的完成情况。</p>
+<p>当一个任务完成，就会将下一个任务加入到并行队伍中，直到所有任务处理完成，根据处理的情况回调成功或错误信息，下载完成后将临时文件移动到目标目录，并校验文件完整性（MD5 比对）。</p>
+<p>并行任务下载框架支持断点续传，在unityWebRequest进行下载时，首先会将文件下载到临时目录中。假如中途离开了，缓存文件会一致在临时目录中，下次重新开始下载时，会根据下载路径（以md5命名）找到上次缓存的文件并读取，然后根据文件当前的Length（大小）来重新发起UnityWebRequest请求，从给定的位置开始下载。</p>
+<p>并行任务的控制：</p>
+<p>当开始一系列文件下载时，这些待下载的文件构成一个调度中心，这个调度中心会在while循环中持续检测是否已经完成所有下载任务，同时对于正在进行中的任务数量，会维持在并行数量上限，如果存在新的任务位置，则创建一个新的下载任务，以此类推，知道所有任务都完成&#x2F;失败为止。</p>
+<p><strong>剧情资源Lua侧下载管理器以及UI交互</strong></p>
+<p>在完成了资源分组，资源下载逻辑后，接着要实现lua侧的UI交互和章节下载管理器。</p>
+<p><em>UI交互</em></p>
+<p>在UI上需要给玩家提供剧情下载和删除的入口。其中下载的入口分散在多个界面内，方便玩家在不同的地方点击下载本章节资源，而删除入口只在章节缓存管理列表内可以删除。</p>
+<p>点击下载后，需要在下载按钮上显示当前下载进度百分比，下载完成后显示已下载，下载失败显示请重试等。</p>
+<p>点击删除后，将跟章节相关的独立资源删除。</p>
+<ol>
+<li>下载过程</li>
+</ol>
+<p>首先要检测资源是否已经下载，对于已下载的资源，通过addressable获取资源大小时，会返回大小为0，表示无需下载，否则会返回相关的资源大小（这里的资源是按标签来统计的）。</p>
+<p>如果资源未下载，则调用lua侧的章节管理器的下载接口，然后调用到C#侧的下载框架进行下载，下载过程中会将统计进度回调会lua侧，在lua侧会对进度进行监听，同时反映到UI上。</p>
+<p>lua侧同时也会监听下载成功跟失败的结果</p>
+<ol start="2">
+<li>删除过程</li>
+</ol>
+<p>删除的接口同样在C#侧实现，当删除一个章节资源时，需要指定章节的label，一时跟下载的接口参数保持一致，二是可以根据label查找需要被删除的文件（bundle）。根据前面提到的分组策略，我们知道一个章节除了它自己的独立资源外，还有跟其他章节共享的资源bundle，因此在删除时要小心处理跟其他章节的共享bundle。</p>
+<p>对于一个章节，如果它有其他共享资源，要看这个共享资源的其他章节是否存在，如果存在，那么这个共享资源是无法删除的，否则，这个共享资源可以一起删除。</p>
+<p>代码中通过读取目录中所有bundle的文件名然后进行解析处理的，例如一个资源的名称是”ch_1ch_2ch_3.bundle”，表示它被章节123共享，而资源”ch_2.bundle”表示这个是章节2的独立资源，当想要删除章节2时，要从这个共享资源的名称中解析出它是三个章节的共享资源，然后通过文件名分别查找章节1、章节3是否存在，如果存在，那么这个共享资源不能删除，否则可以删除。</p>
+<p>完成删除之后的回调，需要重新刷新lua侧内存中的章节下载状态。</p>
+<p><em>章节下载管理器</em></p>
+<p>章节下载管理器的目的是管理同时进行的多个章节资源的下载状态。</p>
+<p>在点击下载按钮后，玩家可以将下载界面关闭，或跳转到其他界面，此时下载进度在后台进行，当玩家进入到其他下载界面或者重新打开下载界面时，需要将下载按钮恢复到当前状态，可能是正在下载、下载完成或下载失败等。</p>
+<p>当调用管理器下载接口时，除了传入章节标签、监听函数外，还需要传入一个入口UI标志，通常是使用transform的instanceID。这个instanceID用于在UI关闭时清除掉相关的监听函数，因为这些监听函数通常用于根据下载状态修改ui，而ui关闭之后也不需要了。</p>
+<p>接着，在管理器内部会根据章节标签使用一个table用于下载跟踪数据，table中包含标签、下载大小、是否正在下载、是否下载完成、当前下载的进度等数据。如此一来，其他界面通过章节标签即可获取相关的下载状态。</p>
+<p>管理器还提供了一系列监听添加接口，例如添加对下载是否完成的监听、添加下载进度的监听、资源是否被删除的监听等等。这些监听函数会存储在跟章节标签关联的跟踪数据中，通过transform的instanceID进行引用。</p>
+<p>例如当点击下载之后，章节数据会在后台开始下载，此时玩家点击跳转到了另一个可以看到整体章节下载状况的列表，对于列表的每一个item，会显示该章节的下载进度。在item内部，通过章节标签从管理器获取跟踪数据，如果当前处于下载中，那么会进一步通过管理器接口添加监听进度、监听下载完成的回调，这样就会将下载进度同步到ui上；如果当前已经下载完，就会添加文件删除的监听等。</p>
+<p>对于其他位置的下载入口也是类似的处理。</p>
+<p>总而言之，章节下载管理器是用于管理多章节下载以及其状态维护和广播。</p>
+<p><em>踩坑记录</em></p>
+<ol>
+<li>UI显示下载完成，但是进入剧情播放时，发现存在资源丢失。</li>
+</ol>
+<p>UI显示下载完成，但实际上并没有下载完成，重启设备后，会显示还有一小部分资源没有下载成功。这个问题在于章节下载管理器内部的回调逻辑错误导致的。</p>
+<p>当开始调用下载时，需要传递两个回调，分别是onComplete完成回调和onProgress进度回调，在onComplete回调中，当所有文件下载完成会被C#调用，并且参数为null；当下载过程中出现错误时，也会回调该接口，但是参数是错误信息。在Lua侧依据回调的参数是否为null来判断下载是否成功。期望是如果参数不为null，则表示本次下载失败，UI上不应该显示已下载。</p>
+<p>然而在管理器下载接口实现时，由于需要处理全局的下载完成回调（就是不只是你下载时传递的接口，包括从其他位置单独添加的监听），因此会将下载接口中的下载回调参数，又封装到一个function 闭包中，在闭包内，除了执行参数中的onComplete外，还会调用全局的章节下载完成回调。而问题就是出现在这里，此处调用监听函数时，没有正确区分是否下载成功，导致所有监听只会接收到下载成功的回调。导致虽然一开始正确地接收到下载失败的状态，但是马上又被覆盖为下载成功的状态。</p>
+<p>至于为什么存在有一些文件下载失败尚不明确，很有可能是网络问题。</p>
+<p>对于管理器产生的问题，解决办法也很简单，只要在处理回调时将错误信息是否为空作为是否下载成功的标志传递过去就好了。</p>
+<ol start="2">
+<li>对于刚安装的包，首次打开之后会出现一些包外资源，显示已下载。</li>
+</ol>
+<p>显示已下载的直接原因是因为从addressable那边获取的资源大小等于0，但是实际上不应该是0。</p>
+<p>经过代码排查，即最开始获取章节资源大小的地方是在进入游戏之后，需要更新章节的奖励红点，红点状态跟是否下载过以及是否领取过相关，也就是在这里获取资源大小时，得到的章节大小是0</p>
+<p>就在我百思不得其解的时候，通过AI、搜索引擎等方式了解到了 addressable在游戏启动时，需要通过InitializeAsync来对Catalog初始化，而Catolog就是Addressable用于查找资源信息的清单。于是存在一种addressable还没初始化完成，但是已经有地方尝试调用相关接口的情况，此时addressable将无法返回正确的结果。</p>
+<p>为了验证是不是这个原因导致的，我将在游戏启动之后，就访问addressable的代码，放置到了在玩家打开相关界面的时候才请求，此时果然结果才是正确的。</p>
+<p>我不清楚Addressable底层的如何解释这一切的，但至少知道如何避免。</p>
+<h2 id="项目热更模块"><a href="#项目热更模块" class="headerlink" title="项目热更模块"></a>项目热更模块</h2><p><strong>二、全量更新和增量更新</strong></p>
+<p>资源更新手段有<strong>全量更新</strong>和<strong>增量更新</strong></p>
+<p><strong>全量更新</strong>是指通过从服务器下载完整的文件进行更新，这种方式所产生的流量较多，通常用于应用新增系统、或某些资源版本差异较大的情况，好处是实现简单</p>
+<p><strong>增量更新</strong>是指通过从服务器下载的资源补丁文件，将补丁文件通过某种算法应用到对应的旧版本资源文件上，最终得到新版本的资源文件，通过这种方式来更新所产生的流量更小，通常用于小版本优化，bug修复等，缺点是依赖本地文件完整性，实现复杂，每个补丁文件通过某种二进制差分生成，如 bsdiff 或 hdiff</p>
+<p>这两者不是冲突的关系，在某一次更新中对于新增的资源通过全量下载，对于已有的文件则通过Patch方式进行修补（差异小的话），这是一种两者结合的更新策略</p>
+<p>对于客户端来说，需要同时实现对两种更新方式，对于服务器来说则需要根据客户端版本来选择返回有哪些资源以及怎么更新等等，这部分内容将来会继续讨论（让我先学）</p>
+<p><strong>三、热更流程</strong></p>
+<ul>
+<li><p>全量更新</p>
+<ul>
+<li><p>加载本地资源清单</p>
+<p>  在资源打包的时候，通常伴随输出一份资源清单文件，这个清单记录了本次打包的资源版本以及所有打包出来的资源的路径、分包类型(install-time, optional, fastfollow)、md5、大小等信息，并且不同的build版本对应的资源清单之间都存在一些差异，这些差异的文件在游戏应用内按照不同的版本号存储</p>
+<p>  当用户首次安装应用时，应用自带一份包体版本的资源以及资源清单，例如我安装的应用版本是v1.0.0，那么在包体里就会有一个..&#x2F;1.0.0&#x2F;路径，下面存放它的清单文件和对应的资源</p>
+<p>  当应用完成了一次热更，此时热更版本是当前包体的最新资源版本，热更完成后在应用内就会多一个新的版本目录如..&#x2F;1.0.2&#x2F;，内部同样会管理一份自身版本的清单文件。</p>
+<p>  在加载本地资源清单的时候需要加载最新资源版本下的清单文件，为了知道本地当前最新的资源版本是哪个，我们可以在一个文本中记录下当前的最新资源版本，在每次完成热更之后将其内容修改为最新的版本号</p>
+<p>  <em>加载资源清单的时机</em></p>
+<p>  玩家启动游戏之后，在启动流程中会首先向服务器请求是否需要更新，如果需要，才会读取资源清单文件的内容并且缓存到热更脚本中。</p>
+</li>
+<li><p>请求服务器资源清单</p>
+<p>  在资源服务器上会存储各个版本的资源清单以及对应的资源，跟客户端本地类似，通过指定的版本号可以请求对应的清单数据，在此之前我们需要先知道当前包体的热更版本是多少</p>
+<p>  热更版本通过向版本管理后台请求得到，在客户端里通常存储着版本管理后台的地址，客户端启动时，首先会从版本管理后台请求当前包体的服务器环境配置数据，后台会返回这个包体版本对应的热更版本、资源服务器地址等等信息，其中热更版本用于给客户端请求对应资源清单，资源服务器地址用于请求下载清单中的资源，还有其他的数据用作其他用途，具体实现根据项目情况实现</p>
+</li>
+<li><p>资源处理</p>
+<p>  我们的目的是替换或者新增资源，为此有多种情况需要处理</p>
+<ul>
+<li><p>需要换新包</p>
+<p>  从后台请求得到的热更版本号，如果跟当前应用版本的Major或Minor不匹配，意味着包体的架构发生了较大的变化，是必须强制换新包才能游玩，这部分具体业务逻辑具体跟各自项目有关</p>
+<p>  当然了，就算是重新安装新包，在运行的时候也还是会进行一次这里的流程</p>
+</li>
+<li><p>基础包外资源</p>
+<p>  在请求服务器环境配置时，返回的数据可能会指向不需要资源更新的情况，这通常是游戏刚刚开服，只发布了第一个版本的包体，没有发布其他的修复版本。但是通常这不意味着我们就可以直接进入游玩，之前提到厂家会为了减少首包体积，只会在安装包里放入基础可供运行的资源，然后将其他的资源如开幕剧情、基础语音等资源放在包外，并且这些资源会被标记为基础的包外资源，我们在打开应用时，这部分的资源是必须要下载的（如果没有这些资源就会阻碍游戏进行）</p>
+<p>  在需要资源更新的情况下，除了热更版本新增资源外，如果检测到基础包外资源不存在，也是需要下载的（通常是fastfollow类型的）</p>
+</li>
+<li><p>在本地已存在的资源</p>
+<p>  对于本地已存在的资源需要区分两种情况：</p>
+<ul>
+<li><p>第一种是这个资源存在于最新版本目录下的，这种情况出现在当用户热更中途退出了应用，此时本地已经下载了一部分的新资源，因此这里需要检查是否有这样的资源；</p>
+</li>
+<li><p>第二种是这个资源存在于旧版本（或者叫本地版本）的目录中，由于我们在进行全量下载，旧版本的资源要被新版本资源替换，我们需要将它们找到</p>
+</li>
+</ul>
+<p>  对于第一种情况的资源，我们需要确保它们是否下载完整，一种常见的方法是比较MD5，如果MD5不一致，那么这个文件就要重新下载（被添加到待下载列表）</p>
+<p>  对于第二种情况的资源，我们同样需要通过MD5对比来验证文件一致性，如果不一致，就放入待下载列表，同时旧资源需要删除；如果一致，说明这个资源不需要重新下载，但是需要将它从旧版本的目录移动到新版本目录中</p>
+</li>
+<li><p>在本地不存在的资源</p>
+<p>  将资源添加到待下载列表，下载到热更版本的目录下</p>
+</li>
+</ul>
+</li>
+<li><p>涉及到的列表</p>
+<ul>
+<li><p>待验证列表：对于存在于旧版本、或者之前已经下载过的文件，需要进行md5校验，如果md5通过，则会将文件插入到待移动列表，否则会被添加到待下载列表。该列表会优先处理。</p>
+</li>
+<li><p>待移动列表：此处的文件都是经过验证，可以直接放在最新目录下的资源。对于多文件的移动操作，可以使用Task 并行的方式处理。过程中失败的话，会将文件插入到待下载列表。</p>
+</li>
+<li><p>待下载列表：将需要新增、替换的资源添加到待下载列表中，下载框架会将下载列表的资源下载到缓存目录，下载完成后会先进行md5校验，如果校验失败或者下载失败，热更流程会被中断。</p>
+</li>
+</ul>
+<p>  <em>为什么需要分为三步</em></p>
+<p>  因为当前处理阶段目的是从服务器以及本地数据来找到需要下载的内容，因此对于一些验证不通过、不存在的资源，需要在这个时间就整理到下载列表内，后续进行统一下载和文件校验。</p>
+<p>  先把存量文件校验完，确认哪些可以直接复用，再处理需要移动的文件，最后才处理真正需要下载的新文件，这样可以避免重复下载已经存在的有效资源。</p>
+</li>
+</ul>
+</li>
+<li><p>增量更新</p>
+<ul>
+<li><p>请求补丁版本列表</p>
+<p>  后台会管理不同客户端资源版本下，修补到最新版本所需要的补丁文件，例如当前服务器最新版本是v1.0.5，同一个文件从版本v1.0.1修补到v1.0.5的补丁资源，跟从版本v1.0.3修补到v1.0.5的补丁资源是不一样的</p>
+<p>  同时对于有些资源版本则不会提供补丁资源（例如当版本差异过大时），因此在后台首先会维护一个补丁版本列表，列表中记录针对最新版本生成了补丁文件的资源版本，我们需要请求这个列表以确认自己的客户端资源版本是否在这个列表中，如果存在，则说明需要补丁更新</p>
+</li>
+<li><p>请求补丁资源列表</p>
+<p>  如果后台有客户端资源版本的补丁文件，就会下载这些补丁列表，然后对本地资源进行修补。</p>
+<p>  服务器会返回详细的补丁文件清单，里面包含补丁文件的名称等信息，客户端需要整合这些信息，将需要下载的部分整理到列表中(patch_list)，然后交给下载框架来处理，每当下载完一个补丁，就会用补丁算法插件将补丁应用到旧版本文件中。</p>
+<p>  对于应用了补丁的文件，首先会将该文件跟服务器最新资源清单中相应文件的md5进行校验，如果校验成功，说明补丁应用成功，此时由于旧文件是处于旧版本目录下，需要将其移动到新版本的目录。</p>
+<p>  如果md5校验不通过，此时有两个选项：1. 重新下载这个文件然后覆盖 2. 不处理，旧文件通常也是可以运行，除非是有什么严重瑕疵。</p>
+<p>  考虑到可能补丁应用失败，为了避免破坏原有旧文件，我可能会对旧文件进行备份&#x2F;或者补丁算法本身就支持回退功能。对于备份文件，会在新文件校验通过后删除。</p>
+</li>
+</ul>
+</li>
+<li><p>执行时机</p>
+<p>  整个热更流程会在游戏启动之后，进入登录界面之前进行，此时画面上是一个进度加载的UI。</p>
+<p>  待完成热更或者不需要热更时，才会正式进入游戏流程。</p>
+<p>  首先会通过XLua启动Lua运行环境，然后调用lua侧的启动入口来正式完成游戏启动，这个入口叫做launcher.lua，在该脚本中会去初始化Lua侧的所有功能模块、初始化配置表数据、网络协议等业务需要的一切模块，最后是进入登录场景，打开登录界面等待登录，从这里开始才是玩家可以交互的位置。</p>
+</li>
+</ul>
+<h2 id="跳一跳玩法（内循环机制-跳台生成机制-地块生成机制-全局奖励弹窗调度系统）"><a href="#跳一跳玩法（内循环机制-跳台生成机制-地块生成机制-全局奖励弹窗调度系统）" class="headerlink" title="跳一跳玩法（内循环机制+跳台生成机制+地块生成机制+全局奖励弹窗调度系统）"></a>跳一跳玩法（内循环机制+跳台生成机制+地块生成机制+全局奖励弹窗调度系统）</h2><p>跳一跳是一个通过长按按钮蓄力，松开后玩家向前跳向下一个台子的玩法。在游戏中，玩家通过长按时间控制起跳力度，落到跳台后根据跳台类型由服务器下发奖励。跳跃成功会生成新的跳台、失败会回到原跳台同时重新生成跳台。在跳台生成的同时，会检查地块边界，当到达地块边界时，会生成下一个地块。</p>
+<p><strong>内循环机制</strong></p>
+<p>在内循环中核心步骤是：</p>
+<ol>
+<li><p>等待玩家跟玩家交互，结果会返回一个压力值</p>
+</li>
+<li><p>调用玩家控制器根据压力值播放跳跃动作，并等待结果，结果会根据跳跃是否落在台子上来返回true&#x2F;false</p>
+</li>
+<li><p>根据跳跃的结果跟服务器进行协议交互：</p>
+<ul>
+<li>if true ：<br>  向服务器发起成功的协议信息，并等待协议返回结果，在协议返回结果中，会推送新的跳台id和类型。<br>  在协议返回后，首先会处理落到台子上的特效、角色特效播放，接着会处理新跳台的生成和地块边界处理。<br>  最后重置角色动画器状态，确保角色回到idle状态。<br>  最后会回到循环开头步骤 1 。</li>
+<li>if false：<br>  向服务器发起失败的协议信息，并等待协议返回结果，在协议返回结果中，会推送新的跳台id和类型。<br>  在协议返回后，需要重置角色状态，让角色回到原有台子中，然后处理旧台子消失、新台子生成的表现。<br>  最后会回到循环开头步骤 1 。</li>
+</ul>
+</li>
+</ol>
+<p>实际上在内循环中还有一个环节是在步骤一之前，这个环节会检测当前系统中任何会阻断跳一跳玩法的事件，例如全屏界面、战斗&#x2F;剧情中、体力不足等，判断的方式是利用了lua侧的异步任务框架。当这些事件对应的系统触发时，会从JumpGameManager中获取一个对应的asyncTask，由于内循环本身运行在一个协程中，因此可以通过await这个asyncTask来挂起当前协程，直到asyncTask被取消或者进入完成状态，此时内循环协程才会继续运行。</p>
+<p>内循环的伪代码：</p>
+<p>GameLoop &#x3D; async(function(self)<br>	初始场景地块<br>	初始跳台<br>	初始角色+相机</p>
+<pre><code>repeat
+	等待控制权回到协程（战斗、剧情、前台窗口等有各种东西会阻断）
+	等待输入（有手动输入 和 自动输入两种模式）
+	播放跳跃表现
+	协议请求+数据处理
+	生成新的地块
+	生成新的跳台
+	序列化当前地块、跳台等地图数据
+until(exit)
+</code></pre>
+<p>end)</p>
+<hr>
+<p><em>细节拆解</em></p>
+<ol>
+<li>玩家输入的获取</li>
+</ol>
+<p>上面提到在内循环中会等待玩家输入，实际上是在lua侧等待C#的一个async方法来实现的，说明lua侧的async&#x2F;await框架可以兼容lua跟C#两侧的异步方法。在C#的async方法中，同样会通过await等待另外一个条件的达成，而这个条件依赖玩家跟按钮的交互：</p>
+<ul>
+<li>压力值大于零</li>
+<li>取消等待标记</li>
+</ul>
+<p>在游戏中，实现了一个专门的按钮脚本用于跟玩家交互，当玩家按下按钮后，会开始统计按下时间，当玩家松开后，会对这个长按时长进行结算为压力值，这个转换系数是一个调试参数。在C#中会通过获取该脚本的引用并且添加结算时的监听回调，回调会由按钮调用，并且传入压力值。</p>
+<p>这个压力值就是上面async方法所需要的条件之一，当压力值大于零时，async方法满足条件，接着会将这个值返回给lua侧，接着lua侧就会退出await状态，并且拿到压力值接着后续步骤。</p>
+<p>而另一个条件取消等待标记，会在玩家启动自动挂机跳跃时，会从lua传递到C#的一个状态，自动跳跃会使取消等待标记激活，同样会令async方法退出等待，并且该标记的激活意味着需要由代码计算一个自动跳跃时需要的压力值，这个压力值由地图管理器根据两个跳台的距离进行计算，确保使用了这个值会成功跳到下一个台子，最终同样将这个压力值返回给lua侧。</p>
+<ol start="2">
+<li>角色控制器</li>
+</ol>
+<p>lua侧会将压力值传递给角色控制器用于播放跳跃动画，这一步决定本次跳跃的结果，同时可以看到跳跃是否成功是完全取决于客户端表现，而非服务器结算。当角色控制器接收到调用后，首先会将该压力值输入到动画控制器中，用于根据压力值触发不同的跳跃动作（压力值从小到大对应不同的跳跃幅度），接着将压力值转换为对角色向前的一个力(通过调用RigidBody.AddForce())，这个力同时向上和向前，并且会冻结所有轴的旋转防止动画导致位置偏移，接着等待角色落地的结果。</p>
+<p>整个动画动作处理会在async方法中处理，因此在lua侧同样需要await这个方法的运行返回，在AddForce之后，会在OnCollide里检测角色跟其他物体的碰撞。例如碰到地面后，会激活OnGround标志；落到跳台后，会激活OnPlot标志。在方法中，会await.Until这两个标志的激活，然后根据具体是什么标志生效，来决定跳跃的结果(true&#x2F;false)。</p>
+<p>最后作为所有情况的兜底处理，会在Update中累计动作进行的时间，当超过一定时长还没有触发标记时，会被强制判定为失败。</p>
+<p>最终lua侧会接收到本次动作成功与否的结果。</p>
+<ol start="3">
+<li>服务器交互</li>
+</ol>
+<p>得到结果之后，会向服务器发起交互，服务器会根据结果处理奖励、道具的结算并且在协议中返回。</p>
+<p>在协议返回后客户端需要处理奖励分发，接着是角色状态、跳台生成相关内容的处理，上面已经有了比较详细的描述了。</p>
+<p>关于奖励分发：</p>
+<p>由于不同跳台对应不同事件，对于有的跳台，触发之后并不会立刻产生奖励，而是通过事件触发一个小的玩法，在进行玩法之后才会结算奖励。而有的跳台会在触发之后立刻获得奖励，如装备、小道具等。</p>
+<p>这些奖励、跳台事件的处理需要统一接入到奖励管理器中，在奖励管理器中，对于多个同时进入的奖励会按照顺序逐个调用展示逻辑。</p>
+<p><strong>跳台生成机制</strong></p>
+<p>跳台生成会在完成一次跳跃结算之后进行，根据服务器推送的跳台数据来生成对应的跳台模型。</p>
+<p>在游戏中，服务器跟客户端只会维护两个跳台，即当前角色所在跳台和下一个跳台，当玩家前进到下一个跳台后，下一个跳台就成为了当前跳台，此时服务器在推送的数据中会更新当前跳台id，以及下一个新的跳台。</p>
+<p>跳台数据主要给的是跳台功能id以及序号，该功能id跟配置表主键对应，一个功能id对应一个具体样式的跳台，以及这个跳台会产生什么奖励、事件等。</p>
+<p>一个具体功能id的跳台，会配置一个外观类型，客户端在生成跳台时会根据外观类型从外观配置表里随机选中一个跳台生成，这些跳台的区别在于不同的大小。</p>
+<p>在lua侧由服务器给的数据随机选择要生成的预制体路径后，会交给地图管理器进行跳台的generate。</p>
+<p>对于地图管理器来说，需要维护当前跳台、下一个跳台的状态，主要是指位置。在地图管理器生成跳台时，全局最多只会持有三个跳台的实例，一个是旧跳台（上一个）、一个是当前跳台、一个是下一个跳台。</p>
+<p>（实际实现逻辑并不清楚）</p>
+<p><strong>地块生成机制</strong></p>
+<p>在每次跳跃完成后，会进行跳台生成和地块生成。</p>
+<p>所谓地块就是跳台所在的地面，也就是整个游戏的3d场景，实际上是一个个相邻的地图块。</p>
+<p>地块生成通过一个循环迭代进行，默认情况下没有任何地块，因此会调用地图管理器生成第一个地块，第一个地块生成在世界坐标的中心，接着地图控制器会检测是否需要继续生成下一个地块，通常会生成连续的两个地块，此时当前的地块会覆盖当前相机的画面，而下一个地块跟当前地块相邻，处于相机视口之外，当角色来到当前地块的边界处时，相邻的地块才会进入视野，此时又会满足生成地块的逻辑，此时会提前生成下一个地块，以此类推。</p>
+<p>地图管理器需要生成什么地块由lua指定。首先地块被分为固定的四种类型，分别为向左的直道、向右的直道以及向左、向右拐的直角道。</p>
+<p>初始状态下， lua会固定从两类直道中随机一个，同样地将对应的预制体资源路径传递给地图管理器进行生成，地图管理器会将给定地块模型跟当前地块末端进行拼接，并且根据相机、角色位置的关系检测是否需要更多地块。</p>
+<p>如果需要生成下一个地块时，在lua侧会根据当前最后生成的地块类型来从可以跟当前类型衔接的地块类型中进行随机，同样将结果交给地图管理器处理。</p>
+<p>以下是它的伪代码：</p>
+<p>local next_block &#x3D; GetRandomArea() – 场景初始化时 不关心第一个地块是什么类型，因此可以是给一个默认的地块类型、或者随机一个<br>local need_more &#x3D; false – 是否需要继续生成 由于相机视口大小的关系，需要生成的地块总存在一个上限<br>do<br>    need_more &#x3D; generate_block(next_block) &#x2F;&#x2F; 当最后生成的地块不在相机视口内则视为生成结束，否则继续生成下一个<br>    if need_more then<br>        next_block &#x3D; GetRandomArea(next_block.block_type)<br>    end</p>
+<p>while(need_more)</p>
+<p>（但是关于地图管理器内部具体生成、拼接、检测算法并不清楚）</p>
+<p><strong>全局奖励弹窗调度系统</strong></p>
+<p>由跳台、跳台事件以及其他系统产生的奖励，都会统一进入到全局的奖励系统进行调度。目的是防止奖励事件、弹窗不受控制地同时打开，导致游戏性能峰值等问题。同时这个奖励调度系统会监控剧情、战斗以及指引等中断状态或不在主界面的状态，当处于这些中断状态时，之前发起的奖励事件会被暂存在调度系统中，直到中断状态结束。</p>
+<p>这个调用系统实现核心是一个事件队列、和一个检测函数。</p>
+<p>每当产生一个奖励事件时，外部通过接口将奖励插入到事件队列中，同时调用检测函数。检测函数首先会检测当前的游戏和玩家状态如果当前的状态不合法，那么检测函数会被直接退出，直到下一次的事件插入、或者在这些中断状态退出时手动再此调用检测函数，通常在界面关闭时，在UIManager中会去手动调用一次检测函数。</p>
+<p>直到状态合法时，最终会走到事件播报逻辑。事件播报时，会从事件队列中，按照先进先出的顺序取出一个事件，然后调用事件的执行接口。</p>
+<p>对于进入到事件队列的事件，实际上是对原始奖励数据的一个包装，通过Execute执行事件，通过OnEnd终止事件，每个模块都可以自定义自己的事件内部事件逻辑，但是都是继承同一个事件处理基类。在这些实现类中，通常需要实现自己的数据初始化逻辑、事件执行逻辑、事件终止逻辑等。</p>
+<p>当事件终止时，会由基类负责调用调度中心的检测函数，从而继续下一个事件的播报，直到所有事件播报完成。而对于每一个实现类，需要在数据处理完成后，调用OnEnd来结束掉事件，否则会导致整个调度系统卡死。</p>
+<p>当存在执行中的事件时，会反过来阻断跳一跳的内循环。</p>
+<h2 id="在Lua中通过协程实现的-async-await-机制"><a href="#在Lua中通过协程实现的-async-await-机制" class="headerlink" title="在Lua中通过协程实现的 async&#x2F;await 机制"></a>在Lua中通过协程实现的 async&#x2F;await 机制</h2><p>async 函数:</p>
+<p>async 函数用于产生一个 asyncTask，它也是一个函数，它接收另外一个函数作为参数(如 async(runner))，而该参数函数就是我们希望在协程中异步执行的任务(如进行下载、加载资源等耗时操作)。</p>
+<p>async 会将参数封装在 asyncTask 内部，每当执行 asyncTask() 时，它首先会创建一个 taskAwaiter，接着会启动一个协程用于执行目标函数(通过xpcall的方式)，在xpcall内部会捕获目标函数的返回值，在该协程中，目标函数会正常运行直到结束，xpcall捕获到运行结果后，会给一开始创建的taskAwaiter设置状态，而在 asyncTask 函数的最后会将 taskAwaiter 返回给调用者</p>
+<p>因此有以下结论:</p>
+<p>1、每次调用asyncTask都会在协程中执行一次目标函数并且返回一个taskAwaiter<br>2、taskAwaiter是同步返回，即asyncTask本身不会进行等待，也不会阻塞调用处的进程<br>3、需要通过taskAwaiter的状态对目标函数的运行状态进行监听<br>4、asyncTask 可以在主线程、协程中调用，因为它本身只是会创建新的协程，不会对原进程产生影响</p>
+<p>它的伪代码如下：</p>
+<p>async &#x3D; function (action)</p>
+<pre><code>local awaiter = new_awaiter()
+local coroutine = coroutine.create(function ()
+    local result, info = xpcall(action, ...)
+    awaiter:SetResult(result, info)
+end)
+
+coroutine.run()
+
+return awaiter
+</code></pre>
+<p>end</p>
+<p>await:</p>
+<p>await 用于等待给定的awaiter完成，需要注意的时await只能在协程内部使用，因为它会尝试挂起当前协程，因此无法直接在主线程中调用，即：</p>
+<p>local runner &#x3D; function ()<br>    dosth<br>end</p>
+<p>local task &#x3D; async(runner)</p>
+<p>local awaiter &#x3D; task()</p>
+<p>await(awaiter) &#x2F;&#x2F; 会阻塞主线程</p>
+<p>await 的目的就是挂起当前协程并且等待task运行结束，在主线程中通常会给awaiter设置监听回调，而不是尝试阻断，这样当这个task完成后，我们也可以得到结果。</p>
+<p>await 是一个函数，它接收一个awaiter作为参数，此处的awaiter可以是lua 对象，也可以是C#对象，共同点它们都要拥有 IsCompleted 接口用于判定是否完成，以及OnCompleted设置完成回调。</p>
+<p>在函数实现中，await首先会检查参数awaiter是否已经完成，如果已完成，那么函数会直接返回。如果未完成，首先会缓存当前运行中的协程，接着它会给awaiter绑定一个完成回调，在回调中，首先会从awaiter获取运行返回值，然后恢复上面缓存了的协程。</p>
+<p>它的伪代码如下：</p>
+<p>await &#x3D; function (awaiter)<br>    if awaiter is not AWAITER then &#x2F;&#x2F; 无效<br>        return false<br>    end</p>
+<pre><code>if awaiter.IsCompleted() then // 已完成
+    return awaiter.GetResult()
+end
+
+local co = coroutine.running() // 缓存当前协程
+local result = nil // 缓存结果
+awaiter:OnCompleted(function () // 添加监听
+    result = awaiter:GetResult()
+    co:resume() // 恢复
+end)
+
+co:yield() // 挂起当前协程等待回调
+
+return result // 协程恢复
+</code></pre>
+<p>end</p>
+<hr>
+<p><em>本文为个人项目经验整理，如有不准确之处，欢迎指正交流。</em></p>
+</div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/icon.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Avywenna</div><div class="author-info-description">転がる岩、君に朝が降る</div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">24</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">17</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">4</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/Avvywenna"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/Avvywenna" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="https://space.bilibili.com/237232911" target="_blank" title="BiliBili"><i class="fab fa-bilibili" style="color: #fb7299;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">hi~ 是迷路的小猫咪吗</div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/CPP%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="C++ 知识手账"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="C++ 知识手账"/></a><div class="content"><a class="title" href="/2026/12/31/CPP%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="C++ 知识手账">C++ 知识手账</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/XLua%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="XLua 知识手账"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="XLua 知识手账"/></a><div class="content"><a class="title" href="/2026/12/31/XLua%20%E6%89%8B%E8%B4%A6%E6%9C%AC/" title="XLua 知识手账">XLua 知识手账</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/%E5%9B%BE%E5%BA%8A%E6%90%AD%E5%BB%BA/" title="GitHub图床搭建"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo/btr1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="GitHub图床搭建"/></a><div class="content"><a class="title" href="/2026/12/31/%E5%9B%BE%E5%BA%8A%E6%90%AD%E5%BB%BA/" title="GitHub图床搭建">GitHub图床搭建</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/%E7%AE%80%E5%8D%95%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/" title="基于Hexo + GitHub Page的博客搭建碎碎念"><img src="https://cdn.jsdelivr.net/gh/Avvywenna/Photo@main/btr2.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="基于Hexo + GitHub Page的博客搭建碎碎念"/></a><div class="content"><a class="title" href="/2026/12/31/%E7%AE%80%E5%8D%95%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/" title="基于Hexo + GitHub Page的博客搭建碎碎念">基于Hexo + GitHub Page的博客搭建碎碎念</a><time datetime="2026-12-31T18:17:41.546Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/31/C#%20%E5%BC%82%E6%AD%A5%E6%9C%BA%E5%88%B6/" title="Untitled">Untitled</a><time datetime="2026-12-31T18:17:41.545Z" title="Created 2026-12-31 18:17:41">2026-12-31</time></div></div></div></div><div class="card-widget card-categories"><div class="item-headline">
+            <i class="fas fa-folder-open"></i>
+            <span>Categories</span>
+            
+          </div>
+          <ul class="card-category-list" id="aside-cat-list">
+            <li class="card-category-list-item "><a class="card-category-list-link" href="/categories/Unity/"><span class="card-category-list-name">Unity</span><span class="card-category-list-count">13</span></a><ul class="card-category-list child"><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/Unity/UGUI/"><span class="card-category-list-name">UGUI</span><span class="card-category-list-count">13</span></a><ul class="card-category-list child"><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/Unity/UGUI/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/"><span class="card-category-list-name">性能优化</span><span class="card-category-list-count">1</span></a></li></ul></li></ul></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E4%BC%8A%E5%9C%B0%E7%9F%A5%E8%99%B9%E5%A4%8F%E7%9A%84%E5%A4%87%E5%BF%98%E5%BD%95/"><span class="card-category-list-name">伊地知虹夏的备忘录</span><span class="card-category-list-count">10</span></a></li>
+          </ul></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>Tags</span></div><div class="card-tag-cloud"><a href="/tags/%E5%90%88%E6%89%B9/" style="font-size: 1.1em; color: #999">合批</a> <a href="/tags/EventSystem/" style="font-size: 1.3em; color: #99a1ac">EventSystem</a> <a href="/tags/RawImage/" style="font-size: 1.1em; color: #999">RawImage</a> <a href="/tags/RectMask2D/" style="font-size: 1.1em; color: #999">RectMask2D</a> <a href="/tags/Selectable/" style="font-size: 1.1em; color: #999">Selectable</a> <a href="/tags/Mask/" style="font-size: 1.1em; color: #999">Mask</a> <a href="/tags/CanvasUpdateRegistry/" style="font-size: 1.1em; color: #999">CanvasUpdateRegistry</a> <a href="/tags/SoftMask/" style="font-size: 1.1em; color: #999">SoftMask</a> <a href="/tags/DrawCall/" style="font-size: 1.1em; color: #999">DrawCall</a> <a href="/tags/UGUI/" style="font-size: 1.5em; color: #99a9bf">UGUI</a> <a href="/tags/Unity/" style="font-size: 1.5em; color: #99a9bf">Unity</a> <a href="/tags/Graphic/" style="font-size: 1.1em; color: #999">Graphic</a> <a href="/tags/ScrollRect/" style="font-size: 1.1em; color: #999">ScrollRect</a> <a href="/tags/ClipperRegistry/" style="font-size: 1.1em; color: #999">ClipperRegistry</a> <a href="/tags/Batch/" style="font-size: 1.1em; color: #999">Batch</a> <a href="/tags/LayoutRebuilder/" style="font-size: 1.1em; color: #999">LayoutRebuilder</a> <a href="/tags/Image/" style="font-size: 1.1em; color: #999">Image</a></div></div><div class="card-widget card-archives">
+    <div class="item-headline">
+      <i class="fas fa-archive"></i>
+      <span>Archives</span>
+      
+    </div>
+  
+    <ul class="card-archive-list">
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/12/">
+            <span class="card-archive-list-date">
+              December 2026
+            </span>
+            <span class="card-archive-list-count">6</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/09/">
+            <span class="card-archive-list-date">
+              September 2026
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/07/">
+            <span class="card-archive-list-date">
+              July 2026
+            </span>
+            <span class="card-archive-list-count">13</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/05/">
+            <span class="card-archive-list-date">
+              May 2026
+            </span>
+            <span class="card-archive-list-count">3</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/02/">
+            <span class="card-archive-list-date">
+              February 2026
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+    </ul>
+  </div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>Website Info</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">Article Count :</div><div class="item-count">24</div></div><div class="webinfo-item"><div class="item-name">Unique Visitors :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">Page Views :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">Last Update :</div><div class="item-count" id="last-push-date" data-lastPushDate="2026-12-31T18:17:49.881Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By Avywenna</span><span class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.4</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.4"></script><script src="/js/main.js?v=5.5.4"></script><div class="js-pjax"></div><div class="aplayer no-destroy" data-id="17791700195" data-server="netease" data-type="playlist" data-fixed="true" data-autoplay="true"> </div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/metingjs/dist/Meting.min.js"></script><script>(() => {
+  const destroyAplayer = () => {
+    if (window.aplayers) {
+      for (let i = 0; i < window.aplayers.length; i++) {
+        if (!window.aplayers[i].options.fixed) {
+          window.aplayers[i].destroy()
+        }
+      }
+    }
+  }
+
+  const runMetingJS = () => {
+    typeof loadMeting === 'function' && document.getElementsByClassName('aplayer').length && loadMeting()
+  }
+
+  btf.addGlobalFn('pjaxSend', destroyAplayer, 'destroyAplayer')
+  btf.addGlobalFn('pjaxComplete', loadMeting, 'runMetingJS')
+})()</script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || item.innerHTML || ""
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    if (e.request.status === 404) {
+      false
+        ? pjax.loadUrl('/404.html')
+        : window.location.href = e.request.responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
